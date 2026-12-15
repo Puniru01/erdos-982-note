@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={Pinned distances on two concentric circles with arbitrary angular positions},
+  pdfsubject={Erdos problem 982},pdfkeywords={pinned distances, convex polygons}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ang}[1]{\theta_{#1}}
+\newcommand{\len}[2]{|#1#2|}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\title{\normalsize Erd\H{o}s problem 982\quad$\cdot$\quad Research note 2\\[9pt]
+  \LARGE Pinned distances on two concentric circles\\with arbitrary angular positions}
+\author{Puniru}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+Let $P$ be a finite set of points in the plane. For a site $w\in P$
+write $d(w)$ for the number of distinct positive distances from $w$
+to the other sites. We consider the conjecture of Erd\H{o}s
+on the largest of these counts~\cite{NPPZ}.
+
+\begin{theorem}\label{th:main}
+Let $P$ be a set of $n\ge3$ points in strictly convex position
+in the Euclidean plane. If $P$ is contained in the union of two
+concentric circles, some point of $P$ determines at least
+$\lfloor n/2\rfloor$ distinct positive Euclidean distances to $P$.
+\end{theorem}
+
+Here strictly convex means that every site is a vertex of the
+convex hull. The regular $n$-gon shows that the bound is sharp.
+The hypothesis imposes no condition on the ratio of the radii
+or on the spacing of the sites on either circle. For comparison,
+Plasma AI~\cite{Plasma} examined two regular $m$-gons offset by
+half a step for $3\le m\le32$. We use no computational input.
+
+The proof compares repetitions of distances at the two ends of
+a half of the cyclic list. Repeating the comparison in the reverse
+direction forces two reflections on the inner circle. These
+reflections contradict the angle bound for an intervening outer
+site. The argument concerns the maximum. It does not establish
+the corresponding sum inequality of Fishburn~\cite{Fishburn}.
+
+\section{The two ends of a half}
+
+If the centre $O$ is not interior to the hull and is not a site,
+take a lift of the site directions to an angular interval of length
+at most $\pi$. From the site of least angle, distances to the
+other sites on each circle separately are strictly increasing
+with the target angle, by the cosine rule. Thus each distance
+occurs at most twice. If a zero-radius circle is allowed and the
+centre is a site, use an endpoint angle among the other sites,
+which still lie in a closed semicircle. Each distance to those
+sites occurs once, and adding the centre suffices. With a single
+occupied circle of positive radius, a distance circle about any
+site meets the given circle in at most two points.
+
+The case $n=3$ is immediate, and deletion of one point reduces
+an odd order $2m+1\ge5$ to $2m$, preserving strict convexity
+and the two-circle condition. Hence suppose $n=2m$, the radii are
+$1,c$ with $0<c<1$, both circles are used, $O$ is interior and
+\begin{equation}\label{eq:budget}
+                      d(w)\le m-1\quad(w\in P).
+\end{equation}
+Call the circles outer and inner. Distinct sites have distinct
+directions about $O$, since an interior point and a site span a
+segment whose relative interior lies inside the hull. Angular
+order agrees with boundary order, and either orientation may be
+used. Write $w^*$ for the vertex $m$ steps from $w$ in this order.
+This is an index, with no assertion of angular antipodality.
+
+On a closed minor arc between two outer sites, all intervening
+sites lie in the circular cap cut off by their chord. In particular
+the angle subtended by the two ends at an intervening site is at
+least $\pi/2$. For any ordered triple on the arc the angle at
+the middle is at least as large, by inclusion of the two extreme
+rays in its angle. Hence the distances from either end along
+this list increase strictly. This applies to either semicircle
+when the ends are antipodal. Thus for every outer $p$, its
+opposite $q=p^*$ is inner, by \eqref{eq:budget}.
+
+Orient the minor arc from $q$ to $p$ positively, choosing either
+orientation in case of a tie in angle. Set $\ang q=0$ and
+$\ang p=\pi-\epsilon$, where $0\le\epsilon<\pi$. The arc contains
+$m+1$ sites including the ends. Both rows, pinned at $q$ and at
+$p$, must have repetitions among their $m$ targets on this arc.
+On either circle separately the distance from an end increases
+strictly along the arc away from that end. In particular every
+repetition uses one outer and one inner target.
+Put
+\[
+      R=\arccos c,\qquad K=(1-c^2)/2,\qquad h=c+K/c.
+\]
+
+Take a repetition $\len q{x_0}=\len qy$ with $x_0$ outer,
+$y$ inner. The outer target precedes the inner one since
+$\cos\ang{x_0}=c\cos\ang y+K/c>\cos\ang y$.
+At $p$ take a repetition $\len pu=\len pv$ with $u$ outer and
+$v$ inner, possibly $v=q$. In the order from $q$ to $p$, $v$
+precedes every intervening outer site. Otherwise the cap from
+$p$ to an outer site preceding $v$ would forbid this repetition
+if it included $u$. More explicitly, the cap from $p$ to $u$
+first forces $v$ to be before $u$, and the cap from $p$ to any
+outer site before $v$ would contain both $u$ and $v$.
+
+We also have $u$ before $y$. Indeed if $x_0,y,u$ were in this
+order then their two outer ends would have angular separation
+strictly larger than $2R$, as the chord must pass strictly
+inside the radius-$c$ disk. With $B=\ang p-\ang v$, the equality $\len pu=\len pv$ implies
+\[
+  \ang u-\ang v
+       = B-\arccos(c\cos B+K)
+       \le \pi-\arccos(K-c)
+       =2\arccos((1+c)/2)<2R.
+\]
+The expression in $B$ is increasing on $[0,\pi]$, by
+$1-(c\cos B+K)^2-c^2\sin^2 B
+=K(2-2c\cos B-K)>0$.
+This proves the claim since $v$ is before $x_0$.
+
+Let $x$ be the \emph{last} outer vertex before $y$ on the arc.
+Write $a=\ang x$, $\beta=\ang y$, $s=\beta-a$. Thus $0<a<\beta<\ang p$.
+By our choices and monotonicity on each circle,
+\begin{equation}\label{eq:key}
+       \len qx\ge\len qy,\qquad
+       \len px\le\len pq .
+\end{equation}
+The tie at $q$ need not be with this particular $x$.
+
+\section{The angle and the gap at the last outer vertex}
+
+\begin{lemma}\label{lem:gap}
+We have $c>3/5$. Define
+\[
+  A=\arccos\frac{1-c}{2c},\qquad s_0=\pi-2A.
+\]
+Then
+\begin{equation}\label{eq:angles}
+ R<a,\qquad a+\epsilon<A,\qquad
+ 0<s\le s_0<R,\qquad \epsilon<R/2.
+\end{equation}
+In particular $A+s_0=\pi-A$ and $A+2R\le\pi$.
+The sites $x,y$ are consecutive. Every site after $y$ up to
+and including $p$ has angle strictly greater than $\pi-R$.
+Exactly one pair of targets in the half from $q$ to $p$
+is tied at $q$.
+\end{lemma}
+\begin{proof}
+Place $O$ at the origin with $q=(c,0)$. As $y$ is outside
+the chord $xp$ on its minor side, the chord line has distance
+strictly less than $c$ from $O$, so $a+\epsilon<\pi-2R$.
+The second part of \eqref{eq:key} gives
+\begin{equation}\label{eq:outer}
+       1-2c^2<\cos(a+\epsilon)\le c\cos\epsilon-K\le c-K,
+\end{equation}
+which forces $c>3/5$.
+
+We claim
+\begin{equation}\label{eq:edge}
+    \cos a+\cos\epsilon>h+c\cos(a-\epsilon).
+\end{equation}
+The first intersection of the chord $xp$, traversed from $x$,
+with the inner circle has angle strictly between $a$ and $\beta$.
+Indeed the chord point on the ray of $y$ is strictly inside the
+inner disk. By the first part of \eqref{eq:key},
+$c\cos\beta\ge\cos a-K/c$. Thus the chord point $B_0$
+of abscissa $\cos a-K/c$ is past this first intersection.
+It is before the midpoint, since
+\[
+ \cos a+\cos\epsilon\ge 1+\cos(a+\epsilon)>4K>2K/c.
+\]
+Consequently $|B_0|<c$. To expand this, put $d=(a-\epsilon)/2$.
+The unit vector from $p$ towards $x$ is $(\cos d,\sin d)$, so
+$B_0=x-\frac{K}{c\cos d}(\cos d,\sin d)$.
+Expansion of $|B_0|^2<c^2$ gives \eqref{eq:edge}.
+
+Rewrite this inequality as
+\begin{equation}\label{eq:sc}
+ c\sin a\sin\epsilon<
+ (1-c)\cos a\cos\epsilon-(h-1)
+                  -(1-\cos a)(1-\cos\epsilon).
+\end{equation}
+Both cosines are positive, since their product is positive
+and $a+\epsilon<\pi$. As $c>1/2$, it follows that
+$(1-c)\cos(a+\epsilon)>h-1$, or $a+\epsilon<A$.
+Combining \eqref{eq:outer} and \eqref{eq:edge} using
+$\cos(a-\epsilon)=2\cos a\cos\epsilon-\cos(a+\epsilon)$ gives,
+with $V=\cos\epsilon$,
+\[
+         (2cV-1)(\cos a-c)<2K(V-h)<0.
+\]
+If $2cV-1\le0$, the left side is at least
+$(2cV-1)(1-c)$, which exceeds $2K(V-h)$ by
+$(1-c)((c-1)V-1+(1+c)h)>0$. Hence $\cos a<c$, as required.
+Also $c\sin a\sin\epsilon<(1-c)\cos a\cos\epsilon$ implies
+$\tan\epsilon<(1-c)/\sin R=\tan(R/2)$.
+
+Set $C=\cos A=(1-c)/(2c)$. We have $s_0=2\arcsin C<R$ since
+$1-c<2c^2$, and $2R\le\pi-A$ follows from
+$4c^3-3c+1=(c+1)(2c-1)^2\ge0$.
+To bound $s$, observe that the function
+$\cos u-c\cos(u+s_0)$ equals $K/c$ at $u=0,A$
+and is concave on $[0,A]$ (it is a positive linear
+combination of sine and cosine there).
+By \eqref{eq:key}, $\cos a-c\cos\beta\le K/c$.
+Since $a+s_0\le\pi-A<\pi$, this gives $s\le s_0$.
+The strict inequality $s<R$ means that the line from $x$ to $y$
+enters the inner disk at $y$, since $x\cdot y>c^2$.
+All inner sites strictly between them in angle would be inside
+the triangle $Oxy$. There is no intervening outer site by choice
+of $x$, proving consecutiveness.
+
+Extend the chord $xy$ beyond $y$ to the outer circle, at angle
+$\phi$. We have $\beta<\phi<\ang p$ by strict convexity.
+The second intersection with the inner circle has angle
+$\phi-s$, by symmetry about the normal to the chord.
+A site after $y$ on our arc must have angle greater than
+$\phi-s$, by the supporting line at the edge $xy$.
+Put $\epsilon_0=\pi-\phi$. The argument for \eqref{eq:edge}
+applies with $\epsilon_0$ and weak inequality, since $y$ itself
+is now the first intersection. In particular the midpoint check
+still holds, as the chord passes inside the inner disk.
+Equation~\eqref{eq:sc} with this weak inequality gives
+$\cos\epsilon_0>0$ and
+\[
+ \sin\epsilon_0\le
+ \frac{(1-c)(\cos a-C)}{c\sin a}
+ <\frac{(1-c)(c-C)}{c\sin R}
+ =\sin R\,(1/2-2C^2)
+ <\sin(R-s_0).
+\]
+For the last comparison the difference is
+$\sin R/2-c\sin s_0>0$, as
+$\sin^2 R/4-c^2\sin^2 s_0
+=(1-c^2)(2c-1)^2/(4c^2)$.
+Thus $\epsilon_0+s<R$, proving the asserted gap.
+
+Every tied pair in this half at $q$ gives an inner member $y$
+with its immediate predecessor an outer site of angle $<A$.
+Two distinct such inner members would require an outer site
+of angle $<A$ after the earlier one, impossible since
+$\pi-R>A$. A given inner member can be tied to only one outer
+site on this arc. This proves uniqueness.
+\end{proof}
+
+\section{A paired gap}
+
+\begin{lemma}\label{lem:paired}
+There are four consecutive sites $x,y,z,p$, outer, inner,
+inner, outer, respectively, with the following property.
+The preceding construction for the half from $q=p^*$ to $p$
+selects $x,y$ in its positive order, and the construction for
+the half from $r=x^*$ to $x$ selects $p,z$ in the reverse order.
+Both halves have angular length at most $\pi$.
+\end{lemma}
+\begin{proof}
+Start with any outer $p$ and its $q,x,y$ as above.
+Since $x$ is strictly between $q$ and $p$, its opposite $r=x^*$
+lies strictly between $p$ and $q$ in the continuing order.
+It is inner. If the positively oriented arc from $r$ to $x$ had
+length $\pi-\eta\le\pi$, we would have
+$\ang r=\pi+a+\eta$. In the local angles starting at $r$, the
+inner member of its tie would have angle $\beta'$ with
+$\beta'+\eta<A+s_0=\pi-A$ by Lemma~\ref{lem:gap}.
+But $q$ would be at local angle $\pi-a-\eta>\beta'$
+and strictly less than $\pi-R$. This contradicts the gap
+assertion for the half starting at $r$.
+
+Consequently the half starting at $r$ and ending at $x$ uses
+the reverse order. Write its length as $\pi-\eta$, so that
+$\ang r=\pi+a-\eta$. Denote its selected inner member by $z$,
+with reverse local angle $\beta'$ and again
+$\beta'+\eta<\pi-A$. In the original order
+\[
+              \ang z=\pi+a-\eta-\beta'>a+A>a+s=\ang y.
+\]
+In particular $y$ is between $x$ and $z$. Every site strictly
+between $y$ and $z$ would have angle both $>\pi-R$ from the
+first gap (also true beyond $p$, since $\ang p>\pi-R$) and
+$<a+R$ from the reverse gap, an impossibility
+as $a+2R<\pi$. The two inner sites are consecutive.
+In the original order the site immediately after $z$ is an
+outer site $p_0$ selected by the reverse construction. It need
+not initially be $p$.
+
+Apply this same reasoning once more, with the half from $r$
+to $x$ as the starting half. Its selected outer site is $p_0$.
+The new reverse half therefore runs in the original positive
+orientation from $p_0^*$ to $p_0$. Its selected inner site
+is the immediate predecessor of $z$, namely $y$, with selected
+outer site $x$. Renaming $p_0,p_0^*$ as $p,q$ proves the lemma.
+\end{proof}
+
+\clearpage
+\section{Forced reflections}
+
+Use the paired halves in Lemma~\ref{lem:paired}, starting again
+with $\ang q=0$. Thus $\ang x=a$, $\ang p=\pi-\epsilon$ and
+$\ang r=\pi+a-\eta$, where $a>R$, $a<A$ and $\eta<R/2$.
+At $q$, the $m$ targets up to and including $p$ occupy exactly
+$m-1$ distances by uniqueness in Lemma~\ref{lem:gap}.
+Hence every target in the complementary open half must use one
+of these distances. All distances in the first half up to $y$
+are at most $\len qx$ by \eqref{eq:key} and monotonicity on each
+circle. The only subsequent targets there are $z,p$.
+
+Now $\len qp>2c$ since $\cos\epsilon>c$. Also
+\[
+ \len qr^2-\len qx^2=
+      2c\big(\cos a+c\cos(a-\eta)-K/c\big)>0,
+\]
+since $0<a-\eta\le a<A$ and $(1+c)\cos A=K/c$.
+It follows that $\len qr=\len qz$. The reverse half gives
+$\len rq=\len ry$ by the same argument.
+
+Write $t=a-\eta>0$. The four inner sites $q,y,z,r$ have
+angles
+\[
+               0,\quad 2t,\quad \pi-t,\quad \pi+t .
+\]
+Indeed the two equalities just proved are reflections on
+the inner circle. The order gives $0<t<\pi/3$.
+In coordinates rotated by $-t/2$, the sites $y,z$ have common
+ordinate $c\sin(3t/2)$ and abscissae $\pm c\cos(3t/2)$ with
+$y$ on the right. The site $q$ has coordinates
+$(c\cos(t/2),-c\sin(t/2))$.
+
+Let $w$ be the point of the unit circle on the line $zy$
+beyond $y$. In the original coordinates its angle is
+$t/2+\arcsin(c\sin(3t/2))<2t$.
+The point $x$ has angle $a<2t$ and lies strictly below
+the line $zy$ in the rotated coordinates, by convexity.
+Since $-t/2<a-t/2<3t/2<\pi/2$, it follows that
+$a<\ang w$. Thus
+\[
+                \len qw>\len qx\ge\len qy .
+\]
+As $w$ is to the right of $y$ on their horizontal line, its
+rotated abscissa is strictly greater than
+$2c\cos(t/2)-c\cos(3t/2)$, by the preceding distance comparison.
+On rotating back, the original abscissa of $w$ is strictly greater
+than
+\[
+        c\big(2\cos^2(t/2)-\cos(3t/2)\cos(t/2)
+                    -\sin(3t/2)\sin(t/2)\big)=c.
+\]
+It follows that $\cos a>\cos\ang w>c$, contradicting $a>R$.
+This proves Theorem~\ref{th:main}.\hfill$\square$
+
+\medskip
+\noindent{\small\textit{Research disclosure.}
+AI tools assisted with the mathematical exploration, writing and
+internal checks. This note has not undergone external peer review
+or formal verification.}
+
+\begin{thebibliography}{99}
+\bibitem{Fishburn}
+P.~Fishburn, \emph{Distances in convex polygons},
+in \emph{The Mathematics of Paul Erd\H{o}s I}, Springer, 2013,
+483--492. \href{https://doi.org/10.1007/978-1-4614-7258-2_30}{Chapter 30}.
+
+\bibitem{NPPZ}
+G.~Nivasch, J.~Pach, R.~Pinchasi and S.~Zerbib,
+\emph{The number of distinct distances from a vertex of a convex polygon},
+J. Comput. Geom. \textbf{4} (2013), 1--12.
+\href{https://doi.org/10.20382/jocg.v4i1a1}{doi:10.20382/jocg.v4i1a1}.
+
+\bibitem{Plasma}
+Plasma AI, \emph{Exact finite census and its limits},
+\href{https://erdosproblems.ai/wiki/research/leads/concentric_polygon_census/census}
+{Erd\H{o}s Problems research notes}, section on half-step concentric polygons.
+\end{thebibliography}
+\end{document}

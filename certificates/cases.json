@@ -1,0 +1,2489 @@
+{
+  "archives": {
+    "order18-lrat.tar.xz": {
+      "bytes": 202530064,
+      "sha256": "1689dc0fc88fa75f83b567bc83d2d9211aec6ed0d20d0a9aa76ad9aa64623e71"
+    },
+    "order20-brup.zip": {
+      "bytes": 476234076,
+      "sha256": "46db0cbade475391dbd7868ab2e2642fb9f9f16fdb6c0f2225b17c213d8e7823"
+    }
+  },
+  "order18": {
+    "666": {
+      "args": [
+        "18",
+        "--gap=666",
+        "--opts=h4s",
+        "--T=3"
+      ],
+      "checked_additions": 311124,
+      "clauses": 539093,
+      "dimacs_sha256": "313969233d0f33ec0aba9e2088b78f69fe12d4df70f79c35756184088b8ea031",
+      "gap": "666",
+      "member": "666.lrat",
+      "proof_bytes": 100699196,
+      "proof_sha256": "c7c7284096b5bca62574990044586fa873a433f1689241b00458c1c8cf4e2738",
+      "variables": 19584
+    },
+    "765": {
+      "args": [
+        "18",
+        "--gap=765",
+        "--opts=h4",
+        "--T=3"
+      ],
+      "checked_additions": 653584,
+      "clauses": 539133,
+      "dimacs_sha256": "4eb30fec0f3131224ec23fb6a8c2cf82388bbd55e3a90f55b16dc273f957ba48",
+      "gap": "765",
+      "member": "765.lrat",
+      "proof_bytes": 252429903,
+      "proof_sha256": "1b933d829f27dcac80073f134dfa29efcddf5e60c15433d83312627873a050ed",
+      "variables": 19584
+    },
+    "774": {
+      "args": [
+        "18",
+        "--gap=774",
+        "--opts=h4",
+        "--T=3"
+      ],
+      "checked_additions": 336284,
+      "clauses": 539210,
+      "dimacs_sha256": "39cf9c8fdafee85f9130944af7c193de6e5c10c62c6f2822690c2cbb8f64d803",
+      "gap": "774",
+      "member": "774.lrat",
+      "proof_bytes": 102211724,
+      "proof_sha256": "fc3eba9a327333b3f8739690f54fb3839d5196f85ef2bd6857a4289543bdf3de",
+      "variables": 19584
+    },
+    "855": {
+      "args": [
+        "18",
+        "--gap=855",
+        "--opts=h4",
+        "--T=3"
+      ],
+      "checked_additions": 56631,
+      "clauses": 539224,
+      "dimacs_sha256": "ad32da225ef0cc722666b85ea7fde70b09927d800d4511fc631da74a41eb5e3b",
+      "gap": "855",
+      "member": "855.lrat",
+      "proof_bytes": 10709721,
+      "proof_sha256": "fd1d527a4245c13361f8a3cdabbc5d3ee72a00f9c0ada7d9d4325aa84bd56c29",
+      "variables": 19584
+    },
+    "864": {
+      "args": [
+        "18",
+        "--gap=864",
+        "--opts=h4",
+        "--T=3"
+      ],
+      "checked_additions": 56886,
+      "clauses": 539259,
+      "dimacs_sha256": "acb37ca7e3891f5a641c199b297a53434a15b27c36eb690dd8c2d69caffe0382",
+      "gap": "864",
+      "member": "864.lrat",
+      "proof_bytes": 11861524,
+      "proof_sha256": "f9e7edc252b1db7656f68781700a2b5a8844b4734ce6159f33c5d2a11b1354cc",
+      "variables": 19584
+    },
+    "873": {
+      "args": [
+        "18",
+        "--gap=873",
+        "--opts=h4",
+        "--T=3"
+      ],
+      "checked_additions": 35527,
+      "clauses": 539364,
+      "dimacs_sha256": "1d18ba3f07536b5903d60b2d281041a8a7431cbbc3bd9da45bb7daf0517045b7",
+      "gap": "873",
+      "member": "873.lrat",
+      "proof_bytes": 5551653,
+      "proof_sha256": "5e4af706dd181bee500d1a25a359f53db18aec87ad0d0edf234cba5e87bf5ecd",
+      "variables": 19584
+    },
+    "882": {
+      "args": [
+        "18",
+        "--gap=882",
+        "--opts=h4",
+        "--T=3"
+      ],
+      "checked_additions": 6453,
+      "clauses": 539539,
+      "dimacs_sha256": "0fc8c85ae8ac7bb3792796f59b311f266dcafa1ce09e1839c484e723dc36d808",
+      "gap": "882",
+      "member": "882.lrat",
+      "proof_bytes": 758008,
+      "proof_sha256": "de63e1c186de6c793167c15bb2b78ff8866bd59736e069a2c543bd1787723499",
+      "variables": 19584
+    }
+  },
+  "order20": {
+    "E776-111": {
+      "RUP": 831338,
+      "deletions": 831327,
+      "input": {
+        "bytes": 27402873,
+        "clauses": 1417101,
+        "sections": {
+          "MEC": [
+            17081,
+            223043
+          ],
+          "angular": [
+            67390,
+            1310970
+          ],
+          "blocks": [
+            37077,
+            713482
+          ],
+          "bridges": [
+            25621,
+            267326
+          ],
+          "cap-A": [
+            29421,
+            306923
+          ],
+          "closure": [
+            29801,
+            551211
+          ],
+          "collars": [
+            50472,
+            900466
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668675
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667491
+          ],
+          "deletions": [
+            50860,
+            1051935
+          ],
+          "depth": [
+            50990,
+            1057845
+          ],
+          "dots": [
+            50187,
+            884902
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "pivots": [
+            69508,
+            1417101
+          ],
+          "radial": [
+            29801,
+            318651
+          ],
+          "radial-deletions": [
+            68590,
+            1361238
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50506,
+            908418
+          ],
+          "six": [
+            55790,
+            1098645
+          ],
+          "switch": [
+            29421,
+            306923
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306906
+          ],
+          "weak": [
+            24561,
+            262706
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "deleted": "rd",
+          "depth": "arcml",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "order": [
+            1,
+            1,
+            1
+          ],
+          "partition": "776",
+          "physical": "s",
+          "polygons": "qpf",
+          "relays": "235a",
+          "run": true,
+          "six": "y",
+          "vector": "d"
+        },
+        "sha256": "fa7425079245bf83565df8cfbcc1a81b38694a7d375a00ed6da85414b39a1f4c",
+        "vars": 69508
+      },
+      "normalized_types": 1,
+      "proof_bytes": 23026840,
+      "proof_sha256": "19bd06a16c99a330d403209830fda986561358590a189341f78c3cfc11995ca1",
+      "raw_types": 3,
+      "selected": 183341
+    },
+    "E776-121": {
+      "RUP": 528958,
+      "deletions": 528954,
+      "input": {
+        "bytes": 27402871,
+        "clauses": 1417101,
+        "sections": {
+          "MEC": [
+            17081,
+            223043
+          ],
+          "angular": [
+            67390,
+            1310970
+          ],
+          "blocks": [
+            37077,
+            713482
+          ],
+          "bridges": [
+            25621,
+            267326
+          ],
+          "cap-A": [
+            29421,
+            306923
+          ],
+          "closure": [
+            29801,
+            551211
+          ],
+          "collars": [
+            50472,
+            900466
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668675
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667491
+          ],
+          "deletions": [
+            50860,
+            1051935
+          ],
+          "depth": [
+            50990,
+            1057845
+          ],
+          "dots": [
+            50187,
+            884902
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "pivots": [
+            69508,
+            1417101
+          ],
+          "radial": [
+            29801,
+            318651
+          ],
+          "radial-deletions": [
+            68590,
+            1361238
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50506,
+            908418
+          ],
+          "six": [
+            55790,
+            1098645
+          ],
+          "switch": [
+            29421,
+            306923
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306906
+          ],
+          "weak": [
+            24561,
+            262706
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "deleted": "rd",
+          "depth": "arcml",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "order": [
+            1,
+            2,
+            1
+          ],
+          "partition": "776",
+          "physical": "s",
+          "polygons": "qpf",
+          "relays": "235a",
+          "run": true,
+          "six": "y",
+          "vector": "d"
+        },
+        "sha256": "656c8402c31f8abb830b62d26893bee4662db198d1ee586709444dd81034e6e9",
+        "vars": 69508
+      },
+      "normalized_types": 1,
+      "proof_bytes": 13654442,
+      "proof_sha256": "a28f0f445ec7c02f038bbf0fa6b1b82b47badc86748b8206175896da5616b468",
+      "raw_types": 6,
+      "selected": 154617
+    },
+    "E776-122": {
+      "RUP": 62903,
+      "deletions": 62899,
+      "input": {
+        "bytes": 27402871,
+        "clauses": 1417101,
+        "sections": {
+          "MEC": [
+            17081,
+            223043
+          ],
+          "angular": [
+            67390,
+            1310970
+          ],
+          "blocks": [
+            37077,
+            713482
+          ],
+          "bridges": [
+            25621,
+            267326
+          ],
+          "cap-A": [
+            29421,
+            306923
+          ],
+          "closure": [
+            29801,
+            551211
+          ],
+          "collars": [
+            50472,
+            900466
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668675
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667491
+          ],
+          "deletions": [
+            50860,
+            1051935
+          ],
+          "depth": [
+            50990,
+            1057845
+          ],
+          "dots": [
+            50187,
+            884902
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "pivots": [
+            69508,
+            1417101
+          ],
+          "radial": [
+            29801,
+            318651
+          ],
+          "radial-deletions": [
+            68590,
+            1361238
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50506,
+            908418
+          ],
+          "six": [
+            55790,
+            1098645
+          ],
+          "switch": [
+            29421,
+            306923
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306906
+          ],
+          "weak": [
+            24561,
+            262706
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "deleted": "rd",
+          "depth": "arcml",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "order": [
+            1,
+            2,
+            2
+          ],
+          "partition": "776",
+          "physical": "s",
+          "polygons": "qpf",
+          "relays": "235a",
+          "run": true,
+          "six": "y",
+          "vector": "d"
+        },
+        "sha256": "3f58571ca0ca4cec117e76f1b773ee6c7d735e5feb2fd2ea2d07093e42aa430d",
+        "vars": 69508
+      },
+      "normalized_types": 1,
+      "proof_bytes": 1290513,
+      "proof_sha256": "1281a3cc4d5a45418ddcdafb69583ffb1b2b579819f3943e43ae46d50200ec9d",
+      "raw_types": 6,
+      "selected": 55552
+    },
+    "E776-132": {
+      "RUP": 179597,
+      "deletions": 179594,
+      "input": {
+        "bytes": 27402870,
+        "clauses": 1417101,
+        "sections": {
+          "MEC": [
+            17081,
+            223043
+          ],
+          "angular": [
+            67390,
+            1310970
+          ],
+          "blocks": [
+            37077,
+            713482
+          ],
+          "bridges": [
+            25621,
+            267326
+          ],
+          "cap-A": [
+            29421,
+            306923
+          ],
+          "closure": [
+            29801,
+            551211
+          ],
+          "collars": [
+            50472,
+            900466
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668675
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667491
+          ],
+          "deletions": [
+            50860,
+            1051935
+          ],
+          "depth": [
+            50990,
+            1057845
+          ],
+          "dots": [
+            50187,
+            884902
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "pivots": [
+            69508,
+            1417101
+          ],
+          "radial": [
+            29801,
+            318651
+          ],
+          "radial-deletions": [
+            68590,
+            1361238
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50506,
+            908418
+          ],
+          "six": [
+            55790,
+            1098645
+          ],
+          "switch": [
+            29421,
+            306923
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306906
+          ],
+          "weak": [
+            24561,
+            262706
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "deleted": "rd",
+          "depth": "arcml",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "order": [
+            1,
+            3,
+            2
+          ],
+          "partition": "776",
+          "physical": "s",
+          "polygons": "qpf",
+          "relays": "235a",
+          "run": true,
+          "six": "y",
+          "vector": "d"
+        },
+        "sha256": "8ce7aa595b43dbd24105e46ba7feb3757da037ce381ad6386512bd2cedc5b2ec",
+        "vars": 69508
+      },
+      "normalized_types": 1,
+      "proof_bytes": 4102332,
+      "proof_sha256": "8c5d2a9f2e82bbd7ee261ca21b55cbed5290a5bda5bd3026e1f5e07f782874bb",
+      "raw_types": 6,
+      "selected": 93294
+    },
+    "E776-221": {
+      "RUP": 4165771,
+      "deletions": 4165768,
+      "input": {
+        "bytes": 27402871,
+        "clauses": 1417101,
+        "sections": {
+          "MEC": [
+            17081,
+            223043
+          ],
+          "angular": [
+            67390,
+            1310970
+          ],
+          "blocks": [
+            37077,
+            713482
+          ],
+          "bridges": [
+            25621,
+            267326
+          ],
+          "cap-A": [
+            29421,
+            306923
+          ],
+          "closure": [
+            29801,
+            551211
+          ],
+          "collars": [
+            50472,
+            900466
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668675
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667491
+          ],
+          "deletions": [
+            50860,
+            1051935
+          ],
+          "depth": [
+            50990,
+            1057845
+          ],
+          "dots": [
+            50187,
+            884902
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "pivots": [
+            69508,
+            1417101
+          ],
+          "radial": [
+            29801,
+            318651
+          ],
+          "radial-deletions": [
+            68590,
+            1361238
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50506,
+            908418
+          ],
+          "six": [
+            55790,
+            1098645
+          ],
+          "switch": [
+            29421,
+            306923
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306906
+          ],
+          "weak": [
+            24561,
+            262706
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "deleted": "rd",
+          "depth": "arcml",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "order": [
+            2,
+            2,
+            1
+          ],
+          "partition": "776",
+          "physical": "s",
+          "polygons": "qpf",
+          "relays": "235a",
+          "run": true,
+          "six": "y",
+          "vector": "d"
+        },
+        "sha256": "401643d7615e9f5647d2859f9f718acc143efa6a1c3eb6c092d67dbdfb0cc033",
+        "vars": 69508
+      },
+      "normalized_types": 1,
+      "proof_bytes": 146325373,
+      "proof_sha256": "799795027487973a3c55bc6a679bf595a22c745ee15cae5aeacc18ed895302eb",
+      "raw_types": 3,
+      "selected": 264367
+    },
+    "E776-231": {
+      "RUP": 1791423,
+      "deletions": 1791419,
+      "input": {
+        "bytes": 27402870,
+        "clauses": 1417101,
+        "sections": {
+          "MEC": [
+            17081,
+            223043
+          ],
+          "angular": [
+            67390,
+            1310970
+          ],
+          "blocks": [
+            37077,
+            713482
+          ],
+          "bridges": [
+            25621,
+            267326
+          ],
+          "cap-A": [
+            29421,
+            306923
+          ],
+          "closure": [
+            29801,
+            551211
+          ],
+          "collars": [
+            50472,
+            900466
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668675
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667491
+          ],
+          "deletions": [
+            50860,
+            1051935
+          ],
+          "depth": [
+            50990,
+            1057845
+          ],
+          "dots": [
+            50187,
+            884902
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "pivots": [
+            69508,
+            1417101
+          ],
+          "radial": [
+            29801,
+            318651
+          ],
+          "radial-deletions": [
+            68590,
+            1361238
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50506,
+            908418
+          ],
+          "six": [
+            55790,
+            1098645
+          ],
+          "switch": [
+            29421,
+            306923
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306906
+          ],
+          "weak": [
+            24561,
+            262706
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "deleted": "rd",
+          "depth": "arcml",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "order": [
+            2,
+            3,
+            1
+          ],
+          "partition": "776",
+          "physical": "s",
+          "polygons": "qpf",
+          "relays": "235a",
+          "run": true,
+          "six": "y",
+          "vector": "d"
+        },
+        "sha256": "5828040485a884da344165b32cebc6931a160e97d367d4f196162dba341bc7d2",
+        "vars": 69508
+      },
+      "normalized_types": 1,
+      "proof_bytes": 76603255,
+      "proof_sha256": "43817e84840cb861abcc4943d5cb55ef142396e4565e3f153f6492607b72a413",
+      "raw_types": 6,
+      "selected": 245655
+    },
+    "E776-out": {
+      "RUP": 227794,
+      "deletions": 227790,
+      "input": {
+        "bytes": 27402842,
+        "clauses": 1417097,
+        "sections": {
+          "MEC": [
+            17081,
+            223037
+          ],
+          "angular": [
+            67390,
+            1310964
+          ],
+          "blocks": [
+            37077,
+            713476
+          ],
+          "bridges": [
+            25621,
+            267320
+          ],
+          "cap-A": [
+            29421,
+            306917
+          ],
+          "closure": [
+            29801,
+            551205
+          ],
+          "collars": [
+            50472,
+            900460
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668669
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667485
+          ],
+          "deletions": [
+            50860,
+            1051929
+          ],
+          "depth": [
+            50990,
+            1057839
+          ],
+          "domain": [
+            69508,
+            1417097
+          ],
+          "dots": [
+            50187,
+            884896
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "pivots": [
+            69508,
+            1417095
+          ],
+          "radial": [
+            29801,
+            318645
+          ],
+          "radial-deletions": [
+            68590,
+            1361232
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50506,
+            908412
+          ],
+          "six": [
+            55790,
+            1098639
+          ],
+          "switch": [
+            29421,
+            306917
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306900
+          ],
+          "weak": [
+            24561,
+            262700
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "deleted": "rd",
+          "depth": "arcml",
+          "domain": "outside",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "partition": "776",
+          "physical": "s",
+          "polygons": "qpf",
+          "relays": "235a",
+          "run": true,
+          "six": "y",
+          "vector": "d"
+        },
+        "sha256": "b39139bba8ffab64a14140372e02e1de7965958d3c861f5a3f28ebcbe0f02004",
+        "vars": 69508
+      },
+      "normalized_types": 2,
+      "proof_bytes": 5515135,
+      "proof_sha256": "42626b252c6b58b74455bf007bdae268b42a37b91a457bab1c8d5d80c33e2dde",
+      "raw_types": 9,
+      "selected": 120421
+    },
+    "E866-211": {
+      "RUP": 1596319,
+      "deletions": 1596315,
+      "input": {
+        "bytes": 27514780,
+        "clauses": 1422743,
+        "sections": {
+          "MEC": [
+            17081,
+            223051
+          ],
+          "angular": [
+            67462,
+            1316579
+          ],
+          "blocks": [
+            37143,
+            714736
+          ],
+          "bridges": [
+            25621,
+            267334
+          ],
+          "cap-A": [
+            29421,
+            306931
+          ],
+          "closure": [
+            29801,
+            551219
+          ],
+          "collars": [
+            50538,
+            901820
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668662
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667499
+          ],
+          "deletions": [
+            50933,
+            1057580
+          ],
+          "depth": [
+            51062,
+            1063454
+          ],
+          "dots": [
+            50253,
+            886156
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "pivots": [
+            69580,
+            1422743
+          ],
+          "radial": [
+            29801,
+            318659
+          ],
+          "radial-deletions": [
+            68662,
+            1366880
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50572,
+            909728
+          ],
+          "six": [
+            55862,
+            1104254
+          ],
+          "switch": [
+            29421,
+            306931
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306914
+          ],
+          "weak": [
+            24561,
+            262714
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "deleted": "rd",
+          "depth": "arcml",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "order": [
+            2,
+            1,
+            1
+          ],
+          "partition": "866",
+          "physical": "s",
+          "polygons": "qpf",
+          "relays": "235a",
+          "run": true,
+          "six": "y",
+          "vector": "d"
+        },
+        "sha256": "6044b2303c4b76c64017a9c77ba86e574521e2cd93faa225aa3b24be129f2e3a",
+        "vars": 69580
+      },
+      "normalized_types": 1,
+      "proof_bytes": 57133026,
+      "proof_sha256": "fd097cadfbd2ad8ca80e4facdd0f828d8b206a7e7c79b79bcc99767e52987932",
+      "raw_types": 3,
+      "selected": 232758
+    },
+    "E866-312": {
+      "RUP": 1576234,
+      "deletions": 1576219,
+      "input": {
+        "bytes": 27514779,
+        "clauses": 1422743,
+        "sections": {
+          "MEC": [
+            17081,
+            223051
+          ],
+          "angular": [
+            67462,
+            1316579
+          ],
+          "blocks": [
+            37143,
+            714736
+          ],
+          "bridges": [
+            25621,
+            267334
+          ],
+          "cap-A": [
+            29421,
+            306931
+          ],
+          "closure": [
+            29801,
+            551219
+          ],
+          "collars": [
+            50538,
+            901820
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668662
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667499
+          ],
+          "deletions": [
+            50933,
+            1057580
+          ],
+          "depth": [
+            51062,
+            1063454
+          ],
+          "dots": [
+            50253,
+            886156
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "pivots": [
+            69580,
+            1422743
+          ],
+          "radial": [
+            29801,
+            318659
+          ],
+          "radial-deletions": [
+            68662,
+            1366880
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50572,
+            909728
+          ],
+          "six": [
+            55862,
+            1104254
+          ],
+          "switch": [
+            29421,
+            306931
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306914
+          ],
+          "weak": [
+            24561,
+            262714
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "deleted": "rd",
+          "depth": "arcml",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "order": [
+            3,
+            1,
+            2
+          ],
+          "partition": "866",
+          "physical": "s",
+          "polygons": "qpf",
+          "relays": "235a",
+          "run": true,
+          "six": "y",
+          "vector": "d"
+        },
+        "sha256": "8d704575c36498b666b1c86b0c370e709a497a8baa0ab2c4d5ca0040aeb12768",
+        "vars": 69580
+      },
+      "normalized_types": 1,
+      "proof_bytes": 55174981,
+      "proof_sha256": "2587dee532b53f8962e1399314f235b908d551239869ab772eea7f7b6368f61f",
+      "raw_types": 6,
+      "selected": 231224
+    },
+    "E866-out": {
+      "RUP": 98789,
+      "deletions": 98782,
+      "input": {
+        "bytes": 27514751,
+        "clauses": 1422739,
+        "sections": {
+          "MEC": [
+            17081,
+            223045
+          ],
+          "angular": [
+            67462,
+            1316573
+          ],
+          "blocks": [
+            37143,
+            714730
+          ],
+          "bridges": [
+            25621,
+            267328
+          ],
+          "cap-A": [
+            29421,
+            306925
+          ],
+          "closure": [
+            29801,
+            551213
+          ],
+          "collars": [
+            50538,
+            901814
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668656
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667493
+          ],
+          "deletions": [
+            50933,
+            1057574
+          ],
+          "depth": [
+            51062,
+            1063448
+          ],
+          "domain": [
+            69580,
+            1422739
+          ],
+          "dots": [
+            50253,
+            886150
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "pivots": [
+            69580,
+            1422737
+          ],
+          "radial": [
+            29801,
+            318653
+          ],
+          "radial-deletions": [
+            68662,
+            1366874
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50572,
+            909722
+          ],
+          "six": [
+            55862,
+            1104248
+          ],
+          "switch": [
+            29421,
+            306925
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306908
+          ],
+          "weak": [
+            24561,
+            262708
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "deleted": "rd",
+          "depth": "arcml",
+          "domain": "outside",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "partition": "866",
+          "physical": "s",
+          "polygons": "qpf",
+          "relays": "235a",
+          "run": true,
+          "six": "y",
+          "vector": "d"
+        },
+        "sha256": "15294dcc5ef4c5acd54a05b1637cd65a738fa1ff30f0f56d71a348e5a63b3682",
+        "vars": 69580
+      },
+      "normalized_types": 6,
+      "proof_bytes": 1983954,
+      "proof_sha256": "bb35dabd4acf34fc0dd5fb54cf26f079da79f0d55f251d8b8e534c5ad7c167f0",
+      "raw_types": 30,
+      "selected": 69026
+    },
+    "E875-221": {
+      "RUP": 532984,
+      "deletions": 532975,
+      "input": {
+        "bytes": 19508210,
+        "clauses": 1062004,
+        "sections": {
+          "MEC": [
+            17081,
+            223059
+          ],
+          "blocks": [
+            37221,
+            715989
+          ],
+          "bridges": [
+            25621,
+            267342
+          ],
+          "cap-A": [
+            29421,
+            306939
+          ],
+          "closure": [
+            29801,
+            551227
+          ],
+          "collars": [
+            50616,
+            903173
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668643
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667507
+          ],
+          "deletions": [
+            51017,
+            1062004
+          ],
+          "dots": [
+            50331,
+            887409
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "radial": [
+            29801,
+            318667
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50650,
+            911058
+          ],
+          "switch": [
+            29421,
+            306939
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306922
+          ],
+          "weak": [
+            24561,
+            262722
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "order": [
+            2,
+            2,
+            1
+          ],
+          "partition": "875",
+          "relays": "235a",
+          "run": true,
+          "vector": "d"
+        },
+        "sha256": "d1f64bf50d8ada7b1e83496b9dfacf3384ae83381779f812e1be4f8c48867251",
+        "vars": 51017
+      },
+      "normalized_types": 1,
+      "proof_bytes": 15925557,
+      "proof_sha256": "69949c3797ac87e4c268e484bb2311fa57be970318a3b1eabb69be89734cfd96",
+      "raw_types": 6,
+      "selected": 128409
+    },
+    "E875-321": {
+      "RUP": 1317184,
+      "deletions": 1317180,
+      "input": {
+        "bytes": 27599785,
+        "clauses": 1427173,
+        "sections": {
+          "MEC": [
+            17081,
+            223059
+          ],
+          "angular": [
+            67545,
+            1320982
+          ],
+          "blocks": [
+            37221,
+            715989
+          ],
+          "bridges": [
+            25621,
+            267342
+          ],
+          "cap-A": [
+            29421,
+            306939
+          ],
+          "closure": [
+            29801,
+            551227
+          ],
+          "collars": [
+            50616,
+            903173
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668643
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667507
+          ],
+          "deletions": [
+            51017,
+            1062004
+          ],
+          "depth": [
+            51145,
+            1067857
+          ],
+          "dots": [
+            50331,
+            887409
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "pivots": [
+            69663,
+            1427173
+          ],
+          "radial": [
+            29801,
+            318667
+          ],
+          "radial-deletions": [
+            68745,
+            1371310
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50650,
+            911058
+          ],
+          "six": [
+            55945,
+            1108657
+          ],
+          "switch": [
+            29421,
+            306939
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306922
+          ],
+          "weak": [
+            24561,
+            262722
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "deleted": "rd",
+          "depth": "arcml",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "order": [
+            3,
+            2,
+            1
+          ],
+          "partition": "875",
+          "physical": "s",
+          "polygons": "qpf",
+          "relays": "235a",
+          "run": true,
+          "six": "y",
+          "vector": "d"
+        },
+        "sha256": "0b9286fd1ca9f774b217fb45e9559f10ae4e9ed0b8e80290627728f76237a5c3",
+        "vars": 69663
+      },
+      "normalized_types": 1,
+      "proof_bytes": 46194894,
+      "proof_sha256": "6060d8dc2acfc4c20ef609389c64a082eb106e917dca44f0e32829d494e1464d",
+      "raw_types": 6,
+      "selected": 224942
+    },
+    "E875-out": {
+      "RUP": 536489,
+      "deletions": 536484,
+      "input": {
+        "bytes": 19508179,
+        "clauses": 1061999,
+        "sections": {
+          "MEC": [
+            17081,
+            223053
+          ],
+          "blocks": [
+            37221,
+            715983
+          ],
+          "bridges": [
+            25621,
+            267336
+          ],
+          "cap-A": [
+            29421,
+            306933
+          ],
+          "closure": [
+            29801,
+            551221
+          ],
+          "collars": [
+            50616,
+            903167
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668637
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667501
+          ],
+          "deletions": [
+            51017,
+            1061998
+          ],
+          "domain": [
+            51017,
+            1061999
+          ],
+          "dots": [
+            50331,
+            887403
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "radial": [
+            29801,
+            318661
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50650,
+            911052
+          ],
+          "switch": [
+            29421,
+            306933
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306916
+          ],
+          "weak": [
+            24561,
+            262716
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "domain": "outside",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "partition": "875",
+          "relays": "235a",
+          "run": true,
+          "vector": "d"
+        },
+        "sha256": "c9ff25c6b7db8b31174f48d647606d8f9e38e604e66daf8a9e50da1cdcff6179",
+        "vars": 51017
+      },
+      "normalized_types": 11,
+      "proof_bytes": 15606096,
+      "proof_sha256": "60f270a3e19f48a5ef9f0ee21ec4df3ef82d5fa6c743a7612d528da6fc12b2a9",
+      "raw_types": 66,
+      "selected": 131202
+    },
+    "E884-p": {
+      "RUP": 439368,
+      "deletions": 439364,
+      "input": {
+        "bytes": 19772126,
+        "clauses": 1075413,
+        "sections": {
+          "MEC": [
+            17081,
+            223077
+          ],
+          "blocks": [
+            37456,
+            719690
+          ],
+          "bridges": [
+            25621,
+            267360
+          ],
+          "cap-A": [
+            29421,
+            306957
+          ],
+          "closure": [
+            29801,
+            551245
+          ],
+          "collars": [
+            50851,
+            907174
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668580
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667525
+          ],
+          "deletions": [
+            51270,
+            1075412
+          ],
+          "domain": [
+            51270,
+            1075413
+          ],
+          "dots": [
+            50566,
+            891110
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "radial": [
+            29801,
+            318685
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50885,
+            914990
+          ],
+          "switch": [
+            29421,
+            306957
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306940
+          ],
+          "weak": [
+            24561,
+            262740
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "domain": "paired",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "partition": "884",
+          "relays": "235a",
+          "run": true,
+          "vector": "d"
+        },
+        "sha256": "3c4e4284ea7261bc8852b1935f45a99db4b2cd2c8ce8af1a5701e5ca679ddb32",
+        "vars": 51270
+      },
+      "normalized_types": 8,
+      "proof_bytes": 11382472,
+      "proof_sha256": "f0b70f1a049bd2ae448d3bea373b77093a1ddf8182035263f9b0ace4dfe7e38e",
+      "raw_types": 39,
+      "selected": 127001
+    },
+    "E965": {
+      "RUP": 63598,
+      "deletions": 63592,
+      "input": {
+        "bytes": 19755527,
+        "clauses": 1074651,
+        "sections": {
+          "MEC": [
+            17081,
+            223069
+          ],
+          "blocks": [
+            37342,
+            718446
+          ],
+          "bridges": [
+            25621,
+            267352
+          ],
+          "cap-A": [
+            29421,
+            306949
+          ],
+          "closure": [
+            29801,
+            551237
+          ],
+          "collars": [
+            50737,
+            905830
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668617
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667517
+          ],
+          "deletions": [
+            51153,
+            1074651
+          ],
+          "dots": [
+            50452,
+            889866
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "radial": [
+            29801,
+            318677
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50771,
+            913606
+          ],
+          "switch": [
+            29421,
+            306949
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306932
+          ],
+          "weak": [
+            24561,
+            262732
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "partition": "965",
+          "relays": "235a",
+          "run": true,
+          "vector": "d"
+        },
+        "sha256": "c28bf3acba4f364a6e3154c29a2aada8bded88f5acba9bf78495cf5409aab870",
+        "vars": 51153
+      },
+      "normalized_types": 13,
+      "proof_bytes": 1401122,
+      "proof_sha256": "592f52d48f6ca7f9e32022d900a6880f4cb0d8b7cb6782cb81e2b67f02a058b7",
+      "raw_types": 78,
+      "selected": 56914
+    },
+    "E974": {
+      "RUP": 45521,
+      "deletions": 45518,
+      "input": {
+        "bytes": 19908252,
+        "clauses": 1082417,
+        "sections": {
+          "MEC": [
+            17081,
+            223085
+          ],
+          "blocks": [
+            37511,
+            720899
+          ],
+          "bridges": [
+            25621,
+            267368
+          ],
+          "cap-A": [
+            29421,
+            306965
+          ],
+          "closure": [
+            29801,
+            551253
+          ],
+          "collars": [
+            50906,
+            908483
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668573
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667533
+          ],
+          "deletions": [
+            51333,
+            1082417
+          ],
+          "dots": [
+            50621,
+            892319
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "radial": [
+            29801,
+            318693
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            50940,
+            916234
+          ],
+          "switch": [
+            29421,
+            306965
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306948
+          ],
+          "weak": [
+            24561,
+            262748
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "partition": "974",
+          "relays": "235a",
+          "run": true,
+          "vector": "d"
+        },
+        "sha256": "ad7910eddcf9f6a9d71f70df84b54f295b0a87fb5f3a28ddd3733da127062b9b",
+        "vars": 51333
+      },
+      "normalized_types": 13,
+      "proof_bytes": 838257,
+      "proof_sha256": "2524837646e43d232e5bc78a98740f14cfc041383c2ebe3af9e51e83faa6774f",
+      "raw_types": 78,
+      "selected": 48251
+    },
+    "E983": {
+      "RUP": 5381,
+      "deletions": 5377,
+      "input": {
+        "bytes": 20221104,
+        "clauses": 1098232,
+        "sections": {
+          "MEC": [
+            17081,
+            223117
+          ],
+          "blocks": [
+            37851,
+            725695
+          ],
+          "bridges": [
+            25621,
+            267400
+          ],
+          "cap-A": [
+            29421,
+            306997
+          ],
+          "closure": [
+            29801,
+            551285
+          ],
+          "collars": [
+            51246,
+            913679
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668485
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667565
+          ],
+          "deletions": [
+            51695,
+            1098232
+          ],
+          "dots": [
+            50961,
+            897115
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "radial": [
+            29801,
+            318725
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            51280,
+            921380
+          ],
+          "switch": [
+            29421,
+            306997
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            306980
+          ],
+          "weak": [
+            24561,
+            262780
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "partition": "983",
+          "relays": "235a",
+          "run": true,
+          "vector": "d"
+        },
+        "sha256": "e8807b39d78405bb566d93f8e24a73686dc1e2269fe5d52a802b753c82550f50",
+        "vars": 51695
+      },
+      "normalized_types": 13,
+      "proof_bytes": 72489,
+      "proof_sha256": "4a06755eb0dcc83e8f1a602de78ed80d8309d2c5d6c0de092c5f8ee239fddf99",
+      "raw_types": 78,
+      "selected": 10863
+    },
+    "E992": {
+      "RUP": 163,
+      "deletions": 159,
+      "input": {
+        "bytes": 20702592,
+        "clauses": 1122642,
+        "sections": {
+          "MEC": [
+            17081,
+            223165
+          ],
+          "blocks": [
+            38366,
+            732614
+          ],
+          "bridges": [
+            25621,
+            267448
+          ],
+          "cap-A": [
+            29421,
+            307045
+          ],
+          "closure": [
+            29801,
+            551333
+          ],
+          "collars": [
+            51761,
+            921198
+          ],
+          "column": [
+            17081,
+            215741
+          ],
+          "contra": [
+            29801,
+            668353
+          ],
+          "cross": [
+            9881,
+            128861
+          ],
+          "cycle4": [
+            29801,
+            667613
+          ],
+          "deletions": [
+            52243,
+            1122642
+          ],
+          "dots": [
+            51476,
+            904034
+          ],
+          "endpoints": [
+            17081,
+            203501
+          ],
+          "radial": [
+            29801,
+            318773
+          ],
+          "rank": [
+            9881,
+            125801
+          ],
+          "records": [
+            17081,
+            187181
+          ],
+          "relays": [
+            51795,
+            928824
+          ],
+          "switch": [
+            29421,
+            307045
+          ],
+          "triangles": [
+            17081,
+            222581
+          ],
+          "valleys": [
+            29421,
+            307028
+          ],
+          "weak": [
+            24561,
+            262828
+          ]
+        },
+        "settings": {
+          "bands": "d",
+          "close": "tpo4",
+          "flags": "zj",
+          "kids": "jhwd",
+          "laws": "Rt",
+          "partition": "992",
+          "relays": "235a",
+          "run": true,
+          "vector": "d"
+        },
+        "sha256": "bd4b1f440661ef111dca9c66ca9435793d6f4e830a2d90c9c53aef31a9cc9c1b",
+        "vars": 52243
+      },
+      "normalized_types": 8,
+      "proof_bytes": 1408,
+      "proof_sha256": "7b93e105635031e22a4af0f099af92a11572daca4d42879c6059cb94dc291d90",
+      "raw_types": 39,
+      "selected": 218
+    }
+  }
+}

@@ -1,0 +1,3144 @@
+\documentclass[11pt,oneside,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdftitle={Pinned distances in large convex polygons},
+ pdfauthor={Puniru},
+ pdfsubject={Working paper for independent review, Erdos problem 982}}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rot}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\inv}{^{-1}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Inc}{\mathcal I}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\raggedbottom
+\begin{document}
+\pagenumbering{roman}
+\thispagestyle{empty}
+\begin{center}
+{\large Erd\H{o}s problem 982\par}
+\vspace{3mm}
+{\large\bfseries Working paper for independent review\par}
+\vspace{15mm}
+{\LARGE\bfseries Pinned distances in large convex polygons\par}
+\vspace{4mm}
+{\large An explicit finite reduction and the equality cases\par}
+\vspace{9mm}
+Puniru\\[2pt]
+December 2026
+\end{center}
+\vspace{8mm}
+
+\noindent\textbf{Abstract.}
+Let $P$ consist of $n$ points in the real plane, all extreme in
+their convex hull. Write $d_p$ for the number of distinct positive
+distances from $p$ to the other points of $P$. We prove that
+\[
+ n>10^{523506016}\quad\Longrightarrow\quad
+ \sum_{p\in P}d_p\ge\binom n2,\qquad
+ \max_{p\in P}d_p\ge\lfloor n/2\rfloor.
+\]
+Both equality cases are determined in this range. For every order,
+the total number of entries in distance layers of size at least
+three is $O(n^{2-1/192018})$ with an explicit constant.
+In particular the minimum possible maximum, divided by $n$,
+tends to $1/2$. The layer estimate turns a small pinned sum into disjoint equal-distance
+matchings with a small defect. We find an interval with ordered
+partners, extend its distance identities to integer arrays, and
+obtain a positive proportion of the vertices on one circle. A
+circle incidence estimate and a three-pin calculation then give
+an exact description up to a small number of insertions and
+deletions. Direct counting finishes the proof. The remaining
+finite range is far too large for a direct application of real
+quantifier elimination.
+
+\vfill
+\noindent\textbf{Status.}
+The component arguments have received internal checks of varying
+scope. An independent reading of the complete argument, including
+the cutoff, is still needed. AI tools assisted with exploration,
+writing and checks. This working paper has not undergone peer review
+or formal verification. Neither finite-order certificates nor a
+search over the remaining orders enter the proof.
+\clearpage
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+\chapter{The statements and the reduction}\label{ch:main}
+
+\section{Two sharp bounds}
+Throughout, a strictly convex set $P$ means $n\ge3$ distinct
+points in the real Euclidean plane, each a vertex of their convex
+hull. Thus no three are collinear. We count distinct positive
+distances, without multiplicity. Set
+\[
+ d_p=\#\{|p-x|:x\in P\setminus\{p\}\},\qquad
+ S(P)=\sum_{p\in P}d_p,\qquad b(P)=\max_{p\in P}d_p,
+ \qquad f(n)=\min_{|P|=n} b(P)
+\]
+where the minimum is over strictly convex sets. Erd\H os problem
+982 asks if $b(P)\ge\lfloor n/2\rfloor$ always holds. The regular
+polygon shows that this would give the exact value of $f(n)$.
+For the question and an isosceles-triangle approach
+see~\cite{NPPZ}. Fishburn~\cite{Fishburn} records the stronger
+sum conjecture $S(P)\ge\binom n2$.
+
+A \emph{template of order $h$}, $h\ge3$, is either a regular
+$h$-gon or the union of two concentric regular $h$-gons of distinct
+positive radii with angle offset $\pi/h$ modulo $2\pi/h$.
+The grid of either template consists of the $2h$ rays from its
+centre spaced by $\pi/h$, including every vertex ray. A single
+regular $h$-gon occupies every other grid ray. We describe
+configurations up to similarities. All items in the lists below
+are subject to strict convexity. In particular an insertion is
+allowed only when all resulting sites remain extreme.
+
+\begin{theorem}[Large orders]\label{th:large}
+For every integer $n>10^{523506016}$,
+\begin{equation}\label{eq:goals}
+          S(P)\ge \binom n2,\qquad b(P)\ge\lfloor n/2\rfloor .
+\end{equation}
+The two equality lists in this range are as follows.
+\begin{enumerate}
+\item For odd $n$, equality in either bound holds if and only if
+$P$ is a regular $n$-gon.
+\item For even $n=2h$, equality in the sum holds if and only if
+$P$ is a two-orbit template of order $h$ with ratio of smaller to
+larger radius
+\[
+ \begin{cases}
+ (\cos(\pi/h)+\sqrt{\cos^2(\pi/h)+3})/3,& h\ \text{even},\\
+ 2\cos(\pi/(2h))-1,&h\ \text{odd}.
+ \end{cases}
+\]
+\item For even $n=2h$, equality in the maximum holds precisely for
+a regular $n$-gon, a two-orbit template of order $h$, a regular
+$(n+1)$-gon with one vertex deleted, or a regular $(n-1)$-gon
+with one site added on an unoccupied grid ray.
+\end{enumerate}
+\end{theorem}
+
+The convexity condition for an unedited two-orbit template is
+that the radius ratio exceed $\cos(\pi/h)$. The proof of
+Theorem~\ref{th:edits} includes its necessity and sufficiency.
+The maximum assertion of Theorem~\ref{th:large} is equivalently
+$f(n)=\lfloor n/2\rfloor$ in the indicated range. The strict
+inequality on the order is intentional.
+
+\section{How the proof fits together}
+
+A layer $H(p,r)$ is the nonempty set of targets at positive
+distance $r$ from a pin $p$. At each pin choose disjoint pairs
+of distinct targets from the same layer, using any number of
+pairs, possibly none. Let $\M$ contain \emph{both} orders
+$(p,x,y),(p,y,x)$ of each chosen pair. Its defect is
+$\eta=1-|\M|/n^2$. Each self-position is missing, so
+$\eta\ge1/n$. Write $L_3$ for the sum of the sizes of all
+layers of size at least three, over all pins.
+
+\begin{theorem}[Inverse statement]\label{th:matching}
+Let $n\ge10^{1200}$. If there exists a system of the above
+matchings with $\eta\le10^{-110}$, there is a template $V$ of
+order $h\ge0.49n$ with
+\[
+             |P\triangle V|\le32\cdot10^{-6}n<h/12 .
+\]
+In this case \eqref{eq:goals} and both equality lists hold.
+\end{theorem}
+
+\begin{proof}
+Fix one such system. Theorem~\ref{t:protected} gives a consecutive
+interval $S$ of $N\ge10^{-17}n$ sites on a shallow chain $J$.
+At every site of $J$ the distances along the chain increase
+strictly in both directions away from that site. For each $p_i\in S$
+the closed disk centred at $p_i$ of radius
+$R_i=\max_{x\in S}|p_i-x|$ meets $P$ only inside $J$.
+A matched pair meeting this disk lies wholly inside it. If $m_i$
+counts its unmatched positions, including the pin itself, then
+\[
+             \sum_{i=1}^{N}m_i
+      \le \eta n^2\le10^{-76}N^2\le10^{-75}N^2.
+\]
+Theorem~\ref{t:circle} puts at least $0.48N$ sites on one circle.
+Denote by $a$ the total number of sites of $P$ on that circle.
+In particular $a\ge10^{-18}n$. Since $n\ge10^{1200}$ we have
+\[
+       \eta+13n^{-1/14}\le10^{-110}+13\cdot10^{-85}
+                 < 10^{-76}\le10^{-40}(a/n)^2 .
+\]
+Theorem~\ref{th:onecircle}, using Theorems~\ref{th:inc} and
+\ref{th:mixed}, now gives the asserted template. Its edit distance
+is at most $h/12$, since $12\cdot32\cdot10^{-6}<0.49$.
+Theorem~\ref{th:edits} gives the inequalities and the necessity
+of the equality lists. For sufficiency, each listed configuration
+is at distance zero or one from its stated template, whose order
+is at least $12$ here, and the same theorem supplies the direct
+counts. In particular the one-edit alternatives require an odd
+regular starting polygon and have even resulting order.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:large}]
+If $S(P)>n^2/2$, both inequalities are strict by averaging.
+Suppose henceforth $S(P)\le n^2/2$. Let $s$ count all singleton
+layers, with their pins. Summing $2-g$ over all layer sizes $g$
+gives
+\[
+ s=2S(P)-n(n-1)+\sum_g(g-2)_+\le n+L_3,
+ \qquad u_+=\max(u,0).
+\]
+Use every layer of size two as a matched pair and use no other
+layer. The resulting defect satisfies
+\begin{equation}\label{eq:globalmiss}
+     \eta=\frac{n+s+L_3}{n^2}\le\frac2n+\frac{2L_3}{n^2}.
+\end{equation}
+In Chapter~\ref{ch:layers}, $M$ denotes the number of disjoint
+target triples selected in layers, taking $\lfloor g/3\rfloor$
+per layer. Each triple is ordered once. We have $L_3\le5M$.
+Theorem~\ref{th:layers} is proved there in the form
+\eqref{eq:inverse}. With $\delta=10^{-112}$ this gives
+\[
+  M\ge10^{-112}n^2\quad\Longrightarrow\quad
+  n\le10^{502000000+192018\cdot112}=10^{523506016}.
+\]
+Thus $M<10^{-112}n^2$ at the asserted orders. By
+\eqref{eq:globalmiss},
+$\eta<2/n+10\cdot10^{-112}<10^{-110}$, and the order
+assumption of Theorem~\ref{th:matching} is also satisfied.
+This proves all the claims.
+\end{proof}
+
+\section{Review guide and notation}
+
+Chapter~\ref{ch:layers} proves the only estimate needed to enter
+the small-defect regime. It is independent of all later chapters.
+The proof constructs a family of functional identities from many
+finite samples. Its analytic patch need not contain those samples.
+The degree bounds, descent, translation obstruction and final
+choice of parameters are included there.
+
+Chapters~\ref{ch:protect} and~\ref{ch:array} have separate roles.
+The first uses projection quantiles and a signed count across a
+cut to obtain protection. The second uses protection, the local
+defect and strict convexity to obtain a circle. It extends one
+array of distance equations, without assuming that the polygon
+is close to a regular one.
+
+Chapter~\ref{ch:inc} proves a circle incidence estimate independent
+of the matching. Chapter~\ref{ch:three} uses it first on the circle,
+then a three-pin argument for the full set. Chapter~\ref{ch:edit}
+is a finite calculation for a template with edits. The upper bound
+on the edit distance is the only approximation needed there.
+
+Throughout, $\eta$ denotes matching defect and $S(P)$ the full
+pinned sum. The interval $S$ in Chapters~\ref{ch:protect}
+and~\ref{ch:array} is a set of sites. Scalar auxiliary parameters
+such as $m,N,D,h$ are local to each argument and are specified
+where used. The richness threshold for rotations in
+Chapter~\ref{ch:layers} is $\tau$. The lifted point there has
+its squared norm first. In Chapter~\ref{ch:array} we put the norm
+last and permute the corresponding linear functionals. We use
+$\TT$ for the unit circle, with angular order modulo $2\pi$.
+
+\section{Which finite instances remain?}
+For any fixed $n\ge3$ put $m=\lfloor n/2\rfloor$ and write
+$p_i=(x_i,y_i)$ for $n$ pairs of real variables. The existence
+of a counterexample to the pinned maximum at this order is
+equivalent to real feasibility of the following finite system.
+\begin{align*}
+ &\det(p_j-p_i,p_k-p_i)>0
+            &&(1\le i<j<k\le n),\\
+ &\prod_{\substack{a,b\in T\\a<b}}
+ \big(|p_i-p_a|^2-|p_i-p_b|^2\big)=0
+            &&\left(\begin{array}{l}
+                      1\le i\le n,\ T\subseteq\{1,\ldots,n\}\setminus\{i\},\\[-1pt]
+                      |T|=m
+                    \end{array}\right).
+\end{align*}
+The strict determinant inequalities give distinct vertices in
+counterclockwise convex order. Every directed boundary edge has
+all remaining sites strictly to its left, including the closing
+edge by cyclic permutation. Conversely any strictly convex set
+admits this numbering. Each product condition requires two equal
+distances among its $m$ targets. An empty product is one. Thus
+all the products vanish exactly when every pin has fewer than
+$m$ distinct positive distances.
+
+Real closed field quantifier elimination decides each of these
+finite systems, and a feasible one has an algebraic realization
+by transfer to the real algebraic numbers~\cite{Coste}. Theorem~\ref{th:large}
+leaves only $3\le n\le10^{523506016}$ to test. For the maximum
+alone one may restrict a search for a least counterexample to
+even $n$. Deleting one point of an odd counterexample of order
+$2k+1\ge5$ leaves a counterexample of order $2k$, since the
+threshold remains $k$ and no surviving count increases. The
+triangle case is immediate. This observation does not assert a
+similar deletion rule for the sum or for its equality cases.
+No enumeration up to the cutoff is claimed.
+
+\chapter{A power bound for multiple distance layers}\label{ch:layers}
+
+\section{The incidence estimate}\label{sec:incidence}
+
+Let $P\subset\RR^2$ be a set of $n$ distinct points, all vertices of their convex hull. In particular no three points are collinear. A \emph{layer} at $p\in P$ is a nonempty set
+\begin{equation*}
+ H(p,r)=\{x\in P:|x-p|=r\}\,,\qquad r>0\,.
+\end{equation*}
+Write $d_p$ for the number of layers at~$p$. Erd\H os asked whether some vertex always has $d_p\ge\lfloor n/2\rfloor$. The regular polygon shows that this would be sharp. For the problem and a bound via counts of isosceles triangles see~\cite{NPPZ}. Fishburn~\cite{Fishburn} records the stronger conjecture that $\sum_p d_p\ge\binom n2$. Our estimate gives its leading term. Chapter~\ref{ch:main} uses the estimate to prove both exact bounds for large orders.
+
+\begin{theorem}\label{th:layers}
+With $c=1/192018$ and $C=5\cdot10^{502000000/192018}$, every such set satisfies
+\begin{equation}\label{eq:large}
+ \sum_{p\in P}\ \sum_{\substack{r>0\\ |H(p,r)|\ge3}} |H(p,r)|\ \le\ C n^{2-c}\,.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:mean}
+Uniformly in~$P$,
+\begin{equation*}
+ \frac1n\sum_{p\in P}d_p \ \ge\ \frac{n-1}{2}-O(n^{1-c})\,.
+\end{equation*}
+Thus $f(n)=\min_{|P|=n}\max_{p\in P}d_p$ satisfies $f(n)/n\to1/2$, where the minimum is taken in strictly convex position.
+\end{corollary}
+\begin{proof}
+A layer of size~$g$ contributes $2-g$ to $2d_p-(n-1)$. Drop the positive contributions and use~\eqref{eq:large}.
+\end{proof}
+
+In each layer of size $g\ge3$ take $\lfloor g/3\rfloor$ pairwise disjoint triples of targets and order each triple. Call a resulting quadruple $(p,y_1,y_2,y_3)$ an event, and denote the number of events by $M$. Since $g\le5\lfloor g/3\rfloor$, the sum in~\eqref{eq:large} is at most $5M$. A pin and a target determine at most one event. In a block of consecutive pins, if all the targets lie off the block, even two targets determine at most one event. Indeed any two pins equidistant from the two targets lie on opposite sides of their line. Otherwise the nearer pin lies in the triangle of the farther pin and the targets. The pins of the block are on the same side.
+
+We prove that for $0<\delta\le1$,
+\begin{equation}\label{eq:inverse}
+ M\ge\delta n^2\quad\Longrightarrow\quad n\le 10^{502000000}\delta^{-192018}.
+\end{equation}
+This form will be useful for very small positive densities.
+
+\paragraph{Plan of the proof.}
+For a block of $K$ pins, sort the remaining points by their distance from the first pin. Most events in a suitable block have all three targets close in this order. In a short interval of ranks we can express the targets in many events by linear functions of the lifts of three anchor targets. The possible functions depend only on the pins. Each polynomial equation that fails to hold identically on the current irreducible variety cuts its dimension by at least one. This gives polynomially many descriptions, even though there could be exponentially many lists of equalities.
+
+Repeated occurrences of the same functions let us regard the three targets as maps on one connected manifold. The maps themselves vary in three finite-dimensional families. When the pin varies in two dimensions, the variations of the squared distances force a rotation, or force three points of a curve to coalesce at an ordinary critical point. Both alternatives are excluded. When the pins lie on a curve, the target families also have dimension one. The last step is to rule out simultaneous translations on those four curves.
+
+\paragraph{Quantitative inputs.}
+We include the count for two ordered rows, the dimension bound
+from three fixed labels, the projection selection rule and the
+comparison of quadratic and cubic directions. The quantitative
+bounds use descent on a complex variety of dimension at most
+six and explicit projection estimates.
+
+\section{Rotations with many matches}\label{sec:rot}
+
+For a direct isometry $g$ write
+\[
+ D_g=\{x\in P:g x\in P\},\quad R_g=g D_g,\quad w(g)=|D_g|/n.
+\]
+We call $g$ $\tau$-rich if $w(g)\ge\tau$. It is essential to count distinct centres. A vertex at the centre of an equally spaced short circular arc can support many rich rotations.
+
+\begin{lemma}\label{lem:rot}
+If at least $\rho n$ distinct members of $P$ are centres of nonidentity $\tau$-rich rotations, with $0<\rho,\tau\le1$, then
+\[
+                    n\le 10^5\rho^{-2}\tau^{-8}.
+\]
+\end{lemma}
+\begin{proof}
+First, for $\epsilon n\ge8$ there are at most $32 n\epsilon^{-3}$ $\epsilon$-rich direct isometries. Indeed the points of $D_g$ and their images in $R_g$ have the same cyclic order. The forward rank gaps of consecutive points in each list, measured in $P$, sum to $n$. At least $\epsilon n/2$ consecutive pairs have both gaps at most $4/\epsilon$. There are at most $(4n/\epsilon)^2$ ways to prescribe the two ordered chords, and a direct isometry is determined by the image of one ordered chord.
+
+A nonzero translation maps at most two points of $P$ into $P$. Rotate its vector to the horizontal. Each translated pair is a full horizontal section of the hull, with a possible supporting edge allowed. The width is a concave function of height. Three equal widths force it to be constant between the extreme heights. The right and left endpoint functions, respectively concave and convex, are then affine there, contradicting extremality of the middle endpoints.
+
+It follows that distinct direct isometries of the same angle have at most two common matched inputs. For $s>0$ distinct $\epsilon$-rich isometries of one angle, let $I$ be their total number of matched inputs, counted with multiplicity. Then $I\ge s\epsilon n$. Cauchy--Schwarz on the input multiplicities gives
+\[
+ I^2/n\le I+2s^2\le I+2I^2/(\epsilon^2 n^2).
+\]
+For $n>4/\epsilon^2$ this gives $I<2n$, so there are at most $2/\epsilon$ such isometries per angle.
+
+Now select one of the specified rotations per centre. Denote their set by $\mathcal A$, with $m=|\mathcal A|\ge\rho n$. By Cauchy--Schwarz on the incidence multiplicities of $D_g\times R_g$ in $P^2$,
+\begin{equation}\label{eq:inout}
+ \tau^4 m^2\le
+ \sum_{g,h\in\mathcal A}\frac{|D_g\cap D_h|\,|R_g\cap R_h|}{n^2}
+ \le \sum_{g,h\in\mathcal A} w(gh^{-1})w(h^{-1}g).
+\end{equation}
+For the upper bound, apply $h$ to the common inputs and $g^{-1}$ to the common outputs.
+
+Put $c=gh^{-1}$ and $d=h^{-1}g$. These two isometries have the same angle, and $c=h d h^{-1}$. If the angle is nonzero, a prescribed $(c,d)$ arises at most twice. Indeed $h$ sends the centre of $d$ to that of $c$. If those centres are distinct, the centre of $h$ lies on their perpendicular bisector, which contains at most two vertices. If they coincide, the centre of $h$ is that common point. Our choice of one rotation per centre and the identity $g=c h$ finish the count.
+
+For pairs with nonzero product angle and $w(c) w(d)\ge t$, $4/\sqrt n\le t\le1$, suppose first $w(c)\ge w(d)$. Group $w(c)$ in dyadic intervals $[a,2a)$ with $a=2^j\sqrt t$, $j\ge0$. There are at most $32 n/a^3$ choices for $c$ and, once it is fixed, at most $4a/t$ choices for $d$. Here $w(d)\ge\max(t,t/(2a))$ and the two estimates above apply. Thus the number of pairs, including the opposite order, is bounded by
+\[
+ 512\sum_{j\ge0}\frac{n}{t(2^j\sqrt t)^2}\le 700n/t^2.
+\]
+Integrating this bound above $4/\sqrt n$ and using $m^2$ below that threshold gives a contribution at most
+\[
+ \frac{4m^2}{\sqrt n}+\int_0^\infty\min(m^2,700n/t^2)\,\dd t
+ \le 60m\sqrt n ,
+\]
+since $m\le n$. The case of zero angle contributes at most $m+4m^2/n^2$, from identical rotations and nonzero translations respectively. Thus~\eqref{eq:inout} gives $\tau^4m\le 65\sqrt n$, proving the claim. If $n<16$ the conclusion holds directly.
+\end{proof}
+
+\section{Degree bounds and smooth real patches}\label{sec:degree}
+
+Throughout the proof a complex algebraic set in affine space has
+degree equal to the sum of the projective degrees of the closures
+of its irreducible components, including components of different
+dimensions. We use two standard facts (see Krick, Pardo and
+Sombra~\cite[Section 1.2.1]{KPS}). Intersecting two sets costs at
+most the product of their degrees, and taking the Zariski closure
+of a linear projection does not increase degree. In particular,
+cutting a set of dimension $q$ and degree $D$ by any number of equations
+of degree at most $d\ge1$ gives total degree at most $Dd^q$.
+Indeed, on each irreducible component discard identities and
+intersect with one remaining equation, decreasing dimension.
+Induct on the dimension and sum over components. Products with
+a full affine space preserve degree, as follows for example
+by using generic complementary linear sections and solving first
+in the added coordinates.
+
+Here and below the closure of an algebraic projection means Zariski
+closure. We give details of the other degree estimates we will need.
+
+\begin{lemma}\label{lem:degree}
+Let $Z\subset\CC^k$ be irreducible, of dimension $q$ and degree
+$D$, and let $t_1,\dots,t_q$ be linear forms algebraically independent
+on $Z$.
+\begin{enumerate}
+\item If $x\notin Z$ some polynomial of degree at most $D$
+vanishes on $Z$ and not at $x$.
+\item There is a polynomial of degree at most $(k-q)D$, nonzero
+on a dense open subset of $Z$, off whose zero set $Z$ is smooth
+and the $t_i$ are local coordinates.
+\item Either $Z$ is invariant under complex conjugation and has a
+smooth real point, or its real points are covered by a hyperplane
+section or, more generally, a polynomial section of degree at most
+$kD$ proper in $Z$ when $k\ge1$.
+In the first alternative any nonempty real open patch in its
+smooth real locus is Zariski dense.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion use a linear projection to $\CC^{q+1}$.
+Take its projective centre at infinity disjoint from the closure
+of the directions from $x$ to $Z$ in $\mathbb P^{k-1}$.
+This is possible since those directions have dimension at most $q$
+and the centre has dimension $k-q-2$, with the identity projection
+allowed when $q=k-1$. The avoided set includes the points at infinity
+of the projective closure of $Z$, by projecting from $x$.
+The projective map is defined there and on the whole closure.
+Its image is closed by projectivity and does not contain the
+projection of $x$. Each fibre within $Z$ is finite, since its
+projective closure avoids infinity. Hence the projected affine
+closure is a hypersurface of degree at most $D$. Pull back its
+equation.
+
+For the second assertion complete the $t_i$ to linear coordinates.
+For each additional coordinate $y$, the projection on $(t,y)$
+has irreducible hypersurface closure of degree at most $D$.
+Its defining equation $F(t,y)$ depends on $y$, and $F_y$ is
+generically nonzero there by characteristic zero. Take the product
+of these derivatives. Off its zero set the $k-q$ equations have
+independent gradients in the added coordinates. Since the local
+dimension of $Z$ is $q$, the Jacobian criterion and implicit
+function theorem give the assertion. An empty product means one.
+
+For the third assertion, if $Z$ is not invariant, apply the first
+part to its conjugate with a point of $Z$ outside the conjugate.
+If $Z$ is invariant but has no smooth real point, use the second
+part with any maximal algebraically independent list of coordinate
+functions. Finally, on a smooth real patch of an invariant $Z$
+one can use real coordinate functions as analytic parameters.
+Vanishing on an open subset of such a patch gives vanishing on a
+complex open patch by analytic continuation, and hence on $Z$
+since a proper closed subset has smaller dimension.
+\end{proof}
+
+We recall two consequences for linear projections of irreducible
+varieties. Their closures are irreducible. At a generic point the
+rank of a projection onto its image closure is the dimension of
+that closure. For the latter fact choose independent projected
+coordinates in a maximal list, extend them to a maximal independent
+list on the source and use Lemma~\ref{lem:degree} on source and
+image. These rank conclusions hold simultaneously on a nonempty
+Zariski open set for any finite list of projections. If the source
+has a Zariski dense smooth real locus and the maps are real, they
+hold on a small real analytic patch, with image in the corresponding
+smooth real loci. We use the constant rank theorem there. In
+particular a dominant projection is locally a submersion on such
+a patch. A real patch can be chosen semialgebraic by cutting the
+implicit graphs in small boxes.
+
+We also use complex elimination. The image of a constructible
+set by coordinate projection is constructible, by Chevalley's
+theorem~\cite{Chev}. In particular a dense constructible subset of
+an irreducible variety contains a nonempty Zariski open set.
+A bounded constructible subset of $\CC$ is finite.
+No degree bound for general quantifier elimination is used.
+For real semialgebraic maps we use only the qualitative facts of
+semialgebraic projection and dimension, for which
+see~\cite[Sections 2.1--2.3 and 3.3]{Coste}.
+
+\section{The obstruction to simultaneous translations}\label{sec:linear}
+
+The next lemma concerns arbitrary arcs of curves. It will be applied after choosing new local parameters on four different curves.
+
+\begin{lemma}\label{lem:translate}
+Let $b\in\RR\setminus\{0,1\}$, and put $B=\{0,1,b\}$. There are no real analytic plane maps $p(a)$ and $X_c(t)$, $c\in B$, each with image in no line on any open interval, for which
+\begin{equation}\label{eq:tr}
+ |X_c(s+c a)-p(a)|^2
+ \quad\text{is independent of }c\in B
+\end{equation}
+on a nonempty open rectangle of $(a,s)$.
+\end{lemma}
+
+\begin{proof}
+Put $v(a)=(1,p_1(a),p_2(a))$ and $F_c=(|X_c|^2,-2X_{c,1},-2X_{c,2})^t$. For $c\ne0$ we have
+\begin{equation*}
+ v(a)F_0(s)=v(a)F_c(s+c a)\,.
+\end{equation*}
+Choose $a_0$ where $v,v',v''$ are independent. Such points exist since a regular arc with zero curvature lies on a line. Take derivatives of orders $j=0,\ldots,5$ in $a$ at~$a_0$. This gives a homogeneous system of constant-coefficient differential equations for the six coordinates of $F_0(s),F_c(s+c a_0)$. With $z$ standing for $\dd/\dd s$, row $j$ is
+\begin{equation*}
+ \left[v^{(j)}\ \bigg|\ -\sum_{h=0}^j\binom jh(cz)^{j-h} v^{(h)}\right]_{a_0}\,.
+\end{equation*}
+Its determinant has degree nine. In the second block the three derivative orders in a nonzero minor must be distinct. For maximal degree the rows used by this block must therefore be $3,4,5$ and the derivative orders $0,1,2$. The leading coefficient is, up to sign, $c^9\det(v,v',v'')^2$ times the determinant of $(\binom jh)_{3\le j\le5,\,0\le h\le2}$, which is one. Applying the adjugate shows that each coordinate is an exponential polynomial, a finite sum of polynomials times exponentials. This holds for all three lifts.
+
+These real functions extend to the entire real line in~$s$. The norm identities and~\eqref{eq:tr} persist by analyticity for all real $s$ and the original interval of $a$. Taking two distinct $a$'s, the triangle inequality bounds the change of $|X_1(t)|$ under translation by their difference by a fixed constant. Indeed each of the two norms at $s+a$ differs from $|X_0(s)|$ by at most $2|p(a)|$. Boundedness on one compact interval and iteration in both directions give $X_c(t)=O(1+|t|)$ for each $c$. Only purely imaginary exponents occur, with polynomial degrees at most one in the point coordinates and at most two in the squared norm. To see this, the individual exponential-polynomial terms can be isolated by finite linear combinations of translates. Choose a translation step separating the finitely many exponentials, and use the projections onto the generalized eigenspaces of this translation operator. Each term inherits the growth bound at both ends.
+
+Write the exponentials as $e^{i\omega s}$. There is a positive frequency, since otherwise the points move on lines. For any positive frequency $\omega$ of the lifts choose the largest polynomial degree at this frequency over the three lifts. Pair its coefficient vectors with $v(a)$ and call the resulting complex affine functions of the point $p$ by $L_c(p)$. Comparison in~\eqref{eq:tr} gives
+\begin{equation}\label{eq:mode}
+ L_c(p(a))=e^{-i\omega c a} L_0(p(a))\,.
+\end{equation}
+At least one form is nonzero and a nonzero complex affine form cannot vanish on the entire pin arc. Since the exponentials are independent, the three functions in~\eqref{eq:mode} form a basis of the complex span $\mathcal P$ of $1,p_1,p_2$.
+
+We give the frequency argument explicitly. Write $Q(a)=L_0(p(a))$, on an interval avoiding its zeros, and $E=-\omega B$. Then
+\begin{equation*}
+ \mathcal P=Q\,\spn_{\CC}\{e^{ita}:t\in E\}=\overline Q\,\spn_{\CC}\{e^{-ita}:t\in E\}\,.
+\end{equation*}
+The quotient $\overline Q/Q$ is a finite exponential sum since $0\in E$. Each frequency $u$ of this sum satisfies $u-E\subset E$, hence $u-E=E$. There is just one such $u$, and the three numbers of $E$ form an arithmetic progression. Subtract the middle shift from all shifts by changing the variable $s$, and relabel the targets. We now have shifts $-d,0,d$ with $d>0$. The change of variable is made in the original identity, without changing the point maps $X_c$ beyond relabelling them. The same argument for these shifts gives a middle form $L_0$ whose restriction to the pin arc has constant complex phase modulo sign.
+
+There is only one positive frequency. Indeed if $\nu>0$ also occurs, the quotient of its middle function by $Q$ in the centred notation, together with that quotient times $e^{\pm i\nu d a}$, belongs to the span with frequencies $-\omega d,0,\omega d$. Translating any frequency of the quotient both ways by $\nu d$ must give that same three-term progression together with the original frequency. This forces $\nu=\omega$.
+
+Identify the plane with~$\CC$. Each point map has the form
+\begin{equation*}
+ X_c(t)=A_c(t)+B_c(t)e^{i\epsilon_c\omega t}\,,\qquad \epsilon_c\in\{-1,1\}\,,
+\end{equation*}
+with polynomials of degree at most one and $B_c\ne0$. Indeed if both signs occurred in the complex point coordinate, the product of the positive-frequency coefficient and the conjugate of the negative-frequency coefficient would give a nonzero frequency $2\omega$ in the squared norm. At frequency $\omega$ the coefficient polynomial of the squared distance to $p$ is
+\begin{equation*}
+ B_c(t)(\overline{A_c(t)}-\bar p)
+ \quad\text{or}\quad
+ \overline{B_c(t)}(A_c(t)-p)\,,
+\end{equation*}
+according to the sign. Its leading coefficient as a form in $p$ is the form of~\eqref{eq:mode} since all three are nonzero at the common top degree. This form is constant precisely when $A_c$ is nonconstant. Otherwise it is an invertible similarity or opposite similarity in~$p$.
+
+The middle form must be constant, since its values have constant phase modulo sign on a nonlinear arc. The two outer forms are nonconstant by independence. Hence $A_0$ has degree one, $A_{\pm d}$ are constant, and the common top degree is exactly one. In particular $B_0$ is constant and $B_{\pm d}$ have degree one. The moduli of the outer forms are constant on the pin arc, which therefore lies on two circles centred at $A_{-d},A_d$. The centres must coincide. Write $A_{\pm d}=O$ and $B_{\pm d}(t)=u_\pm t+v_\pm$. The constant frequency in the two outer squared distances gives
+\begin{equation*}
+ |O-p(a)|^2+|u_+(s+d a)+v_+|^2
+ =
+ |O-p(a)|^2+|u_-(s-d a)+v_-|^2\,.
+\end{equation*}
+The coefficients of $sa$ have opposite nonzero signs. This is impossible.
+\end{proof}
+
+\section{Four curves and an ordered grid}\label{sec:grids}
+
+The following argument keeps track of the cost of passing from
+finite samples to analytic identities. We first give the local
+count and then the decomposition needed to apply it.
+
+\begin{lemma}\label{lem:web}
+Let $U\subset\RR^2$ be connected and open, with each horizontal
+and vertical section an interval or empty. Suppose $f,g$ are real
+analytic on $U$, with $f_t,f_s,g_t,g_s$ nowhere zero, and
+$f_tg_s-f_sg_t\ne0$ at a specified point of $U$. Assume that
+\[
+       P(t,s,f(t,s))=Q(t,s,g(t,s))=0
+\]
+for polynomials of degree at most an integer $D\ge1$ with their last partial
+derivatives nonzero on these graphs. A set $E\subset U$ has at
+least $\gamma m^2$ points, and each of $t,s,f(t,s),g(t,s)$
+takes at most $m$ values there, with $0<\gamma\le1$.
+Unless $m\le10^6 D^{14}\gamma^{-6}$ there are local analytic
+coordinates $a=a(t)$, $u=u(s)$ and analytic functions $F,G$
+with nonzero derivatives near the specified point such that
+\begin{equation}\label{eq:web}
+ f(t,s)=F(u+a),\qquad g(t,s)=G(u+b a),\qquad b\in\RR\setminus\{0,1\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For two second-coordinate labels $s,r$ let $T_{s,r}$ be the set
+of common first-coordinate labels, of size $q_{s,r}$. The sum of
+these sizes is at least $\gamma^2m^3$ by Cauchy--Schwarz. Keep
+pairs with $q_{s,r}\ge\beta m$, where $\beta=\gamma^2/2$. They
+still account for at least $\beta m^3$ triples $(t,s,r)$.
+
+On the open set $W$ of $(t,v,s,r)$ such that
+$(t,s),(t,r),(v,s),(v,r)\in U$ consider
+\[
+ \Psi(t,v,s,r)=(f(t,s),g(t,r),f(v,s),g(v,r)),\qquad
+ \Delta=\det\dd\Psi.
+\]
+The set $W$ is connected. First slide $v$ to $t$ within the common
+interval of the two sections and then slide $r$ to $s$. The
+resulting copy of $U$ is connected.
+
+Suppose $\Delta$ is not identically zero. Its zero set in $W$
+lies in the zero set of a nonzero polynomial in $t,v,s,r$
+of degree at most $4D^5$. Indeed in eight variables take the
+four equations $P,Q,P,Q$ with the respective input pairs of
+$\Psi$ and four output variables. Along the graph these equations
+have independent gradients by their last partials, so locally
+define a smooth complex variety of dimension four. The graph
+lies on a single irreducible component of degree at most $D^4$,
+by uniqueness of this component locally and connectedness.
+On it vanishing of $\Delta$ on the graph is the vanishing of
+the determinant of the four input gradients with outputs held
+fixed, by implicit differentiation. The latter polynomial
+has degree at most $4D$ and does not vanish identically on
+the component. Intersect, project to the four inputs and
+use Lemma~\ref{lem:degree} on each projected component, taking
+the product of the resulting polynomials. This proves the claim.
+In addition at a fixed output every input with $\Delta\ne0$
+is an isolated nonsingular solution of the four equations in four
+variables. There are at most $D^4$ such inputs by the degree bound,
+including when there are other components of positive dimension.
+
+Write $B=4D^5$. For at most $B m^2$ sampled triples $(t,s,r)$
+the polynomial in $v$ vanishes identically, by using any one
+nonzero coefficient polynomial. Here a polynomial of degree $d$
+on a grid of $k$ coordinates, with at most $m$ values each, has
+at most $dm^{k-1}$ zeros unless identically zero, by induction
+using the leading coefficient in the last variable.
+At all other triples at most $B$ values of $v$ can give $\Delta=0$.
+
+Set $j=B+1\le5D^5$. If $\beta m<8j$ the stated bound holds.
+Otherwise order the common labels of a retained pair as
+$t_1<\cdots<t_q$, $q=q_{s,r}$. Both $f(t_i,s)$ and $g(t_i,r)$
+are strictly monotone in $i$. Rank them in their respective full
+sets of sampled values. Summing from $i=1$ to $q-j$ the absolute
+rank differences between $i$ and $i+j$ in both lists gives at most
+$2jm$, since each consecutive difference is used at most $j$ times.
+At most $q/4$ starting indices have combined difference above
+$8j/\beta$, and at most $q/8$ are lost at the end. For each
+remaining nonexceptional triple $(t_i,s,r)$ we may choose $v$
+among $t_{i+1},\ldots,t_{i+j}$ with $\Delta\ne0$. The resulting
+inputs are distinct. There are at most $m^2$ choices for the first
+two output ranks, and at most $(17j/\beta)^2$ choices for their
+signed changes. Hence
+\[
+         \tfrac12\beta m^3\le Bm^2+D^4m^2(17j/\beta)^2,
+\]
+giving $m\le10^6 D^{14}\gamma^{-6}$.
+
+Otherwise the determinant is identically zero. With $h=f_s/f_t$
+and $k=g_s/g_t$, dividing the rows of the differential by the
+respective first partial derivatives gives
+\[
+ \det\begin{pmatrix}
+ 1&0&h(t,s)&0\\1&0&0&k(t,r)\\0&1&h(v,s)&0\\0&1&0&k(v,r)
+ \end{pmatrix}=0 .
+\]
+Thus $h(t,s)k(v,r)=h(v,s)k(t,r)$. Interchanging the two input
+coordinates in the count, and taking reciprocals, also gives
+$h(t,s)k(v,r)=h(t,r)k(v,s)$ unless the same bound for $m$ holds.
+On a small rectangle about the specified point, fix $v,r$ in
+the first equality to obtain $h(t,s)=B_1(s)/A_1(t)$ with
+nonvanishing analytic factors. Setting $r=s$ in the first equality
+and $v=t$ in the second shows that $h/k=b$ is constant.
+The determinant assumption at the specified point excludes $b=1$,
+and $b$ is nonzero. Take primitives $a'=A_1$, $u'=B_1$.
+The differentials of $f,g$ are respectively parallel to
+$\dd(u+a)$ and $\dd(u+b a)$, which gives~\eqref{eq:web}.
+\end{proof}
+
+\begin{proposition}\label{prop:curve}
+Let $V\subset\CC^k$, $k\le62$, be an irreducible surface defined
+over $\RR$ of degree at most $D$. Its coordinates are grouped
+into four roles. Suppose their four image closures $A_i$ are
+curves and every pair projection is dominant onto $A_i\times A_j$.
+Let $Q_i$ be real affine maps of the corresponding label spaces
+to the plane, with
+\begin{equation}\label{eq:eval}
+ (Q_0(x_0)-Q_i(x_i))\cdot(Q_0(x_0)-Q_i(x_i))
+ \quad\text{independent of }i\in\{1,2,3\}
+ \quad\text{on }V .
+\end{equation}
+Suppose there are at least $\gamma m^2$ real samples in $V$,
+with at most $m$ labels in each coordinate and injective projection
+on each pair. In each role the images of sampled labels under $Q_i$
+are distinct with no three collinear. Then
+\[
+                          m\le10^{105}D^{62}\gamma^{-6}.
+\]
+\end{proposition}
+\begin{proof}
+If a role has fewer than three sampled labels then
+$\gamma m^2\le2m$ and we are done. Choose one real linear coordinate
+in each label space separating the sampled labels. Denote the four
+scalars by $t,s,u,w$. On each $A_i$ the corresponding coordinate
+is nonconstant. Any two of these coordinates are therefore
+algebraically independent on $V$. The two projections onto
+$(t,s,u)$ and $(t,s,w)$ have irreducible hypersurface equations
+$P(t,s,u)=0$ and $Q(t,s,w)=0$ of degree at most $D$, taken real
+up to a constant. Each polynomial depends on all three arguments
+by pairwise independence.
+
+We describe the cuts needed in the $(t,s)$ plane. By
+Lemma~\ref{lem:degree} all six scalar pairs give local coordinates
+on $V$, and the single coordinates on the four $A_i$ give local
+parameters there, away from the zero set of a polynomial on $V$
+of degree at most $10\cdot62D$. For the curves pull their tests
+back to $V$. The exceptional subset of $V$ projects into the
+zero set of a nonzero polynomial of degree at most $620D^2$
+in the plane, by the degree and separation bounds. We can take
+a real polynomial by retaining a nonzero real or imaginary part
+for the real exceptional points. Add the leading coefficients of
+$P,Q$ in their last variables and the resultants of each with
+its three partial derivatives in that variable of elimination.
+These resultants are nonzero since the polynomials are irreducible
+in characteristic zero and depend on every coordinate. Each
+resultant has degree at most $2D^2$, by the Sylvester determinant.
+Their product with the preceding tests has degree at most
+$L=10^4 D^2$.
+
+For clarity, factor the product without multiplicities as
+$A(t)B(s)C(t,s)$, with all factors of $C$ depending on both
+variables. Discard the vertical lines through zeros of $A$,
+of the leading coefficient in $s$ of $BC$, of the discriminant
+of $BC$ in $s$, and of the resultant of $C$ and $C_t$ in $s$.
+Constant or absent tests can be ignored. The resultant does
+not vanish identically because there are no factors of $C$
+independent of $t$. There are at most $6L^2$ such lines.
+Discard also the zero set of the original product. This removes
+at most $(6L^2+L)m$ samples by the polynomial grid bound and
+pairwise injectivity.
+In each remaining vertical strip the ordered real roots in $s$
+of $BC$ are simple analytic functions of $t$. They are monotone
+or constant by the derivative test. The bands between them,
+including the unbounded ones, thus have interval sections in both
+directions. Above each band the real roots in $u,w$ of $P,Q$
+are again ordered analytic functions, each with both first
+partials nonzero. This gives at most
+\[
+       (6L^2+1)(L+1)D^2\le H:=10^{15}D^8
+\]
+graphs, allowing combinations of sheets that need not belong to
+the projection of $V$.
+
+If more than half the sample was discarded the asserted bound
+already holds. Otherwise one graph retains at least
+$\gamma m^2/(2H)$ samples. At any one of them all the tested
+coordinates are regular. In real local coordinates on $V$ at
+that sample the chosen graph is the projection on an open set,
+by simplicity of the two roots. Its joint derivative from
+$(t,s)$ to $(u,w)$ is nonsingular at the sample, by the pair
+test for $(u,w)$. Lemma~\ref{lem:web} gives either the desired
+bound, since
+\[
+      10^6D^{14}(2H/\gamma)^6\le10^{105}D^{62}\gamma^{-6},
+\]
+or the representation~\eqref{eq:web} at this sample.
+In the latter case compose each $Q_i$ with its local curve
+parameterization and the indicated changes of variable.
+None of these real arcs lies on a line on any open interval.
+Such an interval would force the entire irreducible image curve
+to lie on the line or to be a point, contrary to the sample.
+We obtain precisely the simultaneous translations of~\eqref{eq:tr}
+on a small rectangle, contradicting Lemma~\ref{lem:translate}.
+\end{proof}
+
+\section{Simultaneous distances as functions}\label{sec:functions}
+
+We will work on a connected smooth real analytic patch $\Omega$
+of an irreducible complex affine variety defined over $\RR$.
+It has the full real dimension of the variety, so it is Zariski
+dense. Write $\FF$ for a space of dimension at most ten of real
+polynomial functions restricted to $\Omega$, containing constants.
+We use its complexification $\FF_\CC$ as well. Each identity of
+polynomial functions on $\Omega$ is valid on the variety, so
+evaluation is allowed at a fixed real point $h_0$ of the variety,
+even when $h_0$ is outside the chosen patch. In particular a sample
+point used for evaluation may be singular. The patch itself can
+always be chosen semialgebraic.
+
+A label $X\in\FF^2$ represents a map $h\mapsto X(h)$. Write
+\[
+              D_X(p)=(X-p)\cdot(X-p).
+\]
+The dot product is bilinear, also over $\CC$. In coefficient
+coordinates an identity $D_X(p)=D_Y(p)$ is a list of polynomial
+equations of degree at most two in $X,Y,p$, by using a basis of the
+span of all products from $\FF$. A label is called nonlinear if
+its image lies in no affine line, equivalently the classes of
+its two coordinates modulo the constants are independent.
+These definitions also apply to complex labels, using complex
+affine lines.
+
+\subsection{Three fixed labels}
+
+\begin{lemma}\label{lem:tensor}
+For fixed $q\in\CC^2$ and nonzero function $H$, solutions
+$X\in\FF_\CC^2$ of $D_X(q)=H$ form a finite union of orbits
+of $\SO_2(\CC)$ acting about $q$. For real $q,H$ the real
+solutions form a finite union of ordinary rotation orbits.
+\end{lemma}
+\begin{proof}
+In $\FF_\CC$ factorizations $uv=H$ give only finitely many
+tensors $u\otimes v$. Multiplication maps the tensor product
+into the finite-dimensional span of products and has no nonzero
+rank-one tensor in its kernel by the analytic identity theorem.
+Its norm on unit rank-one tensors has a positive minimum by
+compactness. The tensors of rank at most one with image $H$
+therefore form a bounded complex algebraic set. Each coordinate
+projection is bounded and constructible, hence finite, as recalled
+in Section~\ref{sec:degree}.
+
+Use the factors $(X-q)_1\pm\mathrm i(X-q)_2$. For a prescribed
+nonzero tensor they are determined up to opposite scalar
+rescaling by $\lambda,\lambda^{-1}$. In the two isotropic
+coordinates this is exactly the action of $\SO_2(\CC)$.
+Between real solutions these scalars have modulus one.
+\end{proof}
+
+Fix $U_1,U_2,U_3\in\FF^2$. Consider the complex incidence of
+$X\in\FF_\CC^2$ and $q_1,q_2,q_3\in\CC^2$ satisfying
+\begin{equation}\label{eq:anchorcond}
+           D_X(q_i)=D_{U_i}(q_i)\ne0,\qquad 1\le i\le3,
+\end{equation}
+where $X$ is nonlinear, the three pins are noncollinear, and no
+rotation in $\SO_2(\CC)$ about $q_i$ maps $X$ to $U_i$ as
+functions. These exclusions are open conditions in the equalities.
+Indeed on the locus with nonzero product in~\eqref{eq:anchorcond}
+the existence of the rotation is equality of the two corresponding
+factor tensors. For real labels the ordinary rotation exclusion
+suffices by the same argument. Write $\mathcal X$ for the closure
+of the projection of this incidence onto $X$.
+
+\begin{lemma}\label{lem:two}
+We have $\dim\mathcal X\le2$ and $\deg\mathcal X\le2^{26}$.
+\end{lemma}
+\begin{proof}
+There are at most $26$ coefficient and pin variables. The equalities
+are quadratics, and the open conditions simply select components
+when taking closure. The degree bound follows from
+Section~\ref{sec:degree}. Work with one irreducible incidence
+component meeting all open conditions and let $A$ be its projected
+closure in the $X$ coordinate. For each $i$ let $B_i$ be its
+projection closure on $(X,q_i)$. We have $\dim B_i\le3$ by
+Lemma~\ref{lem:tensor}. Indeed on the open locus with the product
+nonzero each fixed pin admits at most a one-dimensional fibre.
+Equivalently at a generic smooth point the pin projection has rank
+at most two and its local fibre dimension is at most one.
+
+Suppose $\dim A=3$. Then $\dim B_i=3$ and at a generic point of
+$B_i$ the projection on $q_i$ has rank two. Its one-dimensional
+local fibre lies on a rotation orbit. The finitely many such orbits
+are disjoint and closed within that fibre by the tensor description.
+Consequently the tangent to the fibre is spanned by $J_0(X-q_i)$,
+where $J_0$ denotes the matrix of a positive right angle rotation.
+This vector belongs to $T_XA$.
+Choose the original incidence point in a common nonempty open set
+of all these regularity conditions. They hold over a dense open
+subset of $A$ for suitable choices of all three witnesses, by
+constructibility of the image. Since the three pins are noncollinear,
+the differences of the three tangent vectors span all constant
+translations in $T_XA$.
+
+On a smooth complex open patch of $A$ in this set the constant
+translation vector fields restrict to the patch. Local flows give
+$X+c$ in the patch for all small real translations $c$. We may
+also use small complex translations since multiplication of the
+tangent vectors by $\mathrm i$ preserves tangency. Keep one such
+$X$ fixed and put $U=U_1$. For each small $c$ choose a witness
+$q(c)$ for the first equality of $X+c$, retaining the rotation
+exclusion at zero. Modulo constant functions subtract the equality
+at zero from the one at $c$. Writing bars here only for classes in
+this quotient gives
+\[
+       c\cdot\bar X=(q(c)-q(0))\cdot(\bar X-\bar U).
+\]
+The components of $\bar X$ are independent, so the components of
+$\bar X-\bar U$ span the same two-dimensional space. Thus
+$U=A'X+b$ with a complex matrix $A'$, a constant vector $b$,
+and $B=I-A'$ invertible. The displayed identity forces
+$q(c)=q(0)+B^{-t}c$. In the original equality
+\[
+    (X+c)\cdot(X+c)-U\cdot U=2q(c)\cdot(X+c-U)
+\]
+the quadratic terms give $B^{-1}+B^{-t}=I$.
+Multiplying by $B^t$ and $B$ gives $(A')^t A'=I$.
+An orthogonal two-by-two matrix of determinant $-1$ has
+eigenvalue one, so $A'\in\SO_2(\CC)$ by invertibility of $B$.
+At $c=0$ nonlinearity and equality of norms then force
+$b+(A'-I)q(0)=0$. This contradicts the rotation exclusion.
+\end{proof}
+
+\subsection{A sample on one variety}
+
+\begin{proposition}[Families of targets]\label{prop:family}
+Suppose a sample of at least $\gamma m^2$ real quadruples
+$(p,X_1,X_2,X_3)$, $0<\gamma\le1$, with at most $m$ labels
+per coordinate and injective projection on each pair, satisfies
+the following conditions.
+\begin{enumerate}
+\item All labels $X_i$ are nonlinear. For each quadruple the three
+targets are noncollinear at the fixed evaluation $h_0$ and
+\begin{equation}\label{eq:same}
+                    D_{X_1}(p)=D_{X_2}(p)=D_{X_3}(p)
+                         \quad\text{on }\Omega.
+\end{equation}
+No fixed rotation about $p$ maps one target to another as
+functions on $\Omega$.
+\item No three sampled pins are collinear. At $h_0$, within
+each target role, sampled labels give distinct points with no
+three collinear.
+\item The first labels belong to a complex algebraic set of
+dimension at most two and degree at most $2^{26}$.
+\end{enumerate}
+Then $m\le10^{500000}\gamma^{-24}$.
+\end{proposition}
+
+Take the product of the set in condition 3 with full spaces in
+the three remaining roles and impose the quadratic equalities
+\eqref{eq:same}. This is in ambient dimension at most $62$ and
+has total degree at most $2^{88}$. Retain an irreducible component
+$V$ carrying at least a fraction $2^{-88}$ of the samples.
+Every component used in what follows contains a sample. Thus
+the nonlinearity, noncollinearity at $h_0$, nonzero common squared
+distance as a function, and rotation exclusions hold on a nonempty
+Zariski open subset of $V$. Here the rotation exclusions use the
+same tensor test over $\CC$ as in Lemma~\ref{lem:two}.
+
+Crucially, $\dim V\le6$. The projection onto $(p,X_1)$ has
+dimension at most four, and each of the other two labels varies
+in at most one dimension in the fibre on the open set of nonzero
+common squared distance, by Lemma~\ref{lem:tensor}.
+This argument can again be read at a generic constant-rank point.
+
+The smooth real patches below need not contain any sampled label. The existence of a sample on a chosen component makes the stated polynomial open conditions nonempty there. Once a smooth real patch is available, its Zariski density allows all those conditions and the generic ranks to be imposed simultaneously.
+
+At every stage $A_i$ denotes the irreducible image closure in
+the $i$th role, $0\le i\le3$, with $0$ for the pins. Let $D=\deg V$
+and $e$ be the sample size retained. If some $A_i$ is a point or
+there are fewer than three samples of distinct labels in a role,
+we have $e\le2m$ by pairwise injectivity. Otherwise each $A_i$
+has positive dimension, and neither the pins nor any target role
+under evaluation at $h_0$ are contained in a line.
+
+If $V$ is not invariant under conjugation with a smooth real
+point, intersect it with the proper section in
+Lemma~\ref{lem:degree}(3) and take a component with at least an
+average share of the samples. This drops dimension and costs a
+factor at most $62D^2$. Otherwise there is a real smooth patch
+on which all open conditions above hold and the projections onto
+the one- and two-role image closures have their generic ranks.
+In particular the $A_i$ are defined over $\RR$ with smooth real
+patches. When we work on these patches, a projection is called
+submersive if it has full rank onto the product of the indicated
+role manifolds. All one-role projections are submersive. For
+pairs, this holds precisely when the algebraic projection is
+dominant onto $A_i\times A_j$.
+
+Suppose a pair $i,j$ is deficient, meaning its projection is not
+dominant. The projected closure has degree at most $D$. By
+Lemma~\ref{lem:degree} take a polynomial $F(a,b)$ of degree at
+most $D$ vanishing on this closure and nonzero at some
+$(a_0,b_0)\in A_i\times A_j$. Here $a$ is the $i$-label and $b$
+the $j$-label. Call $b$ bad if $F(\cdot,b)$ is identically zero
+on $A_i$. If bad labels carry at least $e/2$ samples, intersect
+$V$ with $F(a_0,b)=0$ and take a component with at least an
+average share of these samples. This drops the $j$-dimension,
+since $F(a_0,b_0)\ne0$, and costs a factor at most $2D^2$.
+
+In the other case restrict temporarily to good $b$, retaining
+at least $e/2$ samples. If $\dim A_i=1$, each such $b$ has at
+most $D^2$ neighbours by the degree bound on $A_i$ cut by
+$F(\cdot,b)$. Thus $e\le2D^2m$. Otherwise write $d(a)$ for the
+degrees in this restricted bipartite graph of sample pairs and
+$a\sim b$ for adjacency. By pairwise injectivity,
+\[
+             \sum_b\sum_{a\sim b} d(a)=\sum_a d(a)^2
+                                   \ge e^2/(4m).
+\]
+For some good $b_*$, its neighbours carry at least $e^2/(4m^2)$
+samples, allowing the second label to vary. Intersect $V$ with
+$F(a,b_*)=0$. This is a proper cut which also lowers the
+$i$-dimension. Retain a component carrying at least
+$e^2/(4m^2 D^2)$ samples. This step squares the density $e/m^2$
+and loses a constant factor. All cuts here drop the dimension
+of $V$, and at the next stage all image closures are taken anew.
+
+If some pin--target pair is deficient, choose it and use the pin
+as $i$. At most one nonterminal squaring of this kind is possible
+since the pin dimension starts at most two. The choice among
+deficient target pairs will follow from a differential observation.
+Below, tangent spaces are taken on the indicated real smooth patches.
+
+\subsection{A common space of derivatives}
+
+Assume for now that all pin--target projections and at least one target--target projection are submersions. Write $r=\dim A_0\in\{1,2\}$. At a point of the chosen smooth patch define the following real spaces of functions on $\Omega$ for target roles $i,j$:
+\[
+ W_i=\{(X_i-p)\cdot Z: Z\in T_{X_i}A_i\},\qquad
+ W_{ij}=\{(X_i-X_j)\cdot v:v\in T_p A_0\}.
+\]
+The identities~\eqref{eq:same} give
+\begin{equation}\label{eq:common}
+ W_1=W_2=W_3=:W,\qquad W_{ij}\subset W,
+ \qquad W_{ij}=W\ \text{if } V\to A_i\times A_j
+ \text{ is a submersion}.
+\end{equation}
+Indeed keeping $p$ fixed allows arbitrary variation in each individual target. Differentiating equal distances gives equality of the $W_i$. Keeping $X_j$ fixed instead gives
+\[
+                 (X_i-p)\cdot\dot X_i=(X_i-X_j)\cdot\dot p .
+\]
+We may prescribe $\dot p$ by the submersion onto $(p,X_j)$, and may prescribe $\dot X_i$ when the target pair projection is submersive.
+
+We claim that
+\begin{equation}\label{eq:w2}
+           \dim W=r,\qquad \dim A_i=r\quad(1\le i\le3).
+\end{equation}
+First $W$ is nonzero. Otherwise at every argument the three targets would have equal projection onto one nonzero pin tangent, contrary to noncollinearity. The submersive target pair gives $\dim W\le r$. If $r=2$ and $\dim W=1$, the two components of each difference $X_i-X_j$ lie in a common one-dimensional function space. Each difference is then parallel to a fixed direction for its pair. A fixed reflection through a line at $p$ maps one target to the other wherever they differ and hence everywhere by analyticity. Two such reflections give a forbidden rotation.
+
+For fixed $p$ the differential of $X_i\mapsto D_{X_i}(p)$ has rank $r$ on the relevant open part of the target manifold by the pin--target submersion. Thus each $\dim A_i\ge r$. A strict inequality would give a connected positive-dimensional local fibre by the constant rank theorem. Lemma~\ref{lem:tensor} places it on a rotation orbit. Thus $J_0(X_i-p)$ belongs to $T_{X_i}A_i$. Keeping $X_i$ fixed, vary $p$ over an open part of $A_0$. Differences of these tangent vectors give all constant translations. Then $W$ contains the two independent components of $X_i-p$, excluding $r=1$.
+
+For $r=2$ it is in fact impossible for the components of $X_i-p$ to span $W$. Otherwise~\eqref{eq:common} gives $X_j-p=Q_j(X_i-p)$ for the other two roles $j$, with constant matrices $Q_j$. Equality of norms makes each $Q_j$ orthogonal. Indeed a nonzero homogeneous quadratic vanishing on $X_i-p$ would put the image in at most two lines, hence in one by analyticity. Neither matrix can be a rotation, so both must be reflections, whose composition gives another forbidden rotation. This proves~\eqref{eq:w2}.
+
+\subsection{Finishing the reductions}
+
+Suppose all pin--target projections are submersions but some
+target pair is deficient. If all target pairs are deficient,
+choose one involving a target of smallest dimension and take that
+target as $i$. Otherwise all three target dimensions are equal
+by~\eqref{eq:w2}, and we can use either role of a deficient pair.
+In either case a nonterminal squaring strictly lowers the minimum
+of the three target dimensions. This minimum starts at most two
+by condition 3 and cannot increase. Thus there is at most one
+such squaring in addition to the possible one for the pins.
+
+There are at most six proper cuts, since the original $V$ has
+dimension at most six. On each cut the degree of the new
+component is at most $62D^2$, starting at $D\le2^{88}$.
+Consequently $D\le 2^{94\cdot2^6}<10^{2000}$ throughout.
+To count the retained samples use the fact that the successive selected
+degrees satisfy $D_j\le2^{94\cdot 2^j}$ for $0\le j\le6$.
+At the initial selection the reciprocal factor is at most $2^{88}$.
+At a cut from step $j$ to step $j+1$ it is at most
+$62D_j^2$, even allowing for the factor four in a squaring.
+All these costs, before the squarings, have product bounded by
+\[
+                 2^{88+\sum_{j=0}^5(6+188\cdot2^j)}
+                            <10^{4000}.
+\]
+Each factor is raised at worst to the fourth power. Therefore
+\begin{equation}\label{eq:density}
+                     e\ge10^{-16000}\gamma^4m^2 .
+\end{equation}
+In particular all the stopping bounds $e\le2D^2m$ suffice.
+
+It remains to treat a smooth real patch with all six pair projections
+submersive. In the notation of~\eqref{eq:w2} all four dimensions
+are $r$. If $r=1$, $V$ is a surface. Indeed a tangent vector with
+zero pin and first target variations has zero variations of the
+other two targets by~\eqref{eq:same}, since their rank-one derivatives
+are injective on one-dimensional tangent spaces. The converse
+dimension bound follows from the submersions. Evaluate the three
+families at $h_0$ and take the identity map on the pin. These maps
+are linear on the coefficient spaces. Proposition~\ref{prop:curve}
+applied to the full selected complex variety and the retained
+real samples gives
+\[
+          m\le10^{105}D^{62}(10^{16000}\gamma^{-4})^6
+                         \le10^{500000}\gamma^{-24}.
+\]
+The patch used in the tangent argument need not contain the
+samples. The hypotheses of Proposition~\ref{prop:curve} refer to
+the projection closures, and its proof accounts for singular
+sample positions. The last possibility is $r=2$.
+
+\subsection{Why a plane of pins is impossible}\label{sec:openpins}
+
+Now let $r=2$. We will use the two different ways a target label varies. At fixed label $X$ the argument $h$ moves on $\Omega$. At fixed $h$, the map $X\mapsto X(h)$ is evaluation on the two-dimensional label manifold. It is the rank of this second map that divides the proof.
+
+Fix a point of $V$ and, for one target role, write $x=X_1$ and $Z_1,Z_2$ for a basis of $T_xA_1$. In the plane put
+\begin{equation}\label{eq:evalder}
+ J(h)=[Z_1(h),Z_2(h)],\qquad a(h,p)=J(h)^t(x(h)-p).
+\end{equation}
+For the two other targets, denoted by $Y,Z$ in this subsection,~\eqref{eq:common} gives
+\begin{equation}\label{eq:matrices}
+ w=Y-x=U a(\cdot,p),\qquad w'=Z-x=U' a(\cdot,p),
+\end{equation}
+where $U,U',U'-U$ are invertible real matrices. In fact the components of each difference are a basis of $W$, as are those of $a$. Keep $x$ fixed and vary $p$ over a real open neighbourhood using a local section of the pair projection. For each $p$ in that neighbourhood there are $Y,Z,U,U'$ as above. All coefficients may depend on $p$ and are constant in~$h$.
+
+Here is the elimination observation we will use twice. Require~\eqref{eq:matrices}, the equal squared distances~\eqref{eq:same}, the three invertibilities and the nonvanishing of $\det(w,w')$ as a function. We can require the determinant to be nonzero at a particular $h_1$ if it is nonzero there for the initial quadruple. These conditions still hold for a real open set of $p$ by the local section. They are polynomial equations and inequations on the coefficients of $Y,Z\in\FF^2$ and the matrices. Indeed any identity as functions uses only finitely many fixed products of basis functions, and can be checked in a basis of their span. We can include further polynomial identities in $Y,Z$ with fixed analytic function coefficients if they hold throughout the chosen section, by the same finite-dimensional argument. Complexify all unknown coefficients, keeping squared norms bilinear. By complex elimination the allowed $p\in\CC^2$ contain a nonempty Zariski open set, since a real open set is Zariski dense. We require no membership in the original real manifolds for the complexified unknowns.
+
+\subsubsection*{Evaluation of rank two}
+
+Suppose some target at a point of $V$ has evaluation differential of rank two at some $h$. Relabel it as $x$ and use that quadruple. The conditions $\det J(h)\ne0$ and $\det(w(h),w'(h))\ne0$ for the initial quadruple hold together on a dense open subset $\Omega_*$ by analyticity.
+
+For $h_1,h_2\in\Omega_*$ write $z_j=x(h_j)$, $J_j=J(h_j)$. We first establish
+\begin{equation}\label{eq:chordkill}
+ (J_1-J_2)^t(z_1-z_2)=0.
+\end{equation}
+Suppose it fails. It then fails on a product of two open sets of $h_1,h_2$, with $z_1\ne z_2$. Fix $h_1$ there, and use the elimination observation with nonvanishing at $h_1$. For any such $h_2$ consider the rational path
+\begin{equation*}
+ p(\lambda)=(J_1^t-\lambda J_2^t)^{-1}(J_1^t z_1-\lambda J_2^t z_2).
+\end{equation*}
+It goes from $z_1$ at zero to $z_2$ at infinity. For finite nonzero $\lambda$ where defined, $a(h_1,p)=\lambda a(h_2,p)$. If $p=p(\lambda)$ is in the Zariski open set of good pins, both target differences at $h_1$ are $\lambda$ times the respective differences at $h_2$. The two equations
+\begin{equation}\label{eq:circs}
+ 2(x-p)\cdot w=-w\cdot w,\qquad 2(x-p)\cdot w'=-w'\cdot w'
+\end{equation}
+determine $x-p$ uniquely at both arguments. They give $z_1-p=\lambda(z_2-p)$ by scaling. For $\lambda=1$ this already contradicts distinctness, and otherwise substitution into the relation on $a$ gives~\eqref{eq:chordkill}, also a contradiction. This reasoning works over $\CC$.
+
+Thus the entire rational path lies in the zero set of one nonzero polynomial $B_{h_1}(p)$ independent of $h_2$, chosen to contain the complement of the good open set. This follows for the endpoints as well by continuity. In particular $B_{h_1}(x(h_2))=0$ on an open set and then on all of $\Omega$. Some irreducible factor vanishes identically on the image of $x$. Its complex plane curve $C$ is unique, since $x$ is nonconstant and distinct irreducible curves have finite intersection. It has degree at least two, since the image is in no line. It is the same curve for every $h_1$ in the chosen open set.
+
+For fixed $h_1$ and all $h_2$ in the other open set except those mapping into finitely many intersections of factors of $B_{h_1}$, the path lies on $C$. In fact the product of the factors vanishes as a rational function of $\lambda$, so some factor vanishes identically and contains $z_2$. Now consider
+\begin{equation}\label{eq:quadp}
+ Q_{h_1,h_2}(p)=\det(a(h_1,p),a(h_2,p)).
+\end{equation}
+This polynomial of degree at most two is nonzero because its derivative at $p=z_1$ pairs the invertible map $-J_1^t$ with the nonzero vector $J_2^t(z_2-z_1)$ by the determinant. It vanishes on the nonconstant path. B\'ezout gives $\deg C=2$ and $Q_{h_1,h_2}$ is a scalar multiple of the equation of $C$. This proportionality holds for all $h_1,h_2\in\Omega$. Indeed it is a finite list of linear conditions on the coefficients of~\eqref{eq:quadp}, first extended analytically in $h_2$ for each fixed $h_1$ in the first open set, then in $h_1$.
+
+Consequently the span of the two components of $a(\cdot,p)$ is a fixed two-dimensional function space for $p\notin C$. To see this, fix two arguments for which~\eqref{eq:quadp} is not the zero polynomial. Express $a(h,p)$ as a combination of the two corresponding vectors. By Cramer's rule each coefficient is a ratio of two multiples of the conic equation, independent of $p$. These two coefficient functions form the asserted basis.
+
+Write the two fixed columns just chosen as the matrix $A(p)=A_0^*+p_1 A_1^*+p_2 A_2^*$. There are real coefficient functions $g(h)\in\RR^2$, independent of $p$, with $a(h,p)=A(p)g(h)$. Comparing the coefficients of $p$ gives
+\begin{equation*}
+ J(h)^t=K(g(h)),\qquad K(s)=-[A_1^*s,A_2^*s]\quad(s\in\RR^2).
+\end{equation*}
+Fix one real pin in the initial open section off $C$. Then $A(p)$ is invertible. On the dense open subset where $\det J(h)\ne0$ we have
+\begin{equation*}
+ x(h)-p=\frac{Q(g(h))}{\det K(g(h))},\qquad
+ Q(s)=\operatorname{adj}(K(s))A(p)s.
+\end{equation*}
+The two entries of the homogeneous quadratic vector $Q$ are relatively prime in $\RR[s_1,s_2]$. Indeed a common nonconstant factor divides $\det K$ by $K(s)Q(s)=\det K(s)A(p)s$, since the two linear entries of $A(p)s$ are relatively prime. Cancelling a common homogeneous factor would leave three homogeneous polynomials of the same degree at most one. They would be linearly dependent, giving an affine line containing the image of $x$, which is impossible.
+
+On the other hand, put $M=U'U^{-1}$ for this pin. Then $w'=Mw$, with $M$ and $M-I$ invertible. On the open subset where the target triangle is nondegenerate,~\eqref{eq:circs} gives the projective direction
+\begin{equation}\label{eq:cubic}
+ [x-p]=[\,J_0\{(w\cdot w)Mw-(Mw\cdot Mw)w\}\,],
+\end{equation}
+where brackets denote one-dimensional span. As $w=UA(p)g$, the right side is a pair of homogeneous cubics in $g$ with no common real projective zero. Indeed a zero at a nonzero real $w$ would force $Mw=\xi w$ with $\xi=\xi^2$, excluded by invertibility. The ratio $[g(h)]$ assumes infinitely many values on each open subset where defined, by independence and analyticity. Thus the cubic pair is proportional to $Q$ as a polynomial identity of directions. Since the entries of $Q$ are relatively prime, the cubics must both be the corresponding quadratic times one and the same real homogeneous linear form. This gives a common real projective zero, a contradiction. We have proved~\eqref{eq:chordkill}.
+
+Identity~\eqref{eq:chordkill} extends to all pairs of arguments by analyticity. For each of $Z_1,Z_2$ it says that every chord of $x$ has zero first variation of its squared length. Thus $Z_j=b_j+B_jx$ for a constant vector $b_j$ and a skew-symmetric matrix $B_j$. For completeness choose three arguments giving a noncollinear triangle. Subtract a translation fixing the first velocity to zero and then a rotation velocity making the second zero, possible by the equation on their chord. The third velocity is orthogonal to its two independent chords, so is zero as well. Any remaining velocity is orthogonal to the differences from all three fixed points and therefore vanishes. It follows that
+\begin{equation*}
+ (x-p)\cdot Z_j=(x-p)\cdot(b_j+B_jp).
+\end{equation*}
+Thus $W$ is spanned by the two components of $x-p$, which was excluded by the argument following~\eqref{eq:w2}.
+
+\subsubsection*{Evaluation of rank at most one}
+
+We may now suppose that for every target in every quadruple of the open family and every $h$, evaluation in the target label has rank at most one. Restrict to small connected open semialgebraic charts around an initial quadruple. Each target chart is reached by the projection of $V$. Take a local section over a product of an open pin set and an open first-label set, with values in these charts. Shrink the first-label chart to this set. Evaluation in each role is nonconstant as a function of the label for generic $h$. In fact a nonzero tangent vector in coefficient space is a nonzero function on $\Omega$, so is nonzero at some argument and then on a dense open subset.
+
+On a nonempty open connected patch $\Omega'\subset\Omega$, the evaluated label images are therefore contained in irreducible curves
+\begin{equation*}
+ G_i(h,z)=0,\qquad 1\le i\le3,
+\end{equation*}
+whose coefficients are real analytic in $h$ and whose degrees are bounded. We justify the assertion, including the uniform choice of equations. For fixed real $h$, evaluation is a real linear projection on the coefficient space. Its differential on the smooth real label patch has rank at most one. If the complex projection closure had dimension two, its generic rank would be two, and the dense smooth real patch would meet this open rank condition. Thus the complex image closure has dimension at most one. Its degree is bounded by the degree of the label variety by the linear projection bound. For each role they contain a nonconstant arc for generic $h$, and a polynomial of bounded degree vanishes there. For each degree up to this bound, take the vectors of monomials evaluated at $X(h)$ as $X$ ranges over the fixed connected target chart. The maximal dimension of their span is attained on a dense open set of $h$, by fixing finitely many labels yielding a nonzero minor of that size. Work where these finitely many ranks are maximal. The smallest degree with a relation is fixed, and the relation is unique up to scalar and irreducible over $\CC$, by the identity theorem on the connected label chart and B\'ezout. Solve for its coefficients by minors on a smaller patch, normalizing one nonzero coefficient to one. This proves the assertion.
+
+Choose an open product of first labels and arguments inside the first chart and $\Omega'$ such that $x(h)$ is a smooth point of $G_1(h,\cdot)=0$ on that product. Such choices exist on a product of open sets of labels and arguments, since the singular points of an irreducible curve are finite and evaluation is nonconstant for generic $h$. For each fixed $x$ in this smaller label set the pin can vary over a real open set. The Zariski open set below is allowed to depend on $x$. Use the elimination observation, now including the identities
+\begin{equation*}
+ G_2(h,Y(h))=G_3(h,Z(h))=0\quad(h\in\Omega').
+\end{equation*}
+Their coefficients as functions of $h$ are fixed, and the comparisons take place in a finite-dimensional span as before.
+
+Let $n(h)$ be a real analytic unit normal to $G_1(h,\cdot)$ at $x(h)$ on a smaller connected patch. The map
+\begin{equation}\label{eq:nmap}
+ (h,s)\longmapsto x(h)+s n(h)
+\end{equation}
+has rank two somewhere on every open subpatch, even with $|s|$ arbitrarily small. Otherwise each derivative in $h$ of $x+s n$ would be parallel to $n$ for an interval of $s$. The derivatives of $n$ would be both parallel and perpendicular to $n$, hence zero. The image of $x$ would lie on a fixed line on an open set, contrary to the hypotheses. In particular the preimage of the Zariski open set of good pins is dense in this parameter patch.
+
+At such a pin, for the argument $h$ in~\eqref{eq:nmap}, both columns of $J(h)$ are tangent to $G_1(h,\cdot)$ by differentiation in the label. Hence $a(h,p)=0$. From~\eqref{eq:matrices} both complex companions agree with $x(h)$. It follows by density and continuity that $G_2(h,x(h))=G_3(h,x(h))=0$ throughout the patch. Repeat for all $x$ in the small open label set just chosen. At each generic $h$ the resulting values give infinitely many points, so the three curves coincide by B\'ezout. The normalized equations then agree on an open patch, up to a nonzero scalar if different coefficient normalizations were used.
+
+Finally fix one such $x$, and choose $(h_*,s)$ in~\eqref{eq:nmap} with good pin $p$ and $|s|$ sufficiently small that the squared distance to $p$ along $G_1(h_*,\cdot)$ has a nondegenerate critical point at $x(h_*)$. This holds for small $s$ by continuity, since at $s=0$ its second derivative in a regular real curve coordinate is twice the squared speed. Use the complex companions supplied at this fixed $p$. For every $h$ sufficiently near $h_*$ there are at most two points of the common complex curve near $x(h_*)$ with squared distance $(x(h)-p)\cdot(x(h)-p)$. Indeed the implicit function theorem gives a local holomorphic curve coordinate with coefficients varying continuously in $h$. The equation in that coordinate has a double zero at $h_*$ and no other zero on a sufficiently small closed disk. The number of zeros counted with multiplicity remains two for nearby $h$, by the argument principle on its boundary. Thus $x(h),Y(h),Z(h)$ cannot be three different points on that neighbourhood. Their determinant vanishes on an open set, contrary to nonvanishing as a function on connected $\Omega$. This rules out the last case of a plane of pins.
+
+This completes the proof of Proposition~\ref{prop:family}.
+
+\section{From a polygon to the functional identities}\label{sec:windows}
+
+We now construct the sample in Proposition~\ref{prop:family}. The construction only uses those events chosen in Section~\ref{sec:incidence}. We may pass to an arbitrary subcollection at any stage.
+
+\subsection{Localizing targets in a common order}
+
+\begin{lemma}\label{lem:windows}
+Suppose there are at least $\alpha n^2$ events. Let $K$ be a positive integer and put $N=\lceil256K/\alpha\rceil$. If $n\ge 2N$, some block of $K$ consecutive pins admits at least $\alpha n/(8N)$ pairwise disjoint sets of at most $N$ targets off the block, each carrying at least $\alpha KN/32$ events at these pins with all three targets in the set.
+\end{lemma}
+
+\begin{proof}
+Partition the pins into consecutive blocks of size $K$, ignoring a possible final short block. Discard the events at the omitted pins and those with a target in the same block as the pin. This costs at most $2nK$ events, by the pin--target uniqueness.
+
+For a block $B$ and a point $y$ off it, let $c_B(y)$ count the other targets $z$ off it for which the comparisons of $|p-y|$ and $|p-z|$ as $p$ ranges over $B$ are not all strict with the same sign. On either boundary arc cut off by $y,z$, the difference of these two ordinary distances is strictly monotone in the pin. Indeed, in a strictly convex quadrilateral the sum of the diagonal lengths exceeds either sum of opposite sides, by splitting at the intersection. Thus each ordered pair $y,z$ contributes to at most one block on each arc, including the possibility of equality at a single pin. In particular
+\begin{equation*}
+ \sum_B\sum_{y\notin B} c_B(y)\le 2n(n-1)\,.
+\end{equation*}
+Discard the events involving a target $y$ with $c_B(y)>32K/\alpha$ in the block in question. Such a target costs at most $K$ events per block, so at most $\alpha n^2/16$ events are lost. Some full block carries at least $\alpha nK/2$ remaining events.
+
+Order all targets off this block by distance from its first pin, breaking ties arbitrarily. If $y,z$ are tied at a pin in the block and $u$ is between them in this order, at least one of the two comparisons involving $u$ contributes to $c_B(y)+c_B(z)$. Otherwise the strict order through $u$ persists at the pin of equality. Thus the rank span of each selected triple is at most $64K/\alpha+1\le N/2$. Divide the order into windows of $N$ consecutive ranks, shifting the cuts by a uniform integer modulo $N$ and allowing shorter end windows. With probability at least $1/2$ all three targets of an event belong to one window. For some choice of cuts at least $\alpha nK/4$ events are retained.
+
+There are at most $3n/N$ windows. Those with fewer than $\alpha KN/32$ events cost at most $3\alpha nK/32$. A window contains at most $KN$ events by uniqueness at each pin. This leaves the asserted number of windows.
+\end{proof}
+
+\subsection{Linear reconstruction from three anchors}
+
+For $z\in\RR^2$ put $\ell(z)=(|z|^2,z_1,z_2)^t$ and $v(p)=(1,-2p_1,-2p_2)$. Two targets have the same distance from $p$ precisely when the values of $v(p)\ell(z)$ agree.
+
+\begin{lemma}\label{lem:anchors}
+In each window of Lemma~\ref{lem:windows}, if $K\ge10^{22}\alpha^{-8}$, one can retain at least $c_0\alpha^8N^2$ events with $c_0=10^{-20}$ and choose three ordered anchor labels with the following property. The lift of every retained target in a prescribed role is a linear function of the nine coordinates of the three anchor lifts. For the first role this function belongs to a list of at most $K^3$ possibilities common to all the windows of the block. Each other role needs at most $K^{12}$ possibilities.
+\end{lemma}
+
+\begin{proof}
+Join the first two target roles in a bipartite graph on two copies of the window. Each edge represents exactly one event by the two-target uniqueness in our block. The initial density relative to $N^2$ is $a\ge\alpha K/(32N)\ge10^{-4}\alpha^2$, since $N\le257K/\alpha$. In particular $aN\ge8$. Labels of degree at least $aN/2$ in the first role carry at least $aN^2/2$ events. Choose three distinct labels uniformly in the second role, padding to $N$ labels by isolated vertices. For a high-degree first label the probability that all three are neighbours is at least $(a/4)^3$. Hence some ordered triple $u_1,u_2,u_3$ gives common neighbours carrying at least $a^4N^2/128$ events. Retain all events on these first labels.
+
+For each such label $z$ the three anchors give three equalities
+\begin{equation*}
+ v(p_i)\ell(z)=v(p_i)\ell(u_i),\qquad 1\le i\le3.
+\end{equation*}
+The pins are distinct by pin--target uniqueness, so the three rows are independent by strict convexity. Thus $\ell(z)$ is a linear function of the three anchor lifts indexed by the ordered pins alone.
+
+In each of roles two and three mark the labels occurring in at most two of the currently retained events. Delete all events containing any marked label. This costs at most $4N$ events and leaves the desired density, since $a^4/128-4/N\ge10^{-20}\alpha^8$. For each unmarked label now used in either role take three of its events before this last deletion. They again have distinct pins. Each gives equality with a first label already expressed by the anchors. Solving the three equations gives a linear formula for the new label with at most $K^3(K^3)^3$ possibilities, since we specify three pins and three first-label formulas. No equation used in the reconstruction has to remain among the final events.
+\end{proof}
+
+\subsection{Making individual identities recur}\label{sec:recurring}
+
+In one window write $h\in\RR^9$ for the lifted anchor variables. Here a label means a target in a specified role. The same physical point can have different formulas in different roles. For each retained label let $L(h)=(L_0(h),L_1(h),L_2(h))^t$ be its formula from Lemma~\ref{lem:anchors} and put $X(h)=(L_1(h),L_2(h))$. Impose the following equations, using two comparisons with the first role in the second line.
+\begin{align}
+ L_0(h)&=L_1(h)^2+L_2(h)^2 &&\text{for each retained label},\label{eq:lift}\\
+ v(p)L^{(1)}(h)&=v(p)L^{(2)}(h)=v(p)L^{(3)}(h)
+ &&\text{for each retained event}.\label{eq:tie}
+\end{align}
+In addition impose the three lift equations~\eqref{eq:lift} on the three anchors themselves, using their coordinate projections. Write $U_i(h)$ for the two plane coordinates of anchor $i$. The true anchor tuple solves these equations. We need no further restrictions on the other solutions.
+
+For a fixed block the list of possible equations has size at most
+$3K^{12}+2K^{16}+3$. The two ties require only comparisons
+between the first and one other role, giving at most
+$K^{1+3+12}$ choices for each. Work in the six complex Cartesian
+coordinates of the three anchor positions, using the polynomial
+lift to supply their nine coordinates. All listed equations have
+degree at most four. Initially the variety of possible tuples
+is $\CC^6$. At each step it is irreducible and contains the
+actual real tuple.
+\begin{enumerate}
+\item If a required equation fails to be an identity, intersect
+with it and take a component containing the tuple.
+\item If all required equations are identities but the variety
+is not invariant under conjugation with a smooth real point,
+apply Lemma~\ref{lem:degree}(3) and take a component containing
+the tuple.
+\item Otherwise stop and take a connected semialgebraic real
+analytic patch $\Omega$ in its smooth real locus, with full
+real dimension.
+\end{enumerate}
+All nonterminal steps decrease dimension and the total degree
+on a cut is at most $6D^2$ given previous degree $D\ge1$. After
+at most six steps the degree is bounded by $6^{63}<10^{100}$.
+The process must stop, since a point containing the actual tuple
+is real and satisfies all required equations. Fix all auxiliary
+choices of cuts and patches for each branch of the process.
+There are at most $9K^{16}$ possible tests at each node,
+including the additional real-locus test. Each produces at most
+$10^{100}$ components. Thus the number of possible final patches,
+counted with their paths, is at most $10^{610}K^{96}$.
+Crucially the patch is Zariski dense in the selected irreducible
+variety. Every polynomial identity on it therefore holds at the actual tuple
+and at the corresponding tuples of all other windows choosing
+the same path.
+
+Attach to each retained event the record
+\begin{equation}\label{eq:record}
+ \big(\Omega,p,L^{(1)},L^{(2)},L^{(3)}\big).
+\end{equation}
+The patch is identified by its path, including the components chosen on it. The number of possible records is at most $C_0 K^{124}$ with $C_0=10^{700}$, since $96+1+3+12+12=124$. Set
+\begin{equation}\label{eq:eta}
+ \tau=\frac{\alpha}{32NC_0 K^{124}}.
+\end{equation}
+Remove every window containing any record used in fewer than $\tau n$ different windows. This costs at most $\alpha n/(32N)$ windows. Fix a surviving window, with its patch $\Omega$ and its actual tuple $h_0$. Each record from this window occurs in at least $\tau n$ windows in the list before removal. The witnessing windows may differ from record to record. The identities~\eqref{eq:lift}--\eqref{eq:tie} hold simultaneously on the whole of $\Omega$ by the construction of its path.
+
+For each record the values of each of its three target functions at the witnessing anchor tuples give at least $\tau n$ distinct points of $P$, since the windows are disjoint. In particular if $\tau n>2$, no target function has image in a line. All three targets in any one event are noncollinear at $h_0$. A fixed rotation about $p$ relating two of them as functions would be nonidentity and $\tau$-rich, with centre $p$. If the pins under consideration exclude such centres, condition~1 of Proposition~\ref{prop:family} follows. Condition~2 follows from the actual configuration at $h_0$. Within each role different sampled labels are distinct functions because their values at $h_0$ differ. Together with the two-target uniqueness in a block, this gives two-coordinate injectivity.
+
+Take $\FF$ to be the span on $\Omega$ of the constant function and the nine lifted coordinate functions of $h$, which are polynomial in the six plane coordinates. A basis can be taken among these functions, so $\dim\FF\le10$. All target and anchor functions belong to $\FF^2$.
+
+Condition~3 also holds. For any first label $X$ let $q_1,q_2,q_3$ be its reconstruction pins. The three linear reconstruction equations hold identically in the anchor variables. With the lift identities for this label and the anchors they give~\eqref{eq:anchorcond} on $\Omega$. All these pins come from the initial events before the last deletion in Lemma~\ref{lem:anchors}. They are noncollinear and the exclusion of rich centres applies to them. At $h_0$ the label differs from each of the anchors. If a fixed rotation about $q_i$ mapped $X$ to $U_i$, it would be nonidentity and would give at least $\tau n$ actual matches by using the witnessing windows of any retained event of that label. Thus $X\in\mathcal X$, and Lemma~\ref{lem:two} applies.
+
+\clearpage
+\subsection{Choice of parameters}
+
+\begin{proof}[Proof of Theorem~\ref{th:layers}]
+Suppose $M\ge\delta n^2$, $0<\delta\le1$, and put
+\[
+  \alpha=\rho=\delta/2,\qquad
+  K=\lceil10^{501000}\alpha^{-192}\rceil,\qquad
+  N=\lceil256K/\alpha\rceil,\qquad
+  \tau=\frac{\alpha}{32N\,10^{700}K^{124}} .
+\]
+These choices precede the selection of pins and windows.
+Since $N\le257K/\alpha$,
+\begin{align*}
+ \tau^{-1}
+ &\le10^{704}K^{125}\alpha^{-2}\\
+ &\le10^{704}(2\cdot10^{501000})^{125}
+                  (2/\delta)^{24002}
+ \le10^{62640000}\delta^{-24002}.
+\end{align*}
+For the last inequality one may use $2^{10}<10^{3.1}$.
+
+If $n<2N$ or $\tau n\le2$, this already gives~\eqref{eq:inverse}.
+The same follows if at least $\rho n$ pins are centres of
+nonidentity $\tau$-rich rotations, by Lemma~\ref{lem:rot} and
+\[
+ 10^5\rho^{-2}\tau^{-8}
+   \le4\cdot10^{5+8\cdot62640000}\delta^{-(2+8\cdot24002)}
+   \le10^{502000000}\delta^{-192018}.
+\]
+Otherwise remove events at these rich centres. Since each pin costs
+at most $n$ events, at least $\alpha n^2$ events remain.
+Lemmas~\ref{lem:windows} and~\ref{lem:anchors} apply with
+$c_0=10^{-20}$. A surviving window gives the sample in
+Proposition~\ref{prop:family} with $m=N$ and
+$\gamma=10^{-20}\alpha^8$. Thus
+\[
+       K\le N\le10^{500000+480}\alpha^{-192},
+\]
+contrary to the choice of $K$. This proves~\eqref{eq:inverse}.
+Taking $\delta=M/n^2$ when $M>0$ and using the initial factor
+five proves the claimed estimate.
+\end{proof}
+
+\paragraph{Quantitative scope.}
+The degree estimates concern only sample extraction and the
+four-curve argument. In particular no lower bound on the value
+of a nonzero derivative is required, and none of the open
+sections in the plane-of-pins argument needs to have a specified
+size. The numerical constants are deliberately generous.
+
+\chapter{Finding a protected interval}\label{ch:protect}
+
+\section{The matching and the protected interval}
+
+Let $P$ be the vertex set of a strictly convex plane polygon with
+$n$ vertices. At each pin $p\in P$ choose disjoint pairs of distinct
+targets from $P\setminus\{p\}$ with the two distances to $p$ equal.
+Include both orders of each pair in the set $\M$ of ordered triples
+$(p,x,z)$. Throughout put
+\[
+       \eta=1-\frac{|\M|}{n^2},\qquad
+       \mu(E)=\frac{|P\cap E|}{n}.
+\]
+An unmatched position includes the pin itself, so $\eta\ge1/n$.
+All disks $B(c,r)$ are closed. A shallow chain is a consecutive
+interval of vertices such that from each of its vertices the
+distances increase strictly in both directions along the chain.
+We will prove the following results.
+
+\begin{theorem}\label{t:semicircle}
+If one can choose a supporting outward unit normal at each vertex
+with all these normals in one open semicircle, then
+$\eta>10^{-10}$.
+\end{theorem}
+
+\begin{theorem}\label{t:protected}
+If $\eta\le10^{-12}$, there are a shallow chain $J$ and an interval
+$S$ of at least $10^{-17}n$ consecutive vertices inside $J$ such that
+\begin{equation}\label{e:protect}
+            p,x\in S,\quad z\in P,\quad |p-z|\le|p-x|
+                           \quad\Longrightarrow\quad z\in J .
+\end{equation}
+\end{theorem}
+
+The proof uses only elementary properties of the actual plane
+configuration. In particular there is no compactness step or
+limiting matching assumption.
+
+\section{Two extreme quantiles suffice}
+
+For fixed distinct targets $x,z$, any witnessing pins lie on their
+perpendicular bisector. There are at most two pins, and two must
+lie on opposite rays from the midpoint. Otherwise one would lie in
+the triangle of the other pin and the targets. Thus in any one
+projection at most one of these pins can be strictly below both
+targets, and at most one can be strictly above both.
+
+For disjoint sets $A,B$ of sites with every $B$ site strictly
+higher than every $A$ site in one projection, we use
+\begin{equation}\label{e:cap}
+   |\M\cap(B\times A\times A)|+|\M\cap A^3|
+                                      \le\tfrac74 |A|^2 .
+\end{equation}
+We may perturb the axis to avoid ties. For each ordered pair of
+targets in $A$ count at most one pin above both. This accounts for
+all pins in $B$ and some in $A$. At the $j$th pin in $A$ in
+decreasing projection order each remaining match uses at least
+one of the $j-1$ higher sites. By disjointness this gives at most
+$\min(2(j-1),|A|)$ ordered entries. The sum over $j$ is at most
+$3|A|^2/4$. The reversed version follows as well.
+
+\begin{lemma}\label{l:strip}
+Suppose $\eta\le10^{-10}$ and $T\subseteq P$ has
+$\mu(T)=1-\tau\ge 0.993$. In any orthonormal coordinates let
+$D$ be the vertical range of $T$. Take the
+$k=\lceil n/2000\rceil$th least and $k$th greatest horizontal
+positions in $T$, denoted by $l,r$. Then $r-l\le8D$.
+\end{lemma}
+
+\begin{proof}
+Assume $r-l>8D$. By a sufficiently small rotation this remains
+strict and the horizontal positions of all sites can be taken
+distinct. Write $p,x,z$ also for the horizontal coordinates in
+this proof. In each matched triple belonging to $T^3$,
+\[
+ \big||x-p|-|z-p|\big|\le D .
+\]
+Indeed each absolute horizontal difference is at most the common
+distance and at least that distance minus $D$. Thus $z$ lies within
+$D$ of $x$ or within $D$ of $2p-x$.
+
+Read all the following intervals as their intersections with $T$.
+Define $m=(l+r)/2$ and
+\[
+ \begin{array}{lll}
+ A_0=\{x\le l\},& A=\{x\le l+D\},& L=\{x<m-D\},\\
+ B_0=\{x\ge r\},& B=\{x\ge r-D\},& R=\{x>m+D\}.
+ \end{array}
+\]
+Let $C=T\setminus(L\cup R)$, and write
+$q=k/n=\mu(A_0)=\mu(B_0)$,
+$a=\mu(A)$, $b=\mu(B)$, $\ell=\mu(L)$, $s=\mu(R)$ and
+$c=\mu(C)$. We have $A\subset L$ and $B\subset R$. Set
+\[
+        w=2\tau+\eta/q,\qquad u=2q+w .
+\]
+Since $n\ge10^{10}$,
+\[
+        0.0005\le q\le0.000501,\qquad
+                 w<0.0141,\qquad u<0.0151 .
+\]
+
+Take $p\in L$ and $x\in B_0$. At a match with $z\in T$ the
+near-$x$ possibility has $z\in B$ and admits at most one pin
+per ordered target pair because the pin is strictly below both.
+The other possibility gives $z\le 2p-x+D<l$ and admits at most
+two pins per ordered pair. Partners outside $T$ cost at most
+$2q\tau n^2$ by the same two-pin bound, and all missing entries
+cost at most $\eta n^2$. Dividing by $qn^2$ gives
+\begin{equation}\label{e:shell}
+       \ell\le b+u,\qquad s\le a+u,\qquad
+       |a-b|\le u,\qquad (\ell-a)+(s-b)\le2u ,
+\end{equation}
+where the second inequality follows by reversal. The factor $q$
+in the cost for partners outside $T$ is useful here.
+
+Use instead $p\in L\cup C$ and the same $x\in B_0$. For the
+first possibility the pins are still strictly below both targets,
+and the reflected possibility gives $z\le l+3D<m-D$. Hence
+\[
+                \ell+c\le b+2\ell+w .
+\]
+It follows from \eqref{e:shell} that
+\[
+     1-\tau=\ell+s+c\le b+2\ell+s+w
+                        \le a+3b+3u+w\le4a+6u+w.
+\]
+Consequently $a>0.22$ and likewise $b>0.22$.
+
+We now count matches with first target in $A$ and pin in $A\cup B$.
+For $p\in B$, $x\in A$, if $z\in T$ then either $z\le l+2D$
+or $z\ge 2r-l-4D>r$. Hence any such $z$ outside $A$ is in
+$L\setminus A$ or $B_0$. For $p\in A$ omit the first targets in
+$A_0$. At the remaining $x\in A\setminus A_0$, either possibility
+gives $z\le l+3D<m-D$ if $z\in T$. Each pin uses each partner
+at most once. Thus before accounting for missing positions, at
+most $(\ell-a+q+\tau)n$ entries per pin can be lost from this
+count, allowing the omitted first targets as well. Applying
+\eqref{e:cap} yields
+\[
+             ab+a^2\le\tfrac74a^2+
+                          (a+b)(\ell-a+q+\tau)+\eta.
+\]
+Add the reversed inequality and divide by $a+b$. We obtain
+\[
+ \frac{ab/2-3(a-b)^2/4}{a+b}
+        \le 2u+2q+2\tau+\frac{2\eta}{a+b}.
+\]
+The left side is at least
+$0.22/4-3(0.0151)^2/(4\cdot0.44)>0.054$,
+whereas the right side is below $0.046$. This contradiction
+proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{l:thick}
+If $\eta\le10^{-10}$, normalize by a similarity so that a
+smallest closed disk covering at least $0.99n$ sites is $B(0,1)$.
+Then $B(0,3)$ misses fewer than $0.00021n$ sites. For every line
+more than $0.0067n$ sites in $B(0,3)$ are at distance greater than
+$1/10$ from that line. In particular the hull of the sites in
+$B(0,3)$ contains a disk of radius $\rho=1/30$.
+\end{lemma}
+\begin{proof}
+For a pin in $B(0,1)$ and first target outside $B(0,3)$, any
+partner is outside $B(0,1)$. The two-pin bound on the ordered
+target pairs gives
+\[
+            0.99\mu(\RR^2\setminus B(0,3))
+                           \le 2(0.01)^2+\eta,
+\]
+which proves the tail estimate.
+If the line assertion fails, keep just the sites in $B(0,3)$ at
+distance at most $1/10$ from the line. This removes less than
+$0.007n$ sites in total. In coordinates parallel and perpendicular
+to the line the remaining set has vertical range $D\le1/5$.
+By Lemma~\ref{l:strip}, deleting the two extreme groups of $k$
+sites leaves more than $0.99n$ sites in a rectangle of dimensions
+at most $8D$ by $D$. Its circumradius is at most
+$\sqrt{65}/10<1$, impossible by normalization.
+
+Select a diameter of the sites in $B(0,3)$. The line assertion
+gives a third site of height greater than $1/10$ above the
+diameter line on one of its sides. Twice the triangle area divided
+by its perimeter exceeds $1/30$, since the base is its longest
+side. This proves the disk inclusion.
+\end{proof}
+
+\section{A signed count across one cut}
+
+We recall two elementary facts. First, a chain whose selected
+supporting normals have angular width less than $\pi/2$ is
+shallow. Choose axes with the middle normal downward. The sites
+form a lower convex graph in increasing horizontal order, and
+the slope of any secant lies between the two corresponding
+support slopes. Any two forward chords thus have positive scalar
+product, proving strict increase of distances in both directions.
+More generally normals in one open semicircle make the whole set
+a lower convex graph in suitable axes. Here a support slope is
+the slope of the supporting line perpendicular to the chosen
+normal. The supporting inequalities show the order of these
+slopes is nondecreasing. Splitting them at zero divides this
+graph into at most two shallow chains.
+
+Second, a set of vertices inside $B(c,v)$ in inherited cyclic
+order has polygonal perimeter at most $2\pi v$. Indeed for a
+unit direction the sum of the absolute projected edge lengths is
+twice the projection width, at most $4v$, by convexity. Integrate
+over the directions of a half circle. The result is twice the
+perimeter. This also bounds the sum of lengths of disjoint arcs
+of that polygon. For one or two points use the natural perimeter
+zero or twice their distance.
+
+\begin{proof}[Proof of Theorem~\ref{t:semicircle}]
+Suppose $\eta\le10^{-10}$ and normalize as in Lemma~\ref{l:thick}.
+View the whole graph in axes as above and split it into its two
+shallow chains. A single chain already has defect at least $1/2$,
+since at its $j$th pin at most $2\min(j-1,n-j)$ positions are
+matched. In the case of two nonempty chains take a vertical line
+strictly between them. On each chain orient its order outwards,
+away from this line.
+
+Select the sites of $B(0,3)$ more than $1/10$ horizontally from
+the line. There are more than $0.0067n$ of them. Their order
+within each of the two chains, possibly reversed, follows the
+inherited polygon order. On each selected list use the cumulative
+length of the chords between consecutive selected sites and
+split into bins of length $1/10$ in this coordinate. The two
+lists together use at most $2+60\pi<191$ bins by the perimeter
+bound. Some bin contains $K>3\cdot10^{-5}n$ sites, any two at
+distance at most $1/10$.
+
+Cut the containing chain between the first $\lfloor K/2\rfloor$
+sites of the bin and the rest, and let $F$ be the entire outward
+suffix after the cut, including unselected sites. Every pin in
+$F$ is more than $1/10$ from the opposite chain. For such a pin $p$
+let $d^-(p),d^+(p)$ count predecessors and successors on its chain
+at distance at most $1/10$. Every matched pair involving one
+of these sites must use one predecessor and one successor.
+The number of unmatched positions at $p$ is therefore at least
+$d^-(p)-d^+(p)$. Summing over $F$, every edge internal to $F$
+cancels and every edge crossing the cut of length at most $1/10$
+is counted positively. In particular
+\[
+  \eta n^2\ \ge\ \sum_{p\in F}(d^-(p)-d^+(p))
+           \ \ge\ \lfloor K^2/4\rfloor\ >\ 10^{-10}n^2 ,
+\]
+where the last inequality uses $n\ge10^{10}$. This is impossible.
+\end{proof}
+
+\section{Four marked sites}
+
+\begin{proof}[Proof of Theorem~\ref{t:protected}]
+With the same normalization, Lemma~\ref{l:thick} gives an inscribed disk $B(O,\rho)$ with $|O|\le3$ and $\rho=1/30$. Choose a
+strictly exposing unit normal at each vertex. Partition the circle
+of normals into four sectors of width $\pi/2$, with boundaries
+avoiding this finite list. Their occupied parts are shallow chains
+in cyclic order, since the direction of supporting normals turns
+in the order of the vertices. Mark only the first site of each
+nonempty chain. An arc between vertices that contains no marked
+vertex cannot change chains.
+
+We produce a scale $0<v\le0.01$ and a site $q$ with $|q|\le2$
+at distance at least $v/2$ from every mark, such that
+\begin{equation}\label{e:many}
+            t=v/10^4,\qquad \mu(B(q,t))\ge10^{-17}.
+\end{equation}
+Put $r=10^{-5}$. If at least $0.1n$ sites in $B(0,1)$ are
+at distance at least $r$ from every mark, use $v=r$ and split
+these sites by their cumulative polygonal length in bins of
+length $t$. There are at most $1+2\pi/t<10^{10}$ bins. A site
+$q$ in the largest bin has \eqref{e:many}.
+
+Otherwise there is a marked site $c_0$ such that $B(c_0,r)$
+contains at least $0.2n$ sites in the unit disk, and
+$|c_0|\le1+r$. Of the four choices $v=10^j r$, $0\le j\le3$,
+choose one for which the radial interval $[v/2,4v]$ from $c_0$
+contains no other marked site. These four radial intervals are
+disjoint and there are at most three other marks. Put
+$A=P\cap B(c_0,v)$, $a=\mu(A)\ge0.2$. At a site $y\in A$ its
+normal $u$ satisfies
+\[
+           u\cdot(c_0-O)\ge u\cdot(y-O)-v\ge\rho-v>0 .
+\]
+Thus these normals lie in one open semicircle and still support
+the subset $A$. Apply Theorem~\ref{t:semicircle} to $A$ with the
+matching restricted to pairs entirely in $A$ at pins of $A$.
+More than $10^{-10}a^2 n^2$ positions are missing. At most
+$\eta n^2$ were originally missing. Every other position uses a
+partner outside $A$ in $B(c_0,3v)$. As each partner is used at
+most $an$ times, the annulus contains more than
+\[
+                 (10^{-10}a-\eta/a)n>10^{-11}n
+\]
+sites. They are all at distance at least $v/2$ from every mark.
+Splitting them into bins of cumulative polygonal length $t$
+uses at most $1+6\pi v/t<2\cdot10^5$ bins. Choose $q$ in a
+largest bin, proving \eqref{e:many} in this case too.
+
+All sites of $B(q,5t)$ belong to the same shallow chain $J$
+as $q$. Here are details to account for the possibility of a
+short chord passing near a corner. Use the gauge
+\[
+  G(z)=\inf\{a>0:z\in a(\conv(P)-O)\}.
+\]
+Subadditivity and the inscribed disk make $G$ Lipschitz with
+constant $1/\rho$. Put $R=|q-O|\le5$, $u=(q-O)/R$.
+For $y\in P$ with $d=|y-q|\le5t$, every unit vector $w$ on
+the shorter arc from $u$ to $(y-O)/|y-O|$ satisfies
+\[
+       |w-u|\le 2d/R,\qquad
+       |G(w)-1/R|\le 2d/(\rho R).
+\]
+Since $d<\rho/4$, the radial boundary point $O+w/G(w)$ has
+distance at most
+\[
+       2d+4Rd/\rho\le602d<v/2
+\]
+from $q$. The corresponding boundary arc has no marked vertex.
+The radial and boundary orders agree since $O$ is interior.
+This proves the chain assertion.
+
+Take $S$ between the first and last sites of $B(q,t)$ on $J$.
+It contains $q$ and its diameter is at most $2t$, by shallowness
+and the distance between the endpoints. Each $p\in S$ is within
+$2t$ of $q$, hence any $z$ in \eqref{e:protect} lies in $B(q,4t)$.
+The required protection and size both follow.
+\end{proof}
+
+\chapter{One circle from a protected interval}\label{ch:array}
+
+\section{The local hypothesis and long exact windows}
+
+Let $P$ be the vertex set of a strictly convex plane polygon.
+At each pin $p\in P$ take a matching of distinct sites in
+$P\setminus\{p\}$, with $|p-x|=|p-y|$ on each matched pair $\{x,y\}$.
+No maximality of the matching is assumed. A chain $J$ of consecutive
+vertices is shallow here if at each of its sites the distances on each
+side along $J$ strictly increase away from that site. Let
+$S=(p_1,\ldots,p_N)$ be a consecutive interval in $J$. Set
+\[
+          R_i=\max_{1\le b\le N}|p_i-p_b| .
+\]
+Assume $S$ is protected, meaning that for every $1\le i\le N$ all
+sites of $P$ within distance $R_i$ of $p_i$ belong to $J$. Write
+$m_i$ for the number of unmatched sites in this closed disk at $p_i$,
+counting $p_i$ itself.
+
+\begin{theorem}\label{t:circle}
+If $\sum_{i=1}^N m_i\le 10^{-75}N^2$, then at least $0.48N$
+sites of $S$ lie on one circle.
+\end{theorem}
+
+The conclusion of Theorem~\ref{t:protected} gives precisely this protection. A global defect of
+$\eta n^2$ bounds this sum by $\eta n^2$ without any additional
+restriction on how the matchings were obtained.
+
+Write $L=2000$. Throughout, $N\ge 10^{75}$ since $m_i\ge 1$.
+Use ordinary integer indices on $J$, extending those of $S$.
+For $L<b\le N-L$ let
+\[
+ D_b=\{i\in[1,N]\cap\ZZ: 0.001N\le 2i-b\le 0.999N\}.
+\]
+This is an interval of at least $0.499N-1$ integers. At $(i,b)$
+we seek a partner $a\in[1,N]$ for which
+\begin{equation}\label{e:window}
+       |p_{b+t}-p_i|^2=|p_{a-t}-p_i|^2
+                         \qquad (|t|\le L,\ t\in\ZZ)
+\end{equation}
+comes from actual matches, all indices being in $S$.
+
+\begin{lemma}\label{l:windows}
+There are choices of such entries for all but $10^{-70}N^2$
+of the pairs with $i\in D_b$. For each fixed $b$, their partner
+indices $a$ are strictly increasing in $i$ across the entire list.
+\end{lemma}
+\begin{proof}
+Within distance $R_i$ the two ordered arms of the chain contain
+all targets under consideration. Strict increase forces each match
+to go between the two arms. At any such match the numbers of
+strictly closer positive-distance sites on the two arms differ by
+at most $m_i$, by cancellation of closer matches. Thus
+$|a-(2i-b)|\le m_i$. Discard rows with $m_i>10^{-4}N$, costing at
+most $10^4\sum m_i$ entries. In every remaining row the partner of
+a matched $b$ with $i\in D_b$ lies at least $L$ indices from either
+end of $S$.
+
+On either arm the list of matched positions within this distance
+range, read outwards, runs through the partners in their outward
+order. A gap in either coordinate between successive matches uses an
+unmatched position. All skipped positions in these gaps are disjoint
+when one arm is used as the first target. Hence each arm splits into
+at most $m_i+1$ runs with consecutive positions and consecutive
+partners. Omit their first and last $L$ entries, omitting an entire
+run if shorter. The cost including unmatched positions in retained
+rows is at most $\sum_i (1+8L)m_i$. This proves the exceptional
+bound and gives \eqref{e:window}.
+
+If $b<i_1<i_2$ and $a_2\le a_1$ were the corresponding partners,
+we would have $b<i_1<i_2<a_2\le a_1$. In the quadrilateral with
+indices $b,i_1,i_2,a_1$ the sum of diagonals strictly exceeds
+the sum of the opposite sides $b i_1,i_2 a_1$. The equality at
+$i_1$ implies $|p_{i_2}-p_b|>|p_{i_2}-p_{a_1}|$, contradicting the
+match with $a_2$ by monotonicity. The other side follows by reversal.
+Across $i=b$ the partner switches from strictly below $b$ to strictly
+above $b$.
+\end{proof}
+
+Call a column $b$ good if $L<b\le N-L$ and there are at most
+$10^{-3}N$ exceptions within $D_b$. There are at most
+\[
+              10^{-67}N+2L\le 2\cdot10^{-67}N
+\]
+other sites, and the good sites form $M\le 3\cdot10^{-67}N$
+maximal ordinary intervals. Each good $b$ has at least $0.49N$
+entries of Lemma~\ref{l:windows} with distinct partners.
+
+\section{Recurrences on the good intervals}
+
+For a planar sequence $Z$ write
+$V_Z=(Z_1,Z_2,|Z|^2)^t$ in real coordinates.
+A reversible recurrence has nonzero leading and constant coefficients.
+A sequence of order $d$ for such a recurrence is determined on all
+of $\ZZ$ by $d$ consecutive values. Its scalar components are linear
+combinations of $t^j\lambda^t$, where $\lambda\ne 0$ is a root of
+the recurrence polynomial and $j$ is less than its multiplicity.
+These elementary facts follow from the invertible companion matrix
+and its Jordan form. Terms of distinct frequencies are independent
+over polynomial coefficients. One can project to each frequency by
+a polynomial in the shift, by coprimality of the distinct primary
+factors. In particular such projections preserve a polynomial growth
+bound on the integer line.
+
+\begin{lemma}\label{l:order}
+Every good interval admits one extension $Z$ on $\ZZ$, indexed as in
+$S$, agreeing with all its sites. Its lift together with the constant
+sequence satisfies a common reversible recurrence of order at most
+$18$. Its planar coordinates are of the form
+\begin{equation}\label{e:planar}
+              Z(t)=\sum_\lambda (a_\lambda t+b_\lambda)\lambda^t,
+                     \qquad |\lambda|=1 ,
+\end{equation}
+with conjugate terms paired and complex vector coefficients. The
+planar coordinates and the constant sequence belong to a common
+translation-invariant space of dimension at most $17$ with invertible
+shift. At any entry of Lemma~\ref{l:windows} with $b,a$ both good,
+the extensions $X,Y$ on their respective intervals satisfy
+\begin{equation}\label{e:infinite}
+       |X(b+t)-p_i|^2=|Y(a-t)-p_i|^2\qquad (t\in\ZZ).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a good $b$ and list its $m\ge0.49N$ partners in order.
+For each block of six consecutive partners $a_1<\cdots<a_6$ set
+$d=\sum_{j=1}^3(a_{j+3}-a_j)$. The sum of these $d$ over the
+$m-5$ blocks is at most $9N$, since each partner gap occurs at most
+nine times. Some block has $d\le18$, as $9N/(m-5)<19$.
+Here $d\ge a_6-a_1$. Put $s_j=a_j-a_1$ and use the six
+corresponding distinct pins $p_{i_j}$.
+
+Write $v_j=(-2(p_{i_j})_1,-2(p_{i_j})_2,1)$ and use the shift
+$(U f)_t=f_{t-1}$. By \eqref{e:window} the matrix with rows
+$[v_j,-U^{s_j}v_j]$ annihilates the column of lifts of
+$p_{b+t},p_{a_1-t}$ on the given window. The extreme exponents in
+its determinant come uniquely from choosing the three smallest or
+the three largest $s_j$ for the second block. The coefficients are
+nonzero products of complementary minors because no three pins
+are collinear. After removing its initial monomial the determinant
+has degree $d$ and nonzero constant term. It is divisible by
+$(U-1)^3$, by adding the first three columns to the last three
+respectively.
+
+Multiplication by the adjugate costs at most $5\cdot18$ shifts,
+and the initial monomial and reversal use at most $3\cdot18+18$
+more. The two lifts therefore agree on $|t|\le1500$ with
+bi-infinite sequences satisfying the resulting reversible recurrence.
+They are true lifts everywhere. The difference of the third
+coordinate and the sum of the first two squares has order at most
+$18+18^2$, by the direct sum of the companion transition and its
+tensor square, and vanishes on the longer true interval. The six
+distance identities extend as well, since each lifted linear
+difference has order at most $36$.
+
+In these local orientations let $F(t),G(t)$ be the planar
+extensions, so $|F(t)-p_{i_j}|=|G(t-s_j)-p_{i_j}|$. Two distinct
+offsets give
+\[
+ \big||G(t-s_1)|-|G(t-s_2)|\big|
+                    \le 2(|p_{i_1}|+|p_{i_2}|).
+\]
+Iteration along each residue class of their difference gives
+$G(t)=O(1+|t|)$ in both directions and the same for $F(t)$.
+The frequency projections give \eqref{e:planar}. At frequency one
+the root multiplicity is at least three, while the planar part with
+constants needs at most two dimensions there. This proves both
+dimension bounds, including constants.
+
+The translated extensions at two adjacent good columns agree on
+more than $36$ consecutive values. Their difference has reversible
+order at most $36$, so they agree everywhere. This gives the
+extension on each good interval. The true windows for $b,a$
+overlap after the index reversal in \eqref{e:window} on at least
+$|t|\le1500$. The same order bound for lifted differences gives
+\eqref{e:infinite}.
+\end{proof}
+
+\section{One integer array}
+
+Set
+\[
+ H=153,\qquad B=350,\qquad U_0=10^{50},\qquad T=10^{61}.
+\]
+An interior site of a good interval has at least $8T$ sites of
+that interval on either side. At most
+\[
+       2\cdot10^{-67}N+16TM<10^{-4}N
+\]
+sites fail this condition, including all bad columns.
+
+\begin{proposition}\label{p:array}
+There exist interior sites $b,a,i$, interval extensions $X,Y,Z$
+through them and positive integers $u,v\le U_0$, such that
+\begin{equation}\label{e:array}
+ |X(b+vk)-Z(i+u(k+l))|^2
+       =|Y(a+vl)-Z(i+u(k+l))|^2\qquad(k,l\in\ZZ).
+\end{equation}
+Every frequency of $V_Y$ belongs to the spectrum of $V_X$.
+\end{proposition}
+\begin{proof}
+Choose an interior $b$ with at most $10^{-68}N$ exceptions in $D_b$,
+possible by Lemma~\ref{l:windows} since at most $0.01N$ columns
+exceed this bound. For its entries discard the ones with pin $i$ or
+partner $h_i$ failing the interior condition. This costs at most
+$2\cdot10^{-4}N$ entries by strict partner order.
+
+Fix the first extension $X$. For each partner interval extension
+$Y$ and frequency $\lambda$ of $V_Y$, let $d_\lambda$ be its highest
+degree and $b_\lambda^*$ the corresponding nonzero vector
+coefficient. There are at most $18$ frequencies, all of modulus
+one by \eqref{e:planar} and the true lift. Define
+\[
+                B_\lambda(p)=(-2p_1,-2p_2,1)b_\lambda^* .
+\]
+This is a nonzero affine function with complex coefficients.
+Discard entries where any such denominator vanishes, costing at
+most $36M$ by noncollinearity, since $Y$ is fixed for each
+interval. Comparing the coefficients of
+$t^{d_\lambda}\lambda^{-t}$ in \eqref{e:infinite} yields
+\begin{equation}\label{e:ratio}
+             A_\lambda(p_i)=\lambda^{h_i} B_\lambda(p_i)
+\end{equation}
+for a fixed affine function $A_\lambda$, independent of $i,h_i$
+on this partner interval. The sign $(-1)^{d_\lambda}$ from
+reversal is absorbed in $A_\lambda$. The right side is nonzero,
+so $\lambda^{-1}$ is a frequency of $V_X$, and so is $\lambda$
+by real conjugation.
+
+The remaining list has at least $0.498N$ entries. Split it into
+runs of consecutive pin indices with a fixed pin interval and a
+fixed partner interval. The number of runs is at most
+\[
+                    R=2M+10^{-68}N+36M<10^{-64}N .
+\]
+Indeed the two interval labels can each advance at most $M-1$
+times. Between retained entries with the same labels, an
+intermediate matched entry cannot fail the interior condition,
+by monotonicity of both indices and the interval form of the
+interior sets. Only the original exceptions and the vanishing
+denominators can cause additional cuts.
+
+In each run consider starts $j$ having at least $1000 U_0$
+further indices in that run. Keep only those with
+$h_{j+H}-h_j\le B$. There are more than $0.05N$ such starts.
+The end loss is at most $1000U_0 R$ and the sum of all the spans
+of $H$ increments is at most $HN$, so the large spans cost at most
+$HN/B$.
+
+\medskip\noindent
+\emph{Counting possible words.}
+Within a fixed run the words of $H$ successive positive increments
+at the kept starts have sum at most $B$. We claim there are at most
+\begin{equation}\label{e:words}
+                 W=\sum_{j=0}^{32}\binom{B}{j}<2\cdot10^{47}
+\end{equation}
+distinct words. Some frequency $\lambda$ of $V_Y$ has order
+greater than $B$ in the circle group, allowing infinite order.
+Otherwise the product of all the orders is at most
+$B^{18}<T$ and is a common period of the frequencies. By
+\eqref{e:planar}, $Y$ is affine on each progression of that
+step, contradicting three distinct noncollinear samples in its
+true interval.
+
+Take the common space $\mathcal V$ of dimension at most $17$ from
+Lemma~\ref{l:order} for the pin extension $Z$. Each actual word
+with partial sums $q_t$, $0\le t\le H$, $q_0=0$, has a witness
+$(f,g)\in\mathcal V^2$ satisfying
+\[
+               f(t)=\lambda^{q_t}g(t),\qquad g(t)\ne0
+                                 \quad (0\le t\le H).
+\]
+At start $j$ use $f(t)=\lambda^{-h_j}A_\lambda(Z(j+t))$ and
+$g(t)=B_\lambda(Z(j+t))$. Form the prefix tree of the actual
+words of the run, and at each node consider the linear space
+specified by the equalities up to that node. At the root the
+condition $f(0)=g(0)$ already reduces the dimension by one,
+because constants are available. At any branching node each
+child reduces the dimension by at least one. Indeed a witness
+for a different child violates its new equality since its
+denominator is nonzero and the two partial sums lie in $[0,B]$
+and differ. A full word still has a nonzero witness. Thus each
+path has at most $34-1-1=32$ branch choices. Recording just
+the chosen increments at these choices determines the word by
+traversing forced edges. The recorded positive integers have
+sum at most $B$, giving \eqref{e:words} by partial sums.
+For the numerical estimate use
+$\sum_{j\le32}\binom Bj\le (\mathrm e B/32)^{32}<30^{32}$.
+
+\medskip\noindent
+\emph{Repeating a word and extending the equations.}
+Split the kept starts by run and by which consecutive bins of
+length $U_0$ contain $j$ and $h_j$ respectively. There are at most
+$R+4N/U_0$ groups, since both indices strictly increase along
+the whole list. Their number times $W$ is less than $0.01N$.
+Consequently two starts $j,j+u$ in the same group have the same
+word. With $v=h_{j+u}-h_j$ one has $1\le u,v\le U_0$, and
+\[
+          h_{s+u}-h_s=v\qquad (j\le s\le j+H).
+\]
+For each frequency of $V_Y$ the sequence
+\[
+ A_\lambda(Z(s+u))B_\lambda(Z(s))
+       -\lambda^v B_\lambda(Z(s+u))A_\lambda(Z(s))
+\]
+vanishes for these $s$ by \eqref{e:ratio}. Its reversible order
+is at most $17\cdot18/2=H$. Indeed products of two members of
+$\mathcal V$ span a translation space of at most this dimension,
+using unordered products of basis elements, with shift and inverse
+shift both preserving the space. Thus the displayed sequence
+vanishes identically. Where both indices are in the run, this gives
+\[
+                  \lambda^{h_{s+u}-h_s-v}=1
+               \qquad\text{for every frequency of }V_Y .
+\]
+
+Let $\ell$ be the true length of the partner interval. Any positive
+common period $d$ of the frequencies has $2d\ge\ell$ since otherwise
+three true positions of step $d$ would be collinear. Since
+$v\le U_0<\ell/2$, consecutive partner increments on the pin
+progression $j,j+u,\ldots,j+799u$ are therefore either $v$ or
+larger than $\ell/2$. There can be at most one larger increment.
+There is a subprogression of at least $400$ consecutive terms
+on which all increments are $v$. Denote its first pin by $i$ and
+its first partner by $a=h_i$.
+
+For fixed $t$ the difference
+\[
+      |X(b+t)-Z(i+us)|^2-|Y(a+vs-t)-Z(i+us)|^2
+\]
+as a function of $s$ has reversible order at most $18^2$.
+It is a linear functional of the tensor product of the two lifted
+sequences with constants adjoined, sampled at fixed strides. The
+strides preserve invertibility of the shifts. The difference
+vanishes on at least $400$ consecutive integers by
+\eqref{e:infinite}, so it vanishes identically.
+Substituting $t=vk$, $s=k+l$ proves \eqref{e:array}.
+\end{proof}
+
+\section{A circular progression}
+
+We give the connected torus argument, including the case of a pin
+sequence with polynomial drift. Write $\TT=\{w\in\CC:|w|=1\}$, and
+call finite sums of characters of a torus Laurent sums.
+
+\begin{lemma}\label{l:connected}
+On a connected compact torus $G_0$ suppose the real plane maps
+\[
+ \mathcal A(t,x)=t\alpha(x)+A(x),\quad
+ \mathcal B(s,y)=s\beta(y)+B(y),\quad
+ \mathcal C(r,z)=r\gamma(z)+C(z)
+\]
+have Laurent coefficients in their group arguments. Assume none
+of the three images on $\RR\times G_0$ is contained in an affine
+line, and suppose for all $x,y,t,s$ that
+\begin{equation}\label{e:lifted}
+ |\mathcal A(t,x)-\mathcal C(t+s,xy)|^2
+      =|\mathcal B(s,y)-\mathcal C(t+s,xy)|^2 .
+\end{equation}
+Then in a complex coordinate at least one of $\mathcal A,\mathcal C$
+is independent of its real argument and equals $c+r_0\chi$,
+where $r_0\ne0$ and $\chi$ is a nonconstant character.
+\end{lemma}
+\begin{proof}
+Put $z=xy$. Comparing the coefficients of $t^2,s^2,ts$ gives
+\[
+ |\alpha(x)|^2=2\alpha(x)\cdot\gamma(z)
+       =2\beta(y)\cdot\gamma(z)=|\beta(y)|^2=d_0^2
+\]
+for a constant $d_0\ge0$ by independence of $x,y$. If $d_0>0$,
+fix $z$ and vary $x$. Each of $\alpha,\beta$ takes its values in
+a circle intersected with a line, so is constant by connectedness.
+The linear coefficients give
+\begin{align}
+ \alpha\cdot A(x)+\beta\cdot B(y)&=(\alpha+\beta)\cdot C(z),
+                                          \label{e:l1}\\
+ \gamma(z)\cdot(A(x)-B(y))&=\alpha\cdot(A(x)-C(z)).
+                                          \label{e:l2}
+\end{align}
+In \eqref{e:l1} every term is constant, by integrating in one
+variable and then the other with normalized Haar measure.
+If $\alpha,\beta$ are independent, their dot products prescribe
+a constant $\gamma$ not parallel to $\alpha$. Otherwise
+$\gamma=\alpha/2$ and $\beta\cdot\alpha=|\alpha|^2$, forcing
+$\beta=\alpha$. Integrate \eqref{e:l2} in $y$ to obtain that
+$\gamma\cdot A$ is constant. Thus $A$ is constant and
+$\mathcal A$ lies on a line, a contradiction.
+
+If $\alpha,\beta$ are dependent they are equal, since equal
+length and the strictly positive dot products rule out opposition.
+Choose this vector horizontal. The horizontal coordinates of
+$A,B,C$ are constant and the third is the mean of the first two.
+Writing $F,G,H_0$ for the vertical coordinates, the constant
+term in \eqref{e:lifted} gives
+\[
+ (F(x)-G(y))(F(x)+G(y)-2H_0(xy))=0 .
+\]
+One factor is identically zero, since Laurent polynomials on a
+torus form an integral domain. Either factor forces $F$ constant,
+the second by integration, again a contradiction. Thus
+$\alpha=\beta=0$.
+
+Suppose first that $\gamma$ is not identically zero. For each $z$
+in the nonempty open set with $\gamma(z)\ne0$, the points $A(x)$
+and $B(z/x)$ are equidistant from every point of the line through
+$C(z)$ in direction $\gamma(z)$. In the complex coordinate either
+$B(z/x)=A(x)$ or
+\[
+                  B(z/x)=q(z)+\kappa(z)\overline{A(x)}
+\]
+by reflection in that line, with $|\kappa(z)|=1$. At fixed $z$
+the product of the two differences vanishes identically in $x$,
+so one equality holds identically. The first cannot hold on a
+nonempty open set of $z$, since fixing $x$ would make $B$ constant
+on an open set and hence everywhere. Its locus is closed. Thus on
+some open set the reflection holds identically. With $a_j,b_j$
+the complex Laurent coefficients of $A,B$ and $\chi_j$ the
+corresponding characters, comparison gives
+\[
+         b_j\chi_j(z)=\kappa(z)\overline{a_j}
+                                      \qquad(j\ne0).
+\]
+Two distinct indices with $a_j\ne0$ here would make a nonconstant
+character constant on an open set, impossible. Thus $A$ is the
+claimed circular map.
+
+It remains that $\gamma=0$. All three maps $A,B,C$ now have
+noncollinear images. Order the character lattice lexicographically
+after choosing a basis. First use vector coefficients
+$A_j,B_j,C_j\in\CC^2$ with $A_{-j}=\overline{A_j}$ and likewise
+for $B,C$, and extend the dot product bilinearly. In
+\eqref{e:lifted} comparison at mixed bidegrees $(i,j)$, $i,j\ne0$,
+gives
+\[
+                     C_j\cdot A_{i-j}=C_i\cdot B_{j-i}.
+\]
+For the largest exponent $h>0$ of $C$, use $(i,j)=(h+d,h)$
+and $(h,h+d)$ with $d>0$. All positive coefficients of $A,B$
+lie on the complex line $C_h^\perp$.
+
+This line is isotropic. Otherwise, fixing $z$ and putting $y=z/x$,
+the largest $x$-exponent on the left in \eqref{e:lifted} is twice
+the largest positive exponent of $A$, with a nonzero coefficient
+independent of $z$. On the right it is twice the largest positive
+exponent $d_B$ of $B$, with coefficient a nonzero multiple of
+$\chi_{-2d_B}(z)$. These cannot agree for all $z$.
+An isotropic line is spanned by $(1,\mathrm i)$ or
+$(1,-\mathrm i)$. One of the complex coordinates $x_1\pm\mathrm i x_2$
+therefore makes both $A,B$ have only nonnegative scalar exponents.
+Use this coordinate. Let $a_j,b_j$ be their scalar coefficients and
+$w^A_j,w^B_j$ those of $|A|^2,|B|^2$. At $x$-exponent $j>0$ we get
+\begin{equation}\label{e:outside}
+ \chi_j(z)(w^A_j-a_j\overline{C(z)})
+             =\overline{w^B_j-b_j\overline{C(z)}} .
+\end{equation}
+
+If $C$ lies on a circle, subtract its centre. The resulting
+Laurent sum times its conjugate is a positive constant. Comparison
+of extreme exponents forces just one term, giving the claim.
+Assume $C$ lies on no circle. In \eqref{e:outside}, having exactly
+one of $a_j,b_j$ zero would force $C$ onto a circle or point by
+taking moduli. If both vanish then both $w$'s vanish. For
+$a_j b_j\ne0$ the equality of moduli is of the form
+\[
+               |a_j||C-q_j|=|b_j||C-r_j|.
+\]
+Any nonidentical relation of this form has locus a circle, line,
+point or the empty set, so $q_j=r_j$ and $|a_j|=|b_j|$. Thus
+\[
+                 C-q_j=\kappa_j\chi_j\overline{(C-q_j)}
+                    \qquad (\kappa_j\ne0)
+\]
+by \eqref{e:outside}. The extreme exponents of $C-q_j$ sum to $j$.
+
+If $C$ has nonconstant exponents of both signs, this sum is
+independent of $q_j$, so $A$ has only one positive exponent.
+If all nonconstant exponents of $C$ are negative the sum is
+negative, impossible. Otherwise let $s_0,M_0$ be the least and
+greatest positive exponents of $C$. The only possible sums are
+$M_0$ and $M_0+s_0$ according as the constant term remains or
+cancels. If $s_0=M_0$, then $C$ itself is circular. If $s_0<M_0$
+and both sums occur, then $a_{s_0}=b_{s_0}=0$ but
+$w^A_{s_0}=\overline{a_{M_0}}a_{M_0+s_0}\ne0$, a contradiction.
+In every remaining case $A$ has one positive exponent and the
+claim follows.
+\end{proof}
+
+\begin{lemma}\label{l:progression}
+There is an interior site $b_0$ of a good interval whose extension
+$X_0$, in complex coordinates, satisfies
+\begin{equation}\label{e:circ}
+        X_0(b_0+t j)=c+r\zeta^j\qquad(j\in\ZZ)
+\end{equation}
+for $1\le t\le T$, $r\ne0$ and $|\zeta|=1$ with order greater
+than eight.
+\end{lemma}
+\begin{proof}
+In Proposition~\ref{p:array} denote the three stride sequences by
+$A_*(k), B_*(l), C_*(k+l)$ in the order first target, partner, pin.
+By the spectrum inclusion, the frequencies of $A_*,B_*$ belong to
+the $v$-th powers of the frequencies of $V_X$. The frequencies of
+$C_*$ belong to the $u$-th powers of those of $V_Z$. Each of these
+two original spectra has at most $18$ frequencies closed under
+inversion. Hence all stride frequencies can be represented by $1$
+and the generators $g_1,\ldots,g_d$ and their inverses, with
+$d\le18$. In fact each original spectrum contributes at most nine
+nontrivial inverse classes, since $-1$ is the only nonidentity
+self-inverse element.
+
+Map $\ZZ^d$ to $\TT$ by evaluation at these generators. Let $\Lambda$
+be generated by the elements of its kernel of $\ell^1$ norm at most
+four. Put $G=\operatorname{Hom}(\ZZ^d/\Lambda,\TT)$ and let $g\in G$
+be the original evaluation. By integer diagonalization the torsion
+order $E$ of $\ZZ^d/\Lambda$ is the greatest common divisor of the
+maximal nonzero minors of a generating matrix of $\Lambda$, with
+$E=1$ at rank zero. Thus $E\le4^{18}$ by Hadamard's inequality.
+The identity component $G_0$ is a torus and $g^E\in G_0$.
+
+Replace each frequency by its character on $G$ and each polynomial
+coefficient in an integer argument by the same polynomial in a
+real argument. This defines real maps of the form in
+Lemma~\ref{l:connected}, since conjugacies are preserved by the
+short relations. In the squared identity \eqref{e:array} the
+exponent in each group variable has $\ell^1$ norm at most two.
+Two equal evaluations in that variable therefore agree as
+characters. The polynomial-exponential terms at distinct frequency
+pairs on $\ZZ^2$ are independent by applying the one-variable
+argument twice. Consequently all coefficient cancellations
+persist, proving \eqref{e:lifted} on $G$ and in particular $G_0$.
+
+For $j$ divisible by $E$ the lifted value at $(j,g^j)$ is the
+corresponding stride value. The three base sites are interior and
+$U_0 E\le T$, so each of the maps has distinct noncollinear
+samples already at $j=0,E,2E$. Applying Lemma~\ref{l:connected}
+gives \eqref{e:circ} either at $b_0=b$ with $t=vE$ or at $b_0=i$
+with $t=uE$, using $\zeta=\chi(g^E)$. The samples
+$0,E,\ldots,8E$ are distinct, as required.
+\end{proof}
+
+\section{Propagation from the one site}
+
+\begin{proof}[Proof of Theorem~\ref{t:circle}]
+Take the good column $b_0$ of Lemma~\ref{l:progression}.
+It has at least $0.49N$ entries of Lemma~\ref{l:windows}, with
+pairwise distinct partners. Discard bad partners, losing at most
+$2\cdot10^{-67}N$ entries. Group the remaining entries by partner
+interval and partner index modulo $t$. Discard groups of size
+at most two, losing at most $2tM$ more entries.
+
+In any remaining group write the partner at pin $p_i$ as
+$a_i=a_*+t h_i$ for a common $a_*$. If $Y$ is the extension on
+that partner interval, put $F(j)=Y(a_*+tj)$. By
+\eqref{e:infinite} and \eqref{e:circ},
+\[
+         |F(j)-p_i|^2
+              =|c+r\zeta^{h_i-j}-p_i|^2\qquad(j\in\ZZ).
+\]
+Subtract $|p_i|^2$ and take any three pins in the group. Their
+three rows $(-2(p_i)_1,-2(p_i)_2,1)$ are invertible as a matrix by
+noncollinearity. The three coordinates of $V_F$ thus have only
+frequencies $1,\zeta,\zeta^{-1}$, and solving for their constant
+terms gives precisely $(c_1,c_2,|c|^2+|r|^2)^t$, by the constant
+terms on the right. In complex notation
+\[
+                     F(j)=c+u_1\zeta^j+u_2\zeta^{-j}.
+\]
+In $|F(j)|^2$ the coefficient at $\zeta^2$ is
+$u_1\overline{u_2}$ and must vanish, since all five powers from
+$-2$ to $2$ are distinct. Moreover $|u_1|^2+|u_2|^2=|r|^2$.
+Every actual partner in this group therefore lies on the very
+same circle with centre $c$ and radius $|r|$. The number of these
+distinct sites over all retained groups is at least
+\[
+          0.49N-2\cdot10^{-67}N-2TM>0.48N .
+\]
+This completes the proof.
+\end{proof}
+
+\chapter{Incidences with a pin and a target on a circle}\label{ch:inc}
+
+\section{The circle incidence bound}
+
+\begin{theorem}\label{th:inc}
+Suppose $X$ and $Y$ are finite sets on a circle in the real plane,
+and $B$ is any finite set of points off that circle.
+Let $N=\max(|X|,|Y|,|B|,1)$. Then
+\[
+  \Inc(X,Y,B):=\#\{(x,y,q)\in X\times Y\times B: |x-y|=|x-q|\}
+          \le 13N^{27/14}.
+\]
+\end{theorem}
+
+There is no convexity, spacing or arithmetic hypothesis in the
+theorem. The sets $X$ and $Y$ may coincide. We give the incidence
+argument in detail. The only degree estimates we use are the
+standard B\'ezout bounds over $\CC$ for two plane curves without
+a common component and for isolated nonsingular roots of a square
+polynomial system. In the latter case the bound is the product
+of the degrees, even in the presence of other components.
+Equivalently, perturb the equations generically, preserving any
+chosen finite list of nonsingular roots in disjoint neighbourhoods
+by the implicit function theorem, and apply projective B\'ezout
+to the resulting proper intersection.
+
+Identify the plane with $\CC$ and the circle with $\TT=\{|x|=1\}$.
+Each $(x,q)$ gives at most two choices of $y$.
+Thus $2N^2$ suffices when $N\le6^{14}$.
+We may suppose throughout that $N>6^{14}$.
+The origin, if present in $B$, contributes at most $2N$ triples.
+A point with $|q|\ge3$ contributes at most one triple, since
+$|x-y|\le2$ and $|x-q|\ge |q|-1$, with equality throughout
+only when $|q|=3$, $x=q/3$ and $y=-x$. Retain only
+\[
+         B'=\{q\in B:0<|q|<3\}.
+\]
+Write $M=\Inc(X,Y,B')$. We shall prove $M\le12N^{27/14}$.
+
+\section{Composing the two relations}
+
+For $q\in B'$ put $k_q=1-|q|^2\ne0$ and
+\[
+ F_q(x)=q+k_q x+\bar q x^2,\qquad
+ G_q(x,y)=y^2-F_q(x)y+x^2.
+\]
+For $x,y\in\TT$ the equation $G_q(x,y)=0$ is precisely
+$|x-q|=|x-y|$, as follows by multiplying the equality of squared
+lengths by $xy$. To compose the relations belonging to $q,b\in B'$,
+eliminate $y$ from $G_q(x,y)=G_b(z,y)=0$. Since both polynomials
+are monic in $y$, the resulting equation is
+\begin{equation}\label{eq:R}
+ R_{q,b}(x,z)=(x^2-z^2)^2
+ -(F_q(x)-F_b(z))(x^2 F_b(z)-z^2 F_q(x))=0.
+\end{equation}
+Indeed if $F_q(x)\ne F_b(z)$ the common root is
+$(x^2-z^2)/(F_q(x)-F_b(z))$. If those two values agree, the
+condition in \eqref{eq:R} is $x^2=z^2$ and the quadratics are
+identical. For distinct $q,b$ there are at most four exceptional
+pairs $(x,z)$ of the latter kind, by setting $z=\pm x$ and
+comparing constant terms in $F_q(x)$ and $F_b(\pm x)$.
+
+\subsection{Irreducibility}
+
+For fixed $y$, the equation in $x$ is
+\[
+  (1-\bar q y)x^2-k_q y x+y(y-q)=0.
+\]
+The discriminant is
+\begin{equation}\label{eq:disc}
+ \Delta_q(y)=y\big(4\bar q y^2+(|q|^4-6|q|^2-3)y+4q\big).
+\end{equation}
+Write $q=r e^{i\phi}$ with $r>0$. Besides the root $0$, its roots
+are $e^{i\phi}$ times the two roots of
+\[
+ \xi^2+\mu(r)\xi+1=0,\qquad
+ \mu(r)=\frac{r^4-6r^2-3}{4r}.
+\]
+Here $\mu'(r)=3(r^2-1)^2/(4r^2)$, $\mu(1)=-2$ and $\mu(3)=2$.
+Thus $\mu$ is strictly increasing for $r>0$ and all three roots
+of \eqref{eq:disc} are simple in the retained range.
+
+For distinct $q,b$, the quotient $\Delta_q/\Delta_b$ is a square
+in $\CC(y)$ only if the unordered pairs of nonzero roots agree.
+Their products then give $q/\bar q=b/\bar b$. On the same ray
+this forces $|q|=|b|$ by strict increase. On the opposite ray
+it requires $\mu(|b|)=-\mu(|q|)$, allowing at most one $b$ for
+each $q$. Call this last possibility an exceptional pair of the
+first kind.
+
+\begin{lemma}\label{lem:irr}
+If $q,b$ are distinct and not an exceptional pair of the first
+kind then $R_{q,b}$ is irreducible in $\CC[x,z]$, of total degree six.
+\end{lemma}
+\begin{proof}
+Over $\CC(y)$ the quadratics in $x$ and $z$ define distinct
+quadratic extensions. Their joint algebra is the field obtained by
+adjoining both square roots, of degree four, since neither
+discriminant nor their quotient is a square. This proves that the
+set cut out by $G_q(x,y)=G_b(z,y)=0$ has just one irreducible
+component dominating the $y$-line. Explicitly, after inverting
+the two leading coefficients the coordinate algebra is free over
+the localized polynomial ring in $y$ with basis $1,x,z,xz$.
+It injects into the field over $\CC(y)$ just described.
+For every excluded value of $y$ the two specialized polynomials
+are still nonzero, because the linear term is nonzero when
+$y\ne0$. Each omitted fibre is therefore finite.
+
+The closure of the projection of the dominating component onto
+the $(x,z)$-plane is irreducible. By \eqref{eq:R} it accounts
+for all but finitely many points of the zero set of $R_{q,b}$.
+A plane polynomial has no isolated zero components over $\CC$,
+so $R_{q,b}$ is a power of one irreducible polynomial up to scale.
+For a generic $x$ there are two distinct $y$ values and each gives
+two distinct $z$ values. To see the first assertion, the discriminant
+$F_q(x)^2-4x^2$ has nonzero constant term $q^2$. For the second,
+the finitely many exceptional $y$ values of the $z$ equation are
+avoided by a generic $x$ since each fixed $y$ permits only finitely
+many $x$. A repeated $z$ between the two pairs would give one
+of the four exceptional $(x,z)$ from the elimination step.
+Consequently the degree at most four in $z$ is attained with simple
+roots, proving irreducibility. Finally the coefficient of $x^4 z^2$
+is $\bar q(\bar q-\bar b)\ne0$, so the total degree is six.
+\end{proof}
+
+\subsection{The four-parameter differential}
+
+Regard $q,\bar q,b,\bar b$ as four independent complex variables
+$Q,Q',B_1,B_1'$ when differentiating \eqref{eq:R}. In particular
+$k_q$ becomes $1-QQ'$. Write $c_{ij}$ for the coefficient of
+$x^i z^j$. Direct expansion gives, at the actual parameters,
+\begin{align*}
+ c_{20}&=-b(q-b), &c_{02}&=q(q-b),\\
+ c_{30}&=-b(1-|q|^2), & c_{03}&=-q(1-|b|^2),\\
+ c_{40}&=1-\bar q b .
+\end{align*}
+Use the following local coordinates, valid for nonzero $Q,B_1$
+with $Q\ne B_1$,
+\[
+    Q,\qquad c=B_1/Q,\qquad u=1/Q-Q',\qquad v=1/B_1-B_1'.
+\]
+The last three coordinates can be read from the projective
+coefficient vector by
+\[
+ c=-c_{20}/c_{02},\qquad u=(1-c)c_{30}/c_{20},
+ \qquad v=(1-1/c)c_{03}/c_{02}.
+\]
+The remaining coefficient quotient satisfies
+\[
+ \frac{c_{40}}{c_{20}}=-\frac{1-c+cQu}{c(1-c)Q^2},
+ \qquad
+ \frac{\partial}{\partial Q}\frac{c_{40}}{c_{20}}
+             =\frac{2(1-c)+cQu}{c(1-c)Q^3}
+\]
+when $c,u,v$ are held fixed. At the real planar data the numerator
+on the right is $2-c(1+|q|^2)$. Its vanishing selects at most one
+$b$ for each $q$, namely $b=2q/(1+|q|^2)$. Call this an exceptional
+pair of the second kind.
+
+Call $(q,b)$ admissible if $q\ne b$ and neither kind of exception
+occurs. At every admissible pair the projective coefficient map
+has injective complex differential. Thus for any nonzero complex
+parameter direction $h$ the polynomial $\partial_h R_{q,b}$
+cannot be a scalar multiple of $R_{q,b}$, including the zero
+multiple. Since it has degree at most six, Lemma~\ref{lem:irr}
+and B\'ezout show that
+\begin{equation}\label{eq:tangent}
+      \#\{(x,z)\in\CC^2:R_{q,b}=\partial_h R_{q,b}=0\}\le36.
+\end{equation}
+\section{Counting the composed curves on angular rectangles}
+
+For an admissible pair $(q,b)$ mark those $(x,z)\in X^2$ for which
+some $y\in Y$ gives $G_q(x,y)=G_b(z,y)=0$. Write $I$ for the
+total number of marks, counted separately for different parameter
+pairs.
+
+\begin{lemma}\label{lem:cell}
+In any subset of $m$ grid points, suppose $n$ admissible parameter
+pairs have at least one mark. The total number of marks there
+is at most $36n+4m n^{3/4}$.
+\end{lemma}
+\begin{proof}
+Fix an admissible pair with $k$ marks. At each marked $(x,z)$ take
+the gradient in the four independent parameters of $R_{q,b}(x,z)$.
+Any proper linear subspace of $\CC^4$ contains at most $36$ of these
+gradients counted with their marks. Indeed a nonzero direction
+annihilating that subspace would give \eqref{eq:tangent}.
+Choose an ordered list of four marks whose gradients are independent,
+extending one gradient at a time. There are at least $(k-36)_+^4$
+choices, where $s_+=\max(s,0)$.
+For each fixed list of four grid points the four equations on
+the parameters have degree at most four each. There are at most
+$4^4=256$ nonsingular common roots, by the B\'ezout bound.
+Each admissible pair counted for that list is one such root.
+Summing over the lists gives $\sum (k-36)_+^4\le256m^4$.
+H\"older's inequality proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:cross}
+Partition $\TT$ into $r\ge1$ arcs by cut points outside $X$,
+and use the product partition of $\TT^2$. The marks of a fixed
+admissible pair occur in at most $8r+32$ rectangles.
+\end{lemma}
+\begin{proof}
+Allow the common target $y$ to range over the whole unit circle.
+For any such $y$, the equation $|x-q|=|x-y|$ is
+\[
+ 2\operatorname{Re}(\bar x(q-y))=|q|^2-1,\qquad |x|=1 .
+\]
+The vector $q-y$ never vanishes. Its line cuts the circle in
+two distinct points, one point or none. The transitions occur only
+when $2|q-y|=\big||q|^2-1\big|$, at most two values of $y$
+since $q\ne0$. Similarly there are at most two transitions for
+the $z$ equation with $b$. Cut the parameter circle at these
+values and use one arbitrary cut if there are none. On each
+of at most four resulting open arcs the two systems, whenever
+solvable, have continuous branches given by the two line-circle
+intersections. Thus we obtain at most sixteen continuous paths
+$(x(y),z(y))$, with at most sixteen endpoint pairs to account for
+separately.
+
+Each vertical cut $x=x_0$ is met on these open paths at most four
+times in total. For fixed $x_0$, there are at most two $y$ values,
+and for each at most two choices of $z$. There is no repetition
+of the same triple among the open paths. The same bound holds for
+a horizontal cut. Deleting the cut events leaves at most $16+8r$
+open path pieces, each inside one rectangle. No mark has $x$ or
+$z$ at a cut. Adding the endpoints proves the lemma.
+\end{proof}
+
+Take
+\[
+ r=\lfloor N^{6/7}/5\rfloor,\qquad
+ N^{6/7}/6\le r\le N^{6/7}/5.
+\]
+Choose the arcs so that each contains at most $\lceil |X|/r\rceil$
+points of $X$, allowing empty arcs. Each rectangle holds at most
+\[
+                 m_0=\frac{103}{100}\frac{N^2}{r^2}
+\]
+grid points, since $r/N\le 1/(5N^{1/7})\le1/180$.
+If $n_j$ is the number of admissible parameter pairs with a mark in
+rectangle $j$, Lemma~\ref{lem:cross} gives
+\[
+   \sum n_j\le (8r+32)N^2\le (33/4)r N^2
+\]
+using $r\ge128$. By Lemma~\ref{lem:cell} and H\"older's inequality
+over $r^2$ rectangles,
+\begin{align*}
+ I
+ &\le 36\sum n_j +4m_0 r^{1/2}\left(\sum n_j\right)^{3/4}\\
+ &\le \left(\frac{297}{5}
+       +\frac{103}{25}\left(\frac{99}{2}\right)^{3/4}\right) N^{20/7}
+ <137 N^{20/7}.
+\end{align*}
+
+For $y\in Y$ write $m_q(y)$ for the number of $x\in X$ satisfying
+$|x-q|=|x-y|$. This is at most two, since the bisector is a line.
+Cauchy--Schwarz gives
+\[
+       M^2\le N \sum_{q,b\in B'}\sum_{y\in Y} m_q(y)m_b(y).
+\]
+The diagonal contributes at most $2M$ inside the sum. There are
+at most $2N$ ordered exceptional pairs of the two kinds, contributing
+at most $8N^2$. For admissible pairs the marked grid points suffice,
+except that at most four per pair may correspond to two values of
+$y$, by the discussion after \eqref{eq:R}. Hence
+\[
+ M^2\le N(2M+12N^2+I)\le N(16N^2+137N^{20/7})<144 N^{27/7}.
+\]
+Here $M\le2N^2$ and $N>6^{14}$ were used. Taking square roots
+and adding the discarded at most $3N$ triples proves
+Theorem~\ref{th:inc}.
+
+\chapter{From one circle to a template}\label{ch:three}
+
+\section{A rigidity test at three pins}
+
+Identify the plane with $\CC$ and write $\TT=\{z:|z|=1\}$.
+The distance between angles is the shorter distance in radians
+modulo $2\pi$.
+
+\begin{lemma}\label{lem:three}
+Let $p_1,p_2,p_3$ be nonzero, noncollinear pins, let $a_i\in\TT$
+and $\epsilon_i\in\{1,-1\}$. There are at most four pairs
+$(t,z)\in\TT\times(\CC\setminus\TT)$ with
+\begin{equation}\label{eq:three}
+                    |p_i-z|=|p_i-a_i t^{\epsilon_i}|
+                            \qquad (1\le i\le3).
+\end{equation}
+\end{lemma}
+\begin{proof}
+After squaring, the three equations give a nonsingular linear
+system for $\Re z,\Im z,|z|^2$ since the pins are noncollinear.
+Each solution component is affine in $\Re t,\Im t$. In particular
+$z=z_0+B t+D t^{-1}$. Consistency of its squared norm with the
+third component is a trigonometric equation of degree at most
+two and hence has at most four distinct solutions unless it is
+an identity. Each value of $t$ determines at most one $z$.
+
+In the identity case the second harmonic forces $B\overline D=0$.
+The constant case $B=D=0$ is impossible since each right hand
+side of the squared equations has a nonzero first harmonic.
+Thus $z=z_0+b t^\epsilon$ with $R=|b|>0$.
+Comparing the constant terms and the magnitudes of the first
+harmonics gives
+\[
+   |p_i-z_0|^2+R^2=|p_i|^2+1,\qquad |p_i-z_0|R=|p_i|.
+\]
+Eliminating $|p_i-z_0|$ gives
+$(R^2-1)(R^2-|p_i|^2)=0$.
+For $R=1$ we have $|p_i-z_0|=|p_i|$ for all three pins, so
+$z_0=0$ by noncollinearity and no $z$ is off $\TT$.
+For $R\ne1$ all three pins would lie on the two distinct
+circles $|p|=R$ and $|p-z_0|=1$, which is impossible.
+\end{proof}
+
+\section{Counting mixed pairs}\label{sec:gridpairs}
+
+Let $P$ consist of $n$ distinct points in strictly convex position.
+At each $p\in P$ take a matching of pairs $\{x,y\}$ of other sites
+with $|p-x|=|p-y|$. The pairs at a fixed pin must be disjoint.
+Let $\M$ be the set of ordered triples, with both target orders
+included for each pair. The defect is $\eta=1-|\M|/n^2$.
+Put $G_h=\{e^{2\pi i j/h}:j\in\ZZ\}$.
+
+\begin{theorem}\label{th:mixed}
+Suppose $h\ge10^5$ and $m=|G_h\setminus P|\le10^{-4}h$.
+Then
+\begin{equation}\label{eq:mixed}
+ \big|\{(p,x,z)\in\M:x\in G_h,\ z\notin\TT\}\big|
+                      \le 180mn+50n^{5/3}.
+\end{equation}
+In particular, no requirement is placed on the radial or angular
+coordinates of the pins.
+\end{theorem}
+
+\begin{proof}
+The surviving grid $G_h\cap P$ has successive angular gaps at
+most $2\pi(m+1)/h<\pi$, so the origin lies in the interior of
+$\conv P$. All sites lie on distinct rays, in angular order.
+Measure each successive gap between surviving grid points by
+its positive integer number $g$ of steps of size $2\pi/h$,
+and let $f$ denote the step count of the previous gap.
+Consider a site $z$ in this gap and put $r=|z|$.
+The chord between the endpoints and the extended line of the
+previous chord give
+\begin{equation}\label{eq:radius}
+       \cos(\pi g/h)\le r
+                     \le\frac{\cos(\pi f/h)}{\cos(\pi f/h+2\pi g/h)},
+        \qquad |r-1|\le40(f+g)^2/h^2 .
+\end{equation}
+For the lower bound the ray through $z$ meets the endpoint chord,
+so $z$ is at least as far as that intersection. For the upper
+bound $z$ is on the same side of the previous chord as the
+surviving grid points beyond its endpoints, by convex order.
+The angle between the ray through $z$ and the outward radial
+direction of the previous chord midpoint is at most
+$\pi f/h+2\pi g/h$. This is less than $1/10$, whence the last
+bound by $1-\cos t\le t^2/2$ and $\cos t>0.99$ on that interval.
+All site radii belong to $[0.99,1.01]$.
+
+Call a gap bad if $f+g>2$ and good otherwise. Since the sum of
+$g-1$ over the gaps is $m$, we have
+\begin{equation}\label{eq:bad}
+           \sum_{\text{bad gaps}}(f+g)\le 6m .
+\end{equation}
+Indeed $f+g\le3(f+g-2)$ on the bad gaps.
+
+Fix a pin $p$ of angle $\phi$, a site $z$ in a gap with angle
+$\theta$, and a partner $x$ on the grid with angle $\xi$.
+The squared distance equality and \eqref{eq:radius} give
+\[
+       |\cos(\xi-\phi)-\cos(\theta-\phi)|
+                     \le3|r-1|\le120(f+g)^2/h^2.
+\]
+For $\alpha,\beta\in[0,\pi]$,
+$|\cos\alpha-\cos\beta|\ge1-\cos(\alpha-\beta)
+\ge2(\alpha-\beta)^2/\pi^2$, by the sine product formula.
+Thus $\xi$ is within $25(f+g)/h$ of $\theta$ or $2\phi-\theta$.
+Each of these alternatives places $\xi$ in an arc of width at
+most $57(f+g)/h$ as $z$ ranges through its gap.
+The two arcs together contain at most $30(f+g)$ grid points.
+Disjointness at $p$ and \eqref{eq:bad} give the first term of
+\eqref{eq:mixed} for all bad gaps together.
+
+For an off-circle site $z$ in a good gap, let $d_z$ be the number
+of pins matching $z$ with some grid point. Fix any three of
+these pins $p_1,p_2,p_3$, with matched grid partners $x_1,x_2,x_3$.
+For each $i$ one of the two signs $\epsilon_i$ gives
+\begin{equation}\label{eq:phase}
+       \arg x_i=\epsilon_i\theta+(1-\epsilon_i)\arg p_i
+                       +e_i\pmod {2\pi},\qquad |e_i|\le50/h .
+\end{equation}
+Fix the three signs and set $t=x_1^{\epsilon_1}$.
+Then $x_1=t^{\epsilon_1}$, and for $i=2,3$ the root of unity
+$a_i=x_i t^{-\epsilon_i}$ has angle within $100/h$ of a fixed
+angle depending only on the pins and signs. At most $34$ elements
+of $G_h$ have this property for each $i$.
+Lemma~\ref{lem:three} with $a_1=1$ leaves at most four pairs
+$(t,z)$ per choice. Thus any three pins have fewer than
+$8\cdot34^2\cdot4+1<10^5$ common such sites $z$.
+Consequently
+\[
+                  \sum_z\binom{d_z}{3}\le10^5\binom n3 .
+\]
+Use $d_z\le2+(6\binom{d_z}{3})^{1/3}$ and H\"older's inequality
+to obtain $\sum_z d_z\le 2n+10^{5/3}n^{5/3}\le50n^{5/3}$.
+This gives the second term of \eqref{eq:mixed}.
+\end{proof}
+
+\section{Approximate reflections and an exact template}
+
+For a finite nonempty $X$ and an isometry $g$ write
+$e_X(g)=|X\setminus gX|=|X\triangle gX|/2$.
+For $p\ne0$ let $R_p$ be reflection in the line through $0,p$.
+A template about zero is a regular polygon, or two concentric
+regular polygons of the same order $l$ and different radii,
+offset in angle by $\pi/l$ modulo $2\pi/l$.
+
+\begin{lemma}\label{lem:group}
+Suppose $X$ consists of $a\ge100$ nonzero sites on distinct rays
+from zero. Let $0<u\le10^{-4}$. Suppose at least $(1-u)a$
+of the sites satisfy $e_X(R_p)\le ua$. Then some template $V$
+about zero, of order $l\ge(1-u)a/2$, satisfies
+\[
+                       |V\triangle X|\le32ua .
+\]
+If $X\subset\TT$, the template is a single regular polygon on $\TT$.
+\end{lemma}
+\begin{proof}
+At least $(1-u)a/2$ distinct reflection axes are available.
+Compose these reflections with a fixed one of them to obtain
+a set $A$ of rotation angles, including zero. By the triangle
+inequality for the defect, every element of the eight-fold
+sumset $8A$ has defect at most $16ua$. Counting ordered pairs
+of nonzero points that determine a rotation gives
+\[
+             |8A|(1-16u)a\le a^2,\qquad |8A|<(3/2)^3|A|.
+\]
+Thus for $Y=A,2A$ or $4A$ we have $|Y+Y|<3|Y|/2$.
+Then $H=Y-Y$ is a subgroup. Indeed any two translates $Y+y$
+and $Y+y'$ with $y,y'\in Y$ intersect in more than half the
+size of $Y$. Hence $|Y\cap(Y+v)|>|Y|/2$ for each $v\in H$.
+Any two such intersections overlap, giving closure of $H$
+under subtraction.
+
+The order $h$ of $H$ is at least $(1-u)a/2$ and all its elements
+have defect at most $16ua$. For each orbit containing $b$ sites
+of $X$ complete it if $b>h/2$ and discard it otherwise.
+The cost $\min(b,h-b)$ is at most twice $b(1-b/h)$,
+the latter being the contribution to the mean defect over $H$.
+Thus the resulting nonempty union $V$ of orbits has
+$D=|V\triangle X|\le32ua$. No two sites of $V$ lie on the
+same ray, since this would give $h$ disjoint pairs on the same
+rays and $D<h$. Each retained orbit has a surviving site
+$p$ with $e_X(R_p)\le ua$, because $ua+D<h$. Its reflection
+preserves $V$ since $e_V(R_p)\le ua+D<h$ and reflection
+normalizes $H$. Conjugating by $H$ gives the radial reflection
+at every site of $V$.
+
+The full rotation group of $V$ about zero has finite order
+$l\ge h$. It consists of the $l$th roots of unity acting by
+multiplication. Twice the difference of any two occupied angles
+belongs to that group by composing two reflections. Consequently
+the rays form one or two full orbits, offset by half a step in the
+second case. In that case equal radii would enlarge the rotation
+group. This proves the lemma, including the assertion for $X\subset\TT$.
+\end{proof}
+
+\begin{theorem}\label{th:onecircle}
+Let $P,\M,\eta$ be as in Section~\ref{sec:gridpairs}. Suppose some circle contains
+$a$ sites of $P$ and
+\begin{equation}\label{eq:rich}
+           \eta n^2+13 n^{27/14}\le10^{-40}a^2 .
+\end{equation}
+Then a template $V$ about its centre, of order $l\ge0.49n$,
+satisfies
+\[
+                 |P\triangle V|\le32\cdot10^{-6}n<l/12 .
+\]
+\end{theorem}
+\begin{proof}
+Normalize the circle to $\TT$ and put $X=P\cap\TT$, with $|X|=a$.
+We use Theorem~\ref{th:inc}. For $X,Y$ on a
+circle and $B$ off it, each of size at most $n$, there are at
+most $13n^{27/14}$ triples $(x,y,b)\in X\times Y\times B$
+with $|x-y|=|x-b|$. Use $Y=X$, $B=P\setminus X$.
+Matched triples with pin and first target in $X$ and second
+target in $B$ are included. Thus the internal defect on $X$
+is at most $10^{-40}$. On this circle a tie at $p\in X$
+between distinct targets in $X$ is precisely a reflection by
+$R_p$. At least $(1-10^{-20})a$ pins have reflection defect
+at most $10^{-20}a$ on $X$. By Lemma~\ref{lem:group}, after
+rotation there is a grid $G_h$ with
+\begin{equation}\label{eq:h}
+       m+m':=|G_h\setminus X|+|X\setminus G_h|
+                 \le32\cdot10^{-20}a\le10^{-18}h .
+\end{equation}
+Here $h\ge10^{20}n^{27/28}$ follows from \eqref{eq:rich}
+and $h\ge(1-10^{-20})a/2$. In particular $n,h\ge10^5$.
+The site angles are distinct, with the centre interior, and
+the geometric estimates from the proof of Theorem~\ref{th:mixed}
+apply.
+
+Let $F$ be the sites whose angular directions are outside
+the $2h$-grid. At such a pin all distances to $G_h\cap P$
+are distinct. Indeed equality at two grid angles would force
+twice the pin angle to be their sum modulo $2\pi$.
+Hence all $h-m$ grid targets must use a partner off $\TT$,
+a site of $X\setminus G_h$, or an unmatched position.
+Theorem~\ref{th:mixed} gives
+\[
+        |F|(h-m)\le 180mn+50n^{5/3}+nm'+\eta n^2
+                               <10^{-15}nh .
+\]
+For the last inequality use $n^{2/3}/h\le10^{-20}$ and
+$\eta n^2\le10^{-40}a^2\le 2\cdot10^{-40}nh$.
+
+Remove $F$ from consideration, and also every remaining site in
+the interior of a bad angular gap from Section~\ref{sec:gridpairs}. The latter
+removal costs at most $12m$ sites, by \eqref{eq:bad} and unique
+occupancy of each ray. Call the remaining set $P_*$, so
+$|P\setminus P_*|<10^{-14}n$. For all its sites
+\[
+              \big||p|-1\big|\le160/h^2
+\]
+by \eqref{eq:radius}. Fix $p\in P_*$ and consider a matched
+triple $(p,y,z)$ with $y,z\in P_*$. Let $\alpha,\beta\in[0,\pi]$
+be the respective angular distances of $y,z$ from $p$.
+Suppose
+\begin{equation}\label{eq:angles}
+             10^5/h\le\alpha\le\pi-10^5/h .
+\end{equation}
+Replacing each site by its unit direction changes a squared
+distance by at most $1400/h^2$, since the distance changes by
+at most $320/h^2$ and the sum of old and new distances is below
+$4.1$. If $\alpha\ne\beta$, their difference has absolute value at
+least $\pi/h$. But
+\[
+ |\cos\alpha-\cos\beta|
+  =2\sin((\alpha+\beta)/2)|\sin((\alpha-\beta)/2)|
+  \ge\frac{2\cdot10^5}{\pi h^2},
+\]
+contradicting the squared distance comparison. Hence
+$\alpha=\beta$, and the two distinct rays have opposite offsets.
+The equality of distances now gives
+\[
+          (|y|-|z|)(|y|+|z|-2|p|\cos\alpha)=0 .
+\]
+The second factor is positive by \eqref{eq:angles} and
+$1-\cos\alpha\ge2\alpha^2/\pi^2$. Therefore $z=R_p y$.
+
+At most $2\cdot10^5$ sites on the $2h$-grid fail
+\eqref{eq:angles} for a fixed pin, by the angular spacing.
+At most $10^{10}\eta n$ pins have more than $10^{-10}n$
+unmatched positions. For each other pin in $P_*$ we have
+\[
+         e_P(R_p)\le10^{-10}n+2|P\setminus P_*|+2\cdot10^5
+                       <10^{-6}n ,
+\]
+where $n>10^{20}$ follows from \eqref{eq:rich}. Lemma~\ref{lem:group}
+with $u=10^{-6}$ completes the proof.
+\end{proof}
+
+\chapter{Counting distances after edits}\label{ch:edit}
+
+\section{Sharp bounds at a small edit distance}\label{sec:edits}
+
+We now give a finite neighbourhood on which both bounds and both equality lists hold. The count below includes both the angular estimates and the losses at the retained sites. No large-order hypothesis is needed. Let $V$ be any template of order $h\ge3$. Put
+\begin{equation*}
+ m=|V|,\qquad d=|V\setminus P|,\qquad e=|P\setminus V|,\qquad
+ D=d+e,\qquad n=m-d+e.
+\end{equation*}
+
+\begin{theorem}\label{th:edits}
+If all points of $P$ are extreme in their convex hull and $D\le h/12$, then
+\begin{equation*}
+ S(P)\ge n(n-1)/2,\qquad b(P)\ge\lfloor n/2\rfloor .
+\end{equation*}
+Equality in the sum requires $P=V$. It holds exactly for an odd regular polygon or for a two-orbit template with smaller-to-larger radius ratio
+\begin{equation}\label{eq:ratio}
+ \begin{cases}
+ (\cos(\pi/h)+\sqrt{\cos^2(\pi/h)+3})/3 &\text{if }h\text{ is even},\\
+ 2\cos(\pi/(2h))-1 &\text{if }h\text{ is odd}.
+ \end{cases}
+\end{equation}
+Equality in the maximum holds exactly in the following cases under the stated hypotheses.
+\begin{enumerate}
+\item $P=V$.
+\item $V$ is a regular polygon of odd order and $P$ is obtained from $V$ by deleting one vertex, or by adding a point on an unoccupied ray of its grid.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The complete polygon}
+
+Use the common centre $O$ as origin, take the outer radius as one and put $\delta=\pi/h$, $c=\cos\delta$. The surviving outer vertices have
+maximum angular gap at most $2(d+1)\delta<\pi$, since for
+$D\ge1$ this is at most $\pi/3$ and for $D=0$ it is $2\pi/h$.
+Their convex hull contains zero in its interior. Thus two points
+of $P$ cannot share a ray, nor can $0\in P$. In the two-orbit case
+at least one inner vertex and both adjacent outer vertices
+survive, as at most $3d<h$ triples are lost. Its radius $r$
+must exceed $c$ by extremality and the chord joining the outer
+neighbours. Conversely $r>c$ exposes every point of $V$ by a
+radial supporting line.
+
+Write $b_p$ for the number of distances at $p$ in the complete
+template. For a regular polygon all these equal $\lfloor h/2\rfloor$.
+In two orbits, take a pin of radius $a$ and for $t\in[c,1]$ write
+\begin{equation*}
+               L_t(j)^2=a^2+t^2-2at\cos(j\delta).
+\end{equation*}
+The available target radius $t_j$ at offsets $\pm j\delta$
+is $a$ for even $j$ and the other radius for odd $j$.
+There is one target at $j=h$. For $1\le j<h$ the square is
+increasing in $t$ on $[c,1]$, since $a\cos(j\delta)\le c$.
+Moreover
+\begin{equation*}
+         L_c(j)^2-L_1(j-1)^2
+             =\sin\delta\,(2a\sin(j\delta)-\sin\delta)>0 .
+\end{equation*}
+Here $a>1/2$ and $\sin(j\delta)\ge\sin\delta$.
+Consequently the first $h-1$ available lengths increase strictly.
+The final length exceeds all of them when $t_h=1$. Otherwise
+it exceeds the length with the same radius at index $h-2$ and
+can coincide only with the length at $h-1$. Exactly one pin
+orbit has $t_h=1$ and sees $h$ lengths. In the other orbit the
+possible equality is respectively $3r^2-2rc-1=0$ for even $h$
+and $(1+r)^2=2+2c$ for odd $h$. The positive solutions in \eqref{eq:ratio} lie strictly in $(c,1)$ by evaluating the increasing
+left sides at the endpoints. Thus
+\begin{equation*}
+     b_p\le m/2,\qquad S(V)\ge m(m-1)/2,
+\end{equation*}
+and one whole orbit sees $\lfloor m/2\rfloor$ lengths.
+This proves all assertions at $D=0$.
+
+\subsection{An angular estimate for inserted points}
+
+Only $e>0$ requires this section. In particular $d+1\le D$.
+For a retained pin $p$ suppose the insertion $q$ has the same
+distance as some $x\in V$. Reflect $x$ in the radial line of
+$p$ if necessary, preserving $V$, so $x,q$ are in the same closed
+half-plane bounded by that line. Let $a=|p|$, $s=|x|$, $\rho=|q|$
+and let $\alpha,\beta\in[0,\pi]$ be their respective angles
+$\angle pOq,\angle pOx$. Then $|\alpha-\beta|$ is the smaller
+angular separation of $x,q$. The cosine rule gives
+\begin{equation}\label{e:cos}
+  1-\cos|\alpha-\beta|\le|\cos\alpha-\cos\beta|
+       \le \frac{(s+\rho+2a)|s-\rho|}{2as}.
+\end{equation}
+The first inequality follows from the sine product formula.
+
+\begin{lemma}\label{lem:angle}
+For each inserted $q$ the number of retained pins at which its
+length occurs already in the complete template is at most
+$6(d+1)$ in the one-orbit case and $10(d+1)$ in the two-orbit case.
+\end{lemma}
+\begin{proof}
+First let $V$ have one orbit and put
+$\gamma=2(d+1)\delta\le\pi/6$. Consecutive retained rays have
+gap at most $\gamma$, so the disk of radius $\cos(\gamma/2)$
+lies inside their hull. By extremality $\rho>\cos(\gamma/2)$.
+Let a retained vertex nearest in angle be at direction zero
+and $q$ at angle $0<\theta\le\gamma/2$ after possible reflection.
+The preceding retained vertex is at angle $-\psi$ with
+$0<\psi\le\gamma$. Positive orientation of these three points
+gives
+\begin{equation*}
+ \rho<\frac{\cos(\psi/2)}{\cos(\theta+\psi/2)}
+             \le\frac{\cos(\gamma/2)}{\cos\gamma}.
+\end{equation*}
+The ratio increases in each positive angle in this range, as
+seen by logarithmic differentiation. Thus
+\begin{equation*}
+ |1-\rho|\le\frac{3\gamma^2}{8\cos\gamma}<\frac9{20}\gamma^2.
+\end{equation*}
+Indeed $1-\cos(\gamma/2)\le\gamma^2/8$ and
+$\cos(\gamma/2)-\cos\gamma\le3\gamma^2/8$ by integration of
+$\sin t\le t$. Also $\rho<6/5$. The right side of \eqref{e:cos}
+is less than $(21/10)(9/20)\gamma^2<\gamma^2$. But
+\begin{equation*}
+       1-\cos(3\gamma/2)
+          \ge (9/8)\gamma^2(1-3\gamma^2/16)>\gamma^2
+\end{equation*}
+since $\gamma^2<3/10$. Here and below we use
+$1-\cos t\ge t^2/2-t^4/24$ in the indicated range.
+The angular separation is less than $3\gamma/2$.
+The possible reflected targets therefore lie in an open angular
+interval of length $3\gamma$ and have spacing $2\delta$, giving
+at most $3(d+1)$ candidates.
+
+Now let $V$ have two orbits. Use all retained template rays and
+put $\Gamma=(d+1)\delta\le\pi/12$. Their consecutive separations
+lie in $[\delta,\Gamma]$ and their radii are in $[c,1]$.
+The convex hull contains the disk of radius
+$c\cos(\Gamma/2)$, for instance by projecting the nearest retained
+point onto each unit direction. Thus $\rho>c\cos(\Gamma/2)$.
+
+Again take the nearest retained direction to be zero and put
+$0<\theta\le\Gamma/2$, with the preceding direction $-\psi$
+for $\psi\in[\delta,\Gamma]$. Let the two retained radii in
+directions zero and $-\psi$ be $u,v$ respectively. The three
+vertices in the order $v e^{-\mathrm i\psi},u,q$ have positive
+orientation because zero is interior. Thus
+\begin{equation*}
+       \rho\left(\frac{\sin(\theta+\psi)}u
+                       -\frac{\sin\theta}v\right)<\sin\psi .
+\end{equation*}
+The factor on the left is at least
+$\sin(\theta+\psi)-\sec\delta\sin\theta$. Dividing by $\sin\psi$
+we obtain the lower bound
+\begin{equation*}
+       \cos\theta-\sin\theta\,
+             \frac{\sec\delta-\cos\psi}{\sin\psi}.
+\end{equation*}
+The quotient here increases in $\psi$ on $[\delta,\Gamma]$,
+since its derivative is
+$(1-\sec\delta\cos\psi)/\sin^2\psi\ge0$. The displayed expression
+decreases with $\theta$, so it is at least its value at
+$(\Gamma/2,\Gamma)$, namely
+$(1+2\cos\Gamma-\sec\delta)/(2\cos(\Gamma/2))$.
+With $c\ge\cos\Gamma\ge\cos(\pi/12)>24/25$ the numerator exceeds
+$15/8$. We conclude that
+\begin{equation*}
+      \rho<\frac{2\cos(\Gamma/2)}{1+2\cos\Gamma-\sec\delta}
+                      <16/15 .
+\end{equation*}
+In particular
+\begin{equation*}
+ \rho-c<
+ \frac{2(\cos(\Gamma/2)-\cos\Gamma)+(1-c)(1+2\cos\Gamma)}
+      {1+2\cos\Gamma-\sec\delta}
+ \le \frac{(3/4+3/2)\Gamma^2}{15/8}
+       =\frac65\Gamma^2 .
+\end{equation*}
+The other direction satisfies $1-\rho<5\Gamma^2/8$ by the
+inner disk. It follows that the right side of \eqref{e:cos}
+is strictly less than
+\begin{equation*}
+                 \frac{3+16/15}{2(24/25)^2}\frac65\Gamma^2
+                 <\frac{27}{10}\Gamma^2 .
+\end{equation*}
+On the other hand, since $\Gamma^2<7/100$,
+\begin{equation*}
+        1-\cos(5\Gamma/2)
+            \ge\frac{25}{8}\Gamma^2(1-25\Gamma^2/48)
+            >3\Gamma^2 .
+\end{equation*}
+The angular separation is less than $5\Gamma/2$. The possible
+reflected targets lie in an open interval of length $5\Gamma$
+and have spacing $\delta$, giving at most $5(d+1)$ candidates.
+
+In each case $q\notin V$, so each fixed reflected target gives
+at most two retained pins on its perpendicular bisector with $q$.
+This proves both bounds.
+\end{proof}
+
+\subsection{Loss accounting}
+
+Take $K=6$ for one orbit and $K=10$ for two. Define
+\begin{equation*}
+                    F=d(d+1)+e(e-1)+Ke(d+1).
+\end{equation*}
+At each retained pin $b_p+e-d_p\ge0$, and the sum over these pins
+is at most $F$. Indeed a singleton old level is axial by radial
+reflection symmetry and a deleted point accounts for at most
+two such pins. Losing a nonsingleton old level needs a deleted
+pair, charged at most twice by the perpendicular bisector.
+This gives $2d+2\binom d2$. An inserted length already present
+in the complete template costs at most one per incidence, bounded
+by Lemma~\ref{lem:angle}. Among new lengths the excess in a class
+of $j$ insertions is $j-1\le\binom j2$, and each inserted pair
+ties at at most two retained pins. This gives the stated estimate
+even if an insertion restores a deleted length. No angular estimate
+is needed for $e=0$.
+
+Each inserted pin determines at least $(m-d)/k$ distances to
+the retained template, with $k=2$ or $4$ for one or two orbits,
+since its circles are nonconcentric with each orbit and meet each
+in at most two points. Subtracting the desired threshold gives
+\begin{align}
+ S(P)-n(n-1)/2
+ &\ge S(V)-m(m-1)/2 + m(d/2+e/k)\notag\\
+ &\quad-\tfrac32D^2+(3-K-1/k)de
+                 -\tfrac32d+(3/2-K)e .\label{e:loss}
+\end{align}
+Indeed the retained contribution is at least
+$S(V)-dm/2+e(m-d)-F$.
+
+For one orbit the right side of \eqref{e:loss} is at least
+\begin{equation*}
+           (6-3/2-7/8)D^2-(9/2)D
+             =(29/8)D^2-(9/2)D ,
+\end{equation*}
+which is positive for $D\ge2$. At $D=1,d=1$ the sharper
+expression with $de=e=0$ is positive. At $D=1,e=1$ it is at least
+$h/2-6$ plus the complete-template surplus, which is strictly
+positive since $h\ge12$ and an even regular polygon has surplus
+$h/2$.
+
+For two orbits \eqref{e:loss} gives at least
+\begin{equation*}
+       (6-3/2-29/16)D^2+6Dd+7d-(17/2)D
+          =(43/16)D^2+6Dd+7d-(17/2)D .
+\end{equation*}
+For $d\ge1$ this is at least $(43/16)D^2-(5/2)D+7>0$.
+If $d=0$, every grid ray is occupied. An inserted pin is off
+the grid by extremality, and hence sees $h$ distinct lengths on
+the outer orbit. A repeated length would put it on a radial
+reflection axis of the regular outer orbit. Replacing the
+inserted-pin contribution by $he$ improves the term $he/2$
+to $he$ in \eqref{e:loss}, giving at least
+$(21/2)D^2-(17/2)D>0$.
+
+For the maximum, the best complete orbit has at least $h-d$
+retained pins. Averaging their nonnegative losses gives
+\begin{equation*}
+          b(P)\ge\left\lfloor\frac{n+D}{2}\right\rfloor
+                             -\frac{F}{h-d}.
+\end{equation*}
+For a single orbit $F=D^2+4de+d+5e\le2D^2+5D$.
+Consequently $F/(h-d)\le(2D+5)/11$, strictly below
+$\lfloor D/2\rfloor$ for $D=2$ and $D\ge4$.
+For $D=3$ the estimate gives at most one, with strictness if
+$d<D$ since $h-d>11D$. For $d=D$ the bound on $F$ is itself
+strict. Thus equality is excluded for every $D\ge2$.
+For $D=1$ the quotient is less than one, excluding equality
+when $n$ is odd.
+
+For two orbits the floor difference is $\lceil D/2\rceil$
+since $n$ and $D$ have the same parity. Here
+$F=D^2+8de+d+9e\le3D^2+9D$. For $D\ge4$ this is strictly
+below $11D\lceil D/2\rceil$. For $D=1,2,3$ the actual maxima
+of $F$ over integral $d,e$ are $10,22,44$. In the case $D=2$
+where $22=11D\lceil D/2\rceil$, equality in the numerator
+requires $d<D$ and again $h-d>11D$. All edited two-orbit
+cases are strict.
+
+The remaining case is $D=1$, one orbit and $n$ even, hence $h$
+odd. A deletion loses no old positive length at a retained pin,
+since every such length had two targets. On insertion an off-grid
+pin sees $h$ distinct old lengths, too many for equality.
+An occupied ray is forbidden, while on an unoccupied grid ray
+reflection gives the inserted pin at most $(h+1)/2$ lengths.
+Every old pin gains at most one length. The sum bound and
+integrality give the required lower bound in every case.
+\hfill$\square$
+
+\chapter*{Scope of the review}
+\addcontentsline{toc}{chapter}{Scope of the review}
+
+The chapters incorporate work from several parts of a collaborative,
+AI-assisted investigation. All the arguments particular to this
+project are given here. Standard tools include B\'ezout bounds,
+finite-dimensional linear recurrences, the implicit and constant
+rank theorems, and the argument principle. The references below
+specify the algebraic projection facts and the problem statements.
+
+\paragraph{Separate conclusions.}
+The power bound for multiple layers and the asymptotic corollary
+in Chapter~\ref{ch:layers} can be read independently of the
+inverse theorem. Chapters~\ref{ch:protect}--\ref{ch:edit} yield
+the inverse statement under the matching hypothesis of
+Theorem~\ref{th:matching}. In particular, the direct geometric
+count in Chapter~\ref{ch:edit} is responsible for both equality
+lists. The finite-order question below the cutoff is separate.
+
+\paragraph{What remains to be checked.}
+The component arguments have been examined internally at different
+stages of the work. Some checks were by contributors to the methods
+under review. We invite independent verification of the complete
+manuscript, especially of the algebraic descent in
+Chapter~\ref{ch:layers}, the passage from the protected interval
+to a circle, and the constants in Chapter~\ref{ch:main}. The
+accompanying reading guide identifies the precise dependencies
+and the scope of the numerical checks.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\begin{thebibliography}{9}
+\bibitem{Chev}
+The Stacks Project Authors,
+\emph{Chevalley's theorem},
+\href{https://stacks.math.columbia.edu/tag/054K}{Tag 054K}.
+
+\bibitem{Coste}
+M.~Coste, \emph{An introduction to semialgebraic geometry},
+lecture notes, October 2002. See in particular Sections 2.1--2.3
+and 3.3. \href{https://arxiv.org/abs/2611.31550}{arXiv:2611.31550}.
+
+\bibitem{Fishburn}
+P.~Fishburn, \emph{Distances in convex polygons},
+in The Mathematics of Paul Erd\H os I, Springer, 2013, 483--492.
+\href{https://doi.org/10.1007/978-1-4614-7258-2_30}{Chapter summary}.
+
+\bibitem{KPS}
+T.~Krick, L.~M.~Pardo and M.~Sombra,
+\emph{Sharp estimates for the arithmetic Nullstellensatz},
+Section 1.2.1 of the
+\href{https://www.maia.ub.edu/~sombra/publications/arith-nss/maino.pdf}{author manuscript}.
+
+\bibitem{NPPZ}
+G.~Nivasch, J.~Pach, R.~Pinchasi and S.~Zerbib,
+\emph{The number of distinct distances from a vertex of a convex polygon},
+Journal of Computational Geometry \textbf{4} (2013), 1--12.
+\href{https://arxiv.org/abs/1207.1266}{arXiv:1207.1266}.
+\end{thebibliography}
+\end{document}

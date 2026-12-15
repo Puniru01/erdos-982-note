@@ -1,0 +1,1094 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={Lower bounds for pinned distances in convex polygons},
+  pdfsubject={Erdos problem 982},pdfkeywords={pinned distances, convex polygons}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bd}{\partial K}
+\newcommand{\dd}{\mathbin{\cdot}}
+\newcommand{\ord}{\prec}
+\title{\normalsize Erd\H{o}s problem 982\quad$\cdot$\quad Research note 1\\[9pt]
+  \LARGE Lower bounds for pinned distances\\in convex polygons}
+\author{Puniru}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every strictly convex $n$-gon with $n\ge6$, a vertex determines
+at least $\lfloor 41n/100\rfloor$ distinct positive distances.
+The average number over all vertices is at least
+$13n/32-1/8-1/(32n)$, with an improvement depending on
+$n$ modulo four. We count changes in the order of distances as
+the observer moves along a side, and combine these counts with
+increasing sequences of distances at consecutive vertices.
+\end{abstract}
+
+\section{The two bounds}
+
+Let $P$ consist of the $n\ge6$ vertices of a strictly convex polygon
+$K$ in the Euclidean plane. Thus all sites are extreme and no three
+are collinear. Write
+\[
+ d_p=\#\{|p-q|:q\in P\setminus\{p\}\},\qquad
+ D=\max_{p\in P}d_p,\qquad S=\sum_{p\in P}d_p.
+\]
+Erd\H{o}s asked whether $D\ge\lfloor n/2\rfloor$ always holds.
+A regular polygon shows that this would be sharp. Fishburn's
+stronger sum conjecture~\cite{Fishburn} asks for $S\ge\binom n2$.
+For the maximum, Nivasch, Pach, Pinchasi and Zerbib~\cite{NPPZ}
+obtained $(13/36+1/22701)n-O(1)$ through isosceles-triangle
+counts. Kominers~\cite{Kominers} refined the coefficient to
+$13/36+3/5270$.
+
+\begin{theorem}[Maximum]\label{t:goal}
+Every such polygon satisfies
+\[
+ D>\frac{41}{100}n-1,\qquad\text{equivalently}\qquad
+ D\ge\left\lfloor\frac{41n}{100}\right\rfloor .
+\]
+\end{theorem}
+
+\begin{theorem}[Mean]\label{t:mean}
+For the same range of $n$,
+\[
+ \frac Sn\ge\frac{13n}{32}-\frac18+\frac{\sigma_n}{32n},\qquad
+ (\sigma_0,\sigma_1,\sigma_2,\sigma_3)=(0,-1,4,-1),\quad
+ \sigma_{n+4}=\sigma_n .
+\]
+\end{theorem}
+
+Theorem~\ref{t:mean} yields an integer bound for $D$ by taking
+the ceiling of its right-hand side. The larger coefficient
+$41/100$ in Theorem~\ref{t:goal} applies only to the maximum.
+
+A prefix at a vertex consists of its first few targets in order
+of decreasing distance, with a specified convention for ties.
+Counting all prefix lengths up to a fixed cutoff gives the mean
+bound in Section~\ref{sec:mean}. For the maximum, we combine
+counts on open polygon sides with monotone chains at many
+consecutive pins. A single estimate at depth close to $0.24n$
+charges the excess of every deeper layer above its minimum size.
+A separation lemma, proved in Appendix~\ref{app:separation},
+restricts the relative positions of deep and shallow sites.
+All decimals stand for exact rationals.
+
+\section{Depth and ordered distance levels}\label{sec:depth}
+
+Write $xy$ for ordinary distance. Fix the cyclic order of $P$.
+For $y\in P$ let
+\[
+ \lambda_y=\min_{o\in K\setminus P}\#\{z\in P:oz>oy\},\quad
+ A_h=\{y:\lambda_y<h\},\quad s_h=|A_h|-2h .
+\]
+At a vertex list the positive distances in decreasing order with
+multiplicities. A level consists of all targets at a given distance.
+In each nonsingleton level list its two endpoints in fan order
+starting just after the pin, followed by the intervening targets in that fan order,
+called middles. Let $h_y$ be the number of middle occurrences of
+$y$ over the rows. Write $M_{p,j},U_{p,j}$ for the numbers of
+middles and singleton levels in the first $j$ places at $p$.
+Write $M_j,U_j$ for the sums over all rows and $M,U$ for
+the totals on the whole array. In particular
+\begin{equation}\label{e:count}
+ M=\sum_y h_y,\qquad 2S=n(n-1)+U-M,\qquad S=\sum_p d_p.
+\end{equation}
+
+\begin{lemma}\label{l:basic}
+We have $h_y\le\lambda_y$, and place $j$ implies
+$\lambda_y\le j-1$. If it is a middle, $\lambda_y\le j-2$.
+Further, $|A_h|\ge\min(2h,n)$. On any arc containing fewer
+than $h$ members of $A_h$ in its interior, each interior vertex
+outside $A_h$ sees the endpoints under an obtuse angle.
+\end{lemma}
+\begin{proof}
+At a middle occurrence of $y$ at least one of two flanking
+companions is strictly farther than $y$ from any nonvertex
+observer. Indeed from the pin the observer ray is in the fan
+of width less than $\pi$ and one flank makes a strictly larger
+angle with the ray than $y$ does. The companion sets for distinct
+middle occurrences of $y$ are disjoint. To see this, take a
+common companion $(1,0)$ with $y=(0,0)$. The two pins must be
+$(1/2,a),(1/2,-b)$ with $a,b>0$, since two pins on the same
+side would violate extremality of the nearer one. At the first
+pin a companion $(u,w)$ on the opposite flank has $u<0$ by the
+obtuse inscribed angle at $y$. Then $u^2+w^2-u=2aw$ implies
+$w>0$. At the second pin the corresponding point has both
+coordinates negative. Their segment crosses the negative
+horizontal ray, contradicting extremality of $y$. This proves
+$h_y\le\lambda_y$. For the place assertions, displace the pin
+slightly toward the last endpoint of a level. Strict comparisons
+persist and ties break in fan order by the cosine law. A middle
+loses at least the last endpoint among its predecessors. For
+the last endpoint displace toward the first instead.
+
+At any nonvertex observer the first $h$ farthest targets under
+any tie breaking are in $A_h$ for $1\le h\le n$. At $x\notin A_h$
+no $|A_h|-h+1$ members of $A_h$ lie in a closed right angle.
+In fact the minimum enclosing disk of such sites together with $x$
+would have $x$ as a contact. Its center belongs to the hull of
+the contacts by a separating displacement, so it is supported by
+a diameter pair or by three contacts with the center strictly
+inside their triangle. If $x$ were interior to the disk, in the
+first case it would see a diameter under an obtuse angle. In the
+second case $x$ is outside the triangle across a side. Normalize
+that side to $(\pm1,0)$, with center $(0,c)$, $c>0$. Then
+$x=(u,w)$, $w<0$, would give $u^2+w^2<1+2cw<1$, again an
+obtuse angle. The disk center is a nonvertex observer leaving
+fewer than $h$ members of $A_h$ strictly farther than $x$,
+a contradiction. Bisecting the vertex fan gives $|A_h|\ge2h$
+when there is such an $x$. Applying the right-angle test to
+the complementary closed arc gives the last assertion.
+\end{proof}
+
+For $1\le h\le\lfloor n/2\rfloor$ put
+\[
+ \tau_j=\left\lfloor(j-1)^2/4\right\rfloor\quad(j\ge0),\qquad
+ \Delta_h=\sum_{t=h+1}^{\lfloor n/2\rfloor}s_t,\qquad
+ B_h=n(2n-1-h)/2-\tau_{n-2h}.
+\]
+By Lemma~\ref{l:basic}, $\lambda_y\le\lfloor(n-1)/2\rfloor$.
+Counting the layers above $h$ gives
+\begin{equation}\label{e:depthsum}
+ \sum_y(\lambda_y-h)_+
+ =\sum_{t=h+1}^{\lfloor n/2\rfloor}(n-|A_t|)
+ =\tau_{n-2h}-\Delta_h .
+\end{equation}
+Indeed each depth $\lambda_y$ contributes one unit for every
+integer $h<t\le\lambda_y$, and the sum of $n-2t$ over the indicated
+range is $\tau_{n-2h}$. In particular,
+$\sum_y(h_y-h)_+\le\tau_{n-2h}$.
+
+\section{Summing prefixes at the vertices}\label{sec:mean}
+
+Fix a target $y$. Starting just after $y$, list all other pins
+in cyclic order. At a current pin $p$ consider companions from
+the following two lists, with all four entries distinct.
+\[
+ (y,u,q,p)\ \text{cyclic with }qu=qy,\qquad
+ (y,p,q,v)\ \text{cyclic with }qv=qy .
+\]
+Crossing diagonals have sum strictly larger than either pair
+of opposite sides, by the triangle inequalities at the crossing.
+In the first quadrilateral $yq+up>uq+yp$, so $up>yp$.
+Reversal gives $vp>yp$ in the second. A repeated companion
+in either list would have two witnesses on the same side
+of its chord with $y$, contradicting extremality as in
+Lemma~\ref{l:basic}. The lists occupy disjoint open arcs
+between $y$ and $p$. Thus all these marks represent distinct
+targets strictly farther than $y$ at $p$.
+
+At an earlier pin where $y$ is the first endpoint, all its companions
+are in the first list. At a later pin where it is the last endpoint,
+all its companions are in the second. A middle occurrence at any
+other pin supplies at least one companion on the required side.
+These observations apply to the full level, whether or not its
+members lie in a chosen prefix. They imply the following bounds
+on the place of $y$ at $p$.
+\begin{itemize}
+\item At the $\ell$-th occurrence as a first endpoint, read
+forward, its place is at least $h_y+\ell$.
+\item At the $\ell$-th occurrence as a last endpoint, read
+backwards, its place is at least $h_y+\ell+1$, because its
+own first endpoint also precedes it.
+\item At a middle occurrence the other $h_y-1$ middle pins
+supply strictly farther targets and the two endpoints of the
+current level precede $y$. Its place is at least $h_y+2$.
+\end{itemize}
+
+Let $N_y(t)$ count rows in which $y$ lies in the first $t$ places
+and its level has at least two targets in the full row. The prefix
+may stop inside that level. The bounds give
+\begin{equation}\label{N}
+ N_y(t)\le(t-h_y)_++(t-1-h_y)_++h_y\mathbf1_{h_y<t}
+       =(2t-1-h_y)\mathbf1_{h_y<t}=:B_y(t).
+\end{equation}
+At $t=h_y+1$ the actual middle contribution is zero, so this
+upper bound allows slack. The doubly indexed $N_{p,h}$ used
+later will instead measure a difference of counts in a single row.
+
+\begin{lemma}\label{l:mean}
+For $1\le T\le\lfloor n/2\rfloor$ one has
+$2S\ge B_T=n(2n-1-T)/2-\tau_{n-2T}$.
+\end{lemma}
+\begin{proof}
+Summing \eqref{N} uses the identity
+$\sum_{t=1}^T B_y(t)=T(T-h_y)_+$, also valid for $h_y\ge T$.
+A singleton at place $j$ occurs $(T-j+1)_+\le T$ times across
+these prefixes. There are $nT(T+1)/2$ places in all, whence
+\[
+ \frac{nT(T+1)}2-TU
+ \le\sum_y\sum_{t=1}^T N_y(t)\le T\sum_y(T-h_y)_+ .
+\]
+Dividing by $T$ and rearranging gives
+\[
+ M-U\le n(T-1)/2+\sum_y(h_y-T)_+
+       \le n(T-1)/2+\tau_{n-2T}.
+\]
+Apply \eqref{e:count}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:mean}]
+Take $T=\lfloor(n-1)/4\rfloor$ in Lemma~\ref{l:mean}.
+Writing $n=4q+r$, we get the following values of $2B_T$.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+r&T&n(2n-1-T)-2\tau_{n-2T}\\\hline
+0&q-1&26q^2-2q\\
+1&q&26q^2+11q+1\\
+2&q&26q^2+24q+6\\
+3&q&26q^2+37q+13
+\end{array}
+\]
+Each entry in the last column is
+$13n^2/8-n/2+\sigma_n/8$. Since $4S\ge 2B_T$, division by $4n$
+gives the claimed estimate.
+\end{proof}
+
+\section{Counting exchanges along polygon sides}\label{sec:edges}
+
+Fix $1\le h\le\lfloor n/2\rfloor$. At a boundary observer rank
+all $n$ vertices by decreasing distance, including zero at the
+end if the observer is itself a vertex. Let $R_p$ count the
+levels meeting the first $h$ places at a vertex $p$. It is
+independent of the ordering within levels.
+
+Orient each side $pq$ counterclockwise. Use the ordered lists
+immediately after $p$ and immediately before $q$. Each
+perpendicular bisector crosses the boundary exactly once on
+each open arc between its two targets. It cannot contain a side
+since the targets would be on opposite sides of a supporting
+line. On a side, differences of squared distances are affine.
+At a tie the incoming order is the boundary order of the tied
+targets starting after the observer, and the outgoing order is
+its reverse. Indeed, for two tied targets the first target
+encountered after the observer is closer just after the crossing.
+
+A level of $w$ tied targets $z_1,\ldots,z_w$ on an open
+side, with $f$ targets strictly farther, reverses by adjacent
+exchanges. Move $z_1$ past all its successors, then $z_2$
+past all later targets, and so on. The exchange of $z_i,z_j$
+for $i<j$ takes place at position $f+j-i$, the smaller of
+the two places exchanged. Count the exchanges at positions at
+most $h$ on the open side by $E_h(p,q)$ and their total over
+all sides by $E_h$. Endpoint ties are excluded from these counts.
+
+\begin{lemma}\label{l:edge}
+For each oriented side, and then for the polygon as a whole,
+\begin{align}
+ E_h(p,q)&\ge h+1-R_p-R_q,\label{e:edgeone}\\
+ nh-U_h+M_{h+1}+2E_h&\le2\sum_y(h-h_y)_+ .\label{e:edgetwo}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $A,B$ be the sets in the first $h$ places just after $p$
+and just before $q$. Put $C=A\cap B$, $\delta=|A\setminus B|$.
+Each common target has a pair of endpoint level ranks.
+These pairs are distinct since no bisector contains $pq$.
+Their rank sums take at most $R_p+R_q-1$ values, so at least
+$h-\delta-R_p-R_q+1$ pairs of common targets reverse strictly
+between the ends. Indeed a sum occurring $u$ times gives
+$\binom u2\ge u-1$ such pairs.
+
+Charge each exchange to the target that moves back one place.
+Every target in $A\setminus B$ pays at least once, on its first
+exit. For each reversed pair in $C$ assign its cost to the
+initially earlier target. If that target never leaves the first
+$h$ places, the actual exchange counts. If it starts at place
+$j\le h$ and leaves, it pays at least $h+1-j$ times by its
+first exit, enough for all at most $h-j$ assigned pairs.
+Thus even a temporary departure of two common targets cannot
+invalidate the count. Adding the disjoint charges proves
+\eqref{e:edgeone}.
+
+For \eqref{e:edgetwo} we use the vertex lists of
+Section~\ref{sec:depth}. Give forward weight to the first
+endpoint of a nonsingleton level and backward weight to its last.
+If the level has $w\ge2$ members and $j>0$ in the prefix, give
+the first weight $\max(1,j-1)$, increased to $j$ if $2\le j<w$,
+and the last weight $j-1$. The total at the vertices is
+$nh-U_h+M_{h+1}$. Indeed the level pays $j+(j-2)_+$,
+plus one precisely when the next entry is middle. Each endpoint
+has at least as many distinct companions in the level as its weight.
+
+For each counted open-side exchange $i<j$, give unit forward
+weight to $z_i$ and unit backward weight to $z_j$. At this level
+a given target receives at most $(h-f)_+$ in each direction,
+because $f+j-i\le h$. Each of these units uses a distinct
+companion within its direction.
+
+Fix $y$ and order all observer positions along the boundary
+starting just after $y$. At its last positive forward charge
+position $o$, every earlier forward charge for $y$ supplies a
+companion $z$ strictly farther from $o$ than $y$. Indeed the
+order is $y,z,p,o$ with $p$ the corresponding earlier crossing,
+and the comparison is strict on the remaining arc. These marks
+are distinct, since each pair crosses at most once on this arc.
+Each middle occurrence at a vertex earlier than $o$ adds a mark
+from its last companion, and each later one a mark from its
+first companion. Earlier and later marks occupy disjoint open
+arcs of $yo$, and the same uniqueness applies on each side.
+No middle occurrence at $o$ is possible since a positive
+vertex forward weight requires a first member. Thus, writing
+$f$ for the number strictly farther at $o$, all earlier
+forward charges sum to at most $f-h_y$. The current charge is
+at most $h-f$. The total forward charge is at most $(h-h_y)_+$.
+
+At the earliest positive backward charge reverse the argument,
+using later backward charges and all $h_y$ middle occurrences.
+Here too the current weight is at most $h-f$, and the total is
+at most $(h-h_y)_+$. Summing the two estimates over all targets
+proves \eqref{e:edgetwo}.
+\end{proof}
+
+\section{An estimate on intervals of pins}\label{sec:budget}
+
+For the same range of $h$, put
+\[
+ N_{p,h}=M_{p,h+1}-U_{p,h-1},\qquad
+ P_h=\max_Q\sum_{p\in Q}N_{p,h},
+\]
+where $Q$ runs over unions of at most three intervals of
+consecutive vertices in the cyclic order, including the empty
+set. Negative values of $N_{p,h}$ are allowed.
+
+\begin{lemma}\label{l:budget}
+For every such $h$,
+\begin{equation}\label{e:P}
+ \tfrac32(P_h+1)+\Delta_h
+       \le 2S-B_h+n/2+3h/2 .
+\end{equation}
+Also $2S\ge B_h-n/2$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{l:edge} to obtain
+\begin{align*}
+ E_h(p,q)&\ge h+1-R_p-R_q,\\
+ nh-U_h+M_{h+1}+2E_h
+       &\le 2\sum_y(h-h_y)_+
+        \le 2nh-2M+2\tau_{n-2h}-2\Delta_h .
+\end{align*}
+The last step uses $h_y\le\lambda_y$ and \eqref{e:depthsum}. By \eqref{e:count},
+\begin{equation}\label{e:raw}
+ M_{h+1}/2+U-U_h/2+E_h+\Delta_h
+                    \le 2S-B_h+n/2.
+\end{equation}
+This proves the assertion about $2S$.
+At each row $2R_p=h+U_{p,h}-M_{p,h}+K_p$ with $K_p=1$
+if place $h$ starts a nonsingleton level and $0$ otherwise.
+At most one of $K_p$, $U_{p,h}-U_{p,h-1}$ and
+$M_{p,h+1}-M_{p,h}$ is one. Consequently
+\[
+ 2R_p\le h+1-N_{p,h},\qquad
+ E_h(p,q)\ge (N_{p,h}+N_{q,h})/2 .
+\]
+Sum this last bound over sides with at least one endpoint in a
+maximizing $Q$. The sites of $Q$ contribute $P_h$. A site outside
+$Q$ costs at most half its $U_{p,h-1}$ per incident side counted.
+At most three outside sites can have both sides counted, since
+each would be a singleton component of the complement. Thus
+\[
+ E_h+U/2\ge P_h-3(h-1)/2.
+\]
+Now $M_{h+1}\ge P_h$ and $U-U_h/2\ge U/2$. Substitution
+in \eqref{e:raw} proves \eqref{e:P}.
+\end{proof}
+
+\begin{lemma}\label{l:chain}
+If a sequence of $L\ge1$ targets at $p$ has strictly increasing
+distances and ends at a target of depth at least $h$, then
+\[
+                  N_{p,h}\ge 2L+h-1-2D .
+\]
+\end{lemma}
+\begin{proof}
+The terminal level reaches at least place $h+1$, by
+Lemma~\ref{l:basic}. If it occupies $j>0$ of the first
+$h-1$ places, it contributes at least $j$ middles through
+$h+1$ and is not a singleton. In the first $h-1$ places
+outside that level count each singleton twice, each endpoint
+once and each middle zero times. The total is at least
+$h-1+U_{p,h-1}-M_{p,h+1}$. Each distance larger than the
+terminal one contributes at most two. These distances are
+additional to the $L$ distances of the sequence.
+\end{proof}
+
+\section{Using a deeper layer}\label{sec:deeper}
+
+Suppose that $D\le dn-1$ with $d=.41$. For $6\le n<100$
+use $h=\lceil n/4\rceil$ and
+\begin{equation}\label{e:B}
+ B_h\ge .8125n^2-(h-n/4)^2-h-1/4.
+\end{equation}
+Then $2nD\ge B_h-n/2\ge .8125n^2-.75n-2$ contradicts
+the supposition. Assume henceforth $n\ge100$. Set
+\[
+ T=\lceil .24n\rceil,\qquad
+ x=\sqrt{\frac{P_T+1}{2n^2}},\qquad H=dn-T/2.
+\]
+For integral $T\le t\le .38n$ put $w=t/n$ and $z=w-.24$.
+Equations \eqref{e:P} and \eqref{e:B} give
+\begin{equation}\label{e:unit}
+ \frac{3(P_t+1)}{2n^2}+\frac{\Delta_t}{n^2}
+ \le .0075+(w-.25)^2-\frac{1.5-2.5w}{n}+\frac1{4n^2}.
+\end{equation}
+In particular,
+\begin{equation}\label{e:x}
+ 3x^2+\frac{\Delta_T}{n^2}\le .0076-\frac{.87}{n},\qquad
+ x<.051,\qquad
+ \frac{P_t}{4tn}\le\frac{.0075+(w-.25)^2}{6w}
+                         \le .0054+.04z\le .011 .
+\end{equation}
+Here $T/n\le .25$, and the last rational function is convex
+in $w$ so the linear majorant follows at the two endpoints
+$.24,.38$.
+
+\begin{lemma}\label{l:depth}
+For every such $t$,
+\begin{equation}\label{e:lower}
+ \frac{s_t}{n}\ge F(z,x):=
+ \max\{0,\min\{.219-1.58z,\ .18-z-2x,\ .087-.27z-x/2\}\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $s=s_t$, call members of $A_t$ low and all others high,
+and let $b=n-2t-s$ be the number of highs. The assertion
+follows at once if $b=0$ or $s\ge t/2$, since $F\le .087$.
+So $b\ge1$ and $0\le s<t/2$.
+From any pin proceed in either direction to just before the
+$t$-th other low. All highs reached in this way have strictly
+increasing distances on their arm, by the obtuse-angle test of
+Lemma~\ref{l:basic}. One can insert a low on such an arm if it
+sees the pin and a subsequent reached high at angle at least
+$\pi/2$. Indeed the angle only increases if the subsequent
+high is replaced by any earlier successor of the low, by the
+cyclic order of rays in the vertex fan. An intermediate high
+sees the pin and any successor on the arm under an obtuse angle.
+Thus such insertions coexist on their arm.
+
+By Corollary~\ref{c:two} in the appendix, either there is a consecutive block of at least $2t$
+lows or there are two distinct maximal blocks of at least $t$
+lows each. We treat the first possibility first.
+
+\paragraph{One large block.}
+On each end of this block take its nearest $t-s$ low pins.
+These two intervals are disjoint and each pin reaches all $b$
+highs on the arm leaving by that end, as there are at most
+$s$ lows outside. Lemma~\ref{l:chain} gives
+\[
+ P_t\ge 2(t-s)(2b+t-2dn)_+.
+\]
+Indeed when the parenthesis is nonpositive we can take the
+empty set. Hence by $t-s>t/2$ and \eqref{e:x},
+\[
+ s/n\ge 1-1.5w-d-P_t/(2tn)\ge .219-1.58z .
+\]
+
+\paragraph{Two blocks.}
+In cyclic order write the polygon as $U,I,W,J$, where $I,J$
+are the low blocks of lengths $r,g\ge t$. The other arcs $U,W$
+contain respectively $a,l$ high sites and $c,f$ low sites.
+Each starts and ends at a high site, possibly the same one.
+Thus $a,l\ge1$, $a+l=b$ and
+\[
+                   c+f+(r-t)+(g-t)=s.
+\]
+In each of $I,J$ the nearest $t-c$ pins to $U$ reach all its
+$a$ highs, and the nearest $t-f$ pins to $W$ reach all its
+$l$ highs. In particular
+\begin{equation}\label{e:side}
+ l\le dn-t/2+\frac{P_t}{4(t-f)},\qquad
+ a\le dn-t/2+\frac{P_t}{4(t-c)}.
+\end{equation}
+This follows as in the one-block case, taking two intervals
+at the same group.
+
+We recall how to use the turn of an arc with high endpoints.
+Its turn is the sum of exterior angles at its strictly interior
+vertices. If the turn is at most $\pi$, lift the edge directions
+in increasing order from $A$ to $B$ and choose
+$\theta\in[B-\pi/2,A+\pi/2]$. Projection onto direction
+$\theta+\pi/2$ gives heights first nonincreasing and then
+nondecreasing. Every forward chord has direction between the
+extreme edge directions on its subarc, by vector addition.
+If a target forward of a pin is no lower than the pin, their
+chord direction is at least $\theta$. Thus the turn to any
+later chord from the target is at most $\pi/2$. The target may
+be inserted if followed by a reached high. The reverse statement
+holds for a target before the pin.
+
+\paragraph{One of the two block turns exceeds $\pi$.}
+The turn of a low block counts all its vertices, taking as endpoints
+the neighboring high sites. Suppose the turn of $J$ exceeds
+$\pi$. The complementary arc through $U,I,W$ has turn less than
+$\pi$. It contains all the highs and $g'=c+r+f\in[t,t+s]$ lows.
+The low pins of indices $g'-t+1,\ldots,t$ on it are consecutive
+vertices in $I$, since $r\ge t$. Each reaches both high endpoints.
+Use the heights just described to select these pins from lowest to
+highest, keeping each initial selection an interval. This is
+possible by the decrease followed by increase, breaking ties by
+extending the selected interval. The $j$-th pin can insert every
+unselected pin of this central interval, together with all $g'-t$
+exterior lows on one side going away from a minimum of the heights.
+For example on the nondecreasing side take the exterior lows
+to the right. Each insertion has a subsequent reached high by the
+choice of endpoints. The two arms together thus have length at least
+$b+2t-g'-j+g'-t=b+t-j$, ending at highs.
+By Lemma~\ref{l:chain} on the longer arm,
+\[
+ N_{p,T}\ge b+t-j+T-1-2D\ge L+1-j,\qquad
+ L=n-2dn-(t-T)-s .
+\]
+There are $2t-g'\ge t-s\ge L$ available pins. Summing the
+positive terms on an initial interval and bounding the decreasing
+sum by the integral gives $P_T\ge (L)_+^2/2$. Since
+$t-T\le zn$, we obtain $s/n\ge .18-z-2x$.
+
+\paragraph{Both block turns are at most $\pi$.}
+On $I$ use the preceding directions and choose $0\le k\le r$
+so that the first $k$ edges from its adjacent high in $U$
+have directions at most $\theta$ and the last $r-k$ edges to
+the high in $W$ have directions at least $\theta$. There are
+$r+1$ edges, so one can leave the transition edge unused.
+For $i=1,\ldots,\min(k,t-c)$ the $i$-th pin from the $U$ end
+can insert all $i-1$ intervening lows before reaching all $a$
+highs in $U$. For $i=1,\ldots,\min(r-k,t-f)$ from $W$ we have
+the analogous conclusion with $l$. Call the block truncated
+if $k>t-c$ or $r-k>t-f$. Make the analogous choice on $J$.
+
+From the $U$ end the lower bound for $N_{p,T}$ is
+$2(a+i-1/2-H)$, by Lemma~\ref{l:chain}. In a range of $v$
+such pins keep the positive terms only, a single subinterval.
+We use
+\begin{equation}\label{e:sum}
+ \sum_{i=1}^v 2(y+i-1/2)_+
+       \ge (y+v)_+^2-(y)_+^2-1/4.
+\end{equation}
+Indeed, compared to integrating $2(y+u)_+$ on $0\le u\le v$,
+the midpoint sum is exact except possibly on the unit interval
+containing the zero, with error at most $1/4$ there.
+
+Suppose first that $I$ is untruncated, renaming the blocks
+if necessary. Apply \eqref{e:sum} from both ends with
+$(y,v)=(a-H,k),(l-H,r-k)$. The two pin ranges are disjoint.
+At most one of $a,l$ exceeds $H$, since $b\le .52n$ and
+$H\ge .285n$. If $u=a-H>0$, take also the $t-c$ pins of
+$J$ nearest $U$. Each contributes at least $2u$, and
+$2(t-c)>t\ge .24n\ge u$, so this additional interval pays
+for $u^2$. Use $W$ instead if $l>H$. Consequently
+\[
+ P_T+1\ge (a+k-H)_+^2+(l+r-k-H)_+^2
+            \ge (b+r-2H)_+^2/2\ge (L)_+^2/2,
+\]
+with the same expression $L=n-2dn-(t-T)-s$ as before.
+Again $s/n\ge .18-z-2x$.
+
+Suppose now that both blocks are truncated. Choose a truncated
+end in each. If it is the $U$ end in $I$, take $v=t-c$.
+We must have $a\le H$, since otherwise the sum of the $v$
+terms is at least $v^2>(.12n)^2$, contradicting \eqref{e:x}.
+Thus \eqref{e:sum} gives a contribution at least
+$(a+t-c-H)_+^2-1/4$. By \eqref{e:side},
+\begin{align*}
+ a+t-c-H
+ &\ge n-2dn-(t-T)/2-s-c-\frac{P_t}{4(t-f)}\\
+ &\ge n-2dn-(t-T)/2-2s-\frac{P_t}{4t}=L'.
+\end{align*}
+Indeed $c+f\le s$ and $P_t/(4t)\le .011n<t-f$, so
+$P_t/(4(t-f))-P_t/(4t)\le f$. The same bound holds for
+either end in either block. We use one interval in each of
+the disjoint blocks, hence $P_T+1\ge2(L')_+^2$. It follows that
+\[
+ s/n\ge .09-z/4-x/2-P_t/(8tn)\ge .087-.27z-x/2,
+\]
+using \eqref{e:x}. This proves \eqref{e:lower} in all cases.
+\end{proof}
+
+\section{A rational area comparison}
+
+\begin{lemma}\label{l:area}
+For $0\le x\le .051$,
+\[
+               3x^2+\int_0^{.138} F(z,x)\,dz>.008 .
+\]
+\end{lemma}
+\begin{proof}
+For $0\le x\le .021$ all three affine expressions in the
+minimum are nonnegative throughout this rectangle. Their
+minimum is concave in $x$, as is its integral $I(x)$.
+At $x=0$ the third and first expressions give the two pieces
+in that order, switching at $z=.132/1.31$. At $x=.021$ they
+are the third and second, switching at $z=.0615/.73$. Thus
+\begin{align*}
+ I(0)&=.087\cdot .138-.27\cdot .138^2/2
+             -(1.31\cdot .138-.132)^2/(2\cdot1.31)>.0085,\\
+ I(.021)&=.138^2/2-.0615^2/(2\cdot .73)>.00693 .
+\end{align*}
+The chord gives $I(x)>.0085-.076x$, so the required sum
+exceeds $.0085-.076^2/12>.008$.
+For $.021\le x\le .051$ the first expression is at least
+the second throughout the range of integration. The intercept
+$.18-2x$ of the second lies in $[.078,.138]$. The third is
+smaller until their intersection at $z=(.093-1.5x)/.73$,
+which is positive and precedes the zero of the second.
+The remaining positive part is therefore a triangle with
+a smaller triangle subtracted, giving
+\[
+ 3x^2+I(x)=3x^2+\frac{(.18-2x)^2}{2}
+             -\frac{(.093-1.5x)^2}{1.46}
+          \ \ge\ \frac{41481}{5050000}>.008
+\]
+by completing the square.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:goal}]
+Under the supposition in Section~\ref{sec:deeper}, $x$ satisfies \eqref{e:x}.
+In the sum for $\Delta_T$ keep the layers $T<t\le .378n$.
+Their arguments $z=t/n-.24$ have spacing $1/n$ with
+first argument at most $2/n$. Since $F$ is nonincreasing
+in $z$ and bounded by $.087$, each term $F(z,x)/n$
+covers the integral starting at $z$ up to the next argument
+or $.138$, whichever comes first. Hence Lemmas
+\ref{l:depth} and \ref{l:area} imply
+\[
+ 3x^2+\frac{\Delta_T}{n^2}
+ \ \ge\ 3x^2+\int_0^{.138}F(z,x)\,dz-\frac{.174}{n}
+ \ >\ .008-\frac{.174}{n}.
+\]
+This contradicts \eqref{e:x}.
+\end{proof}
+
+\paragraph{Arithmetic.}
+The estimates above use rational arithmetic throughout. The
+optional script \texttt{check\_bounds.py} computes the envelope
+areas from the intersections of their bounding lines. It also
+tests the prefix weights on small lists. The proofs above do
+not require enumeration.
+
+\appendix
+\section{Separation of arcs between deep vertices}\label{app:separation}
+
+Fix an integer $t\ge1$ and write $Y=A_t$ and $m=|Y|$.
+Call the sites of $Y$ low and the others high. Arcs are taken
+counterclockwise. Letters for coordinates, lengths and site sets
+are local to this appendix.
+
+\begin{theorem}[Separation]\label{t:separation}
+If an open arc between two high vertices $x,z$ contains
+$0<k<t$ low sites, the complementary open arc contains
+at least $2t$ low sites. In particular, writing $|Y|=2t+s$,
+the number of low sites on any arc between high vertices
+is at most $s$ or at least $t$.
+\end{theorem}
+\begin{corollary}[Two full blocks]\label{c:two}
+If $|Y|=2t+s<n$ and $0\le s<t/2$, the low labels form
+either a block of at least $2t$ sites with at most $s$
+remaining low sites, or two distinct blocks of at least
+$t$ sites each with at most $s$ remaining low sites.
+In the first case the maximum number of distinct distances
+at a vertex satisfies $D\ge n-|Y|-1$.
+\end{corollary}
+We first establish the elementary disk tests used in the proof.
+
+\subsection{Bisector observations}
+Fix high vertices $x,z$ and put $F(o)=\max(ox,oz)$.
+A cut for two vertices $a,c$ means either of the two
+intersections of the perpendicular bisector of $ac$ with
+$\bd$. There is one cut in each open arc between them.
+The line meets the interior of $K$ and cannot contain a
+boundary segment. A cut $p$ passes if $pa=pc\ge F(p)$.
+A cut can be a vertex.
+
+\begin{lemma}[Testing two disks]\label{l:disks}
+Suppose $a,z,b,c,d,x$ are distinct vertices in that order.
+Let $p$ be the cut for $ac$ on the arc from $a$ to $c$,
+and $q$ the cut for $bd$ from $b$ to $d$. If both pass, then
+\begin{equation}\label{eq:sign}
+                    (d-b)\dd(c-a)>0.
+\end{equation}
+The cut for $ac$ from $c$ to $a$, together with the same $q$,
+would instead require $(d-b)\dd(c-a)<0$.
+\end{lemma}
+\begin{proof}
+We give the first assertion. The second follows by reflection,
+exchanging $b,d$ and $x,z$. Use a similarity to take
+\[
+ a=(0,0),\quad c=(0,1),\quad d=(-l,u),\quad b=(r,v),
+ \qquad l,r>0.
+\]
+Suppose $u\le v$. The open segment $xz$ crosses the open chord
+$ad$ at $\alpha d$, $0<\alpha<1$. This point lies strictly
+inside both closed disks at $p,q$, since each contains $x,z$.
+Expanding the two comparisons, and dividing the second by
+$1-\alpha$, gives
+\begin{equation}\label{eq:alpha}
+ H:=2q\dd d-|d|^2<\alpha|d|^2<2p\dd d.
+\end{equation}
+With $M=\max(v,1-v)$ the point $p=(p_1,1/2)$ satisfies
+$p_1\ge r/(2M)$ by intersecting the horizontal bisector with
+$ab$ or $bc$. Hence
+\[
+    \max(0,H)< u-lr/M,\qquad H<|d|^2 .
+\]
+Put $S=l+r$ and $w=(ru+lv)/S$. We have $0<w<1$, since
+$bd$ crosses $ac$ internally. On the perpendicular bisector
+from the midpoint of $bd$ toward the $c$ side, the quantity
+$2q\dd d-|d|^2$ starts at $uv-lr$ and increases strictly,
+as the direction $(-(v-u),S)$ has dot product $Sw>0$ with $d$.
+If $v\ge1$, we obtain $uv-lr>0$ and
+$H<(uv-lr)/v\le uv-lr$, impossible.
+
+It remains to consider $0<u\le v<1$. We show $H\ge u-lr$,
+again a contradiction since $M<1$. On the preceding ray stop
+at the first point $q_0$ on $dc$ or $bc$. Put
+$H_0=2q_0\dd d-|d|^2\le H$. Writing
+$q_0=(b+d)/2+\tau(-(v-u),S)$ gives
+\[
+ \tau=\frac{S(1-w)}{2T},\qquad
+ T=\begin{cases}
+ lS+(1-u)(v-u),&q_0\in dc,\\
+ rS-(1-v)(v-u),&q_0\in bc.
+ \end{cases}
+\]
+These formulas follow by the line equations
+$(1-u)X-l(Y-1)=0$ and $(1-v)X+r(Y-1)=0$, respectively.
+The denominator is positive for the side reached.
+Now $H_0=uv-lr+w(1-w)S^2/T$. On $bc$ we have $T\le S^2$
+and $w(1-w)\ge u(1-v)$, which suffice.
+On $dc$ the strict displacement of $q_0$ from $d$ toward $c$
+and $H_0<|d|^2$ give $d\dd c<|d|^2$, or $l^2>u(1-u)$.
+Therefore
+\begin{align*}
+ w(1-w)S^2-u(1-v)T
+  ={}&r^2u(1-u)+rlv(1-u)\\
+   &+(v-u)(1-v)\big(l^2-u(1-u)\big)\ge0 .
+\end{align*}
+This proves $H\ge H_0\ge u-lr$ in both cases.
+\end{proof}
+
+\begin{lemma}[When the third site is outside the pair]\label{l:outside}
+Let $a$ lie on the open arc from $x$ to $z$. Let $b,d$ occur
+in that order on the open arc from $z$ to $x$, and suppose
+the cut for $bd$ on the arc from $b$ to $d$ passes.
+For $c$ on the open arc from $z$ to $x$ we have the following exclusions.
+\begin{enumerate}
+\item If $c$ is before or equal to $b$, the cut for $ac$
+on the arc from $a$ to $c$ cannot pass.
+\item If $c$ is after or equal to $d$, the cut for $ac$
+on the arc from $c$ to $a$ cannot pass.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+It suffices to prove the first statement by reflection.
+Use $a=0$, $c=(0,1)$ and $d=(-l,u)$ as before.
+If $c$ is before $b$, put $b=(-r,v)$ with $r>0$.
+Suppose the cuts $p$ for $ac$ and $q$ for $bd$ pass.
+The open chord $ad$ still meets the open segment $xz$,
+so (\ref{eq:alpha}) still holds. Since $p_1>0$, this gives
+$u>0$ and $H<\min(u,l^2+u^2)$. Moreover $H\ge b\dd d$,
+since the vector from the midpoint of $bd$ to $q$ is zero
+or points to the side opposite $a$, so has nonnegative dot
+product with $d$. This already contradicts $H<u$ in the case
+$b=c$.
+
+In the remaining case convex order gives
+\[
+ lv-ru>0,\qquad l(v-1)-r(u-1)>0.
+\]
+Thus $v>0$. From $uv+lr=b\dd d\le H<u$ we get $v<1$ and
+$lr<u(1-v)$. The two orientation inequalities give
+$0<u<v<1$, since $r/l<v/u$ and $r/l>(1-v)/(1-u)$.
+Finally $H<l^2+u^2$ requires $l(l-r)>u(v-u)$, whereas
+\[
+ l(l-r)<lr\frac{v-u}{1-v}<u(v-u).
+\]
+This proves the contradiction.
+\end{proof}
+
+\subsection{Near and far arcs}
+Assume $0<k<t$ and write $A$ for the $k$ low sites on the
+open arc from $x$ to $z$, and $E=Y\setminus A$ for the low
+sites on the complementary arc, called the outer arc.
+At each nonvertex observer at least $t$ members of $Y$ are
+strictly farther than both $x,z$. Indeed its first $t$ farthest
+sites are in $Y$ under any tie order, and $x,z$ have depth
+at least $t$. Each $y\in Y$ has an observer with $oy>F(o)$,
+since some observer has fewer than $t$ sites strictly farther
+than $y$.
+
+For boundary observers put
+\[
+    J_y=\{o\in\bd:oy\le F(o)\},\qquad W_y=\bd\setminus J_y .
+\]
+The set $J_y$ is a closed circular arc containing $y$ in
+its relative interior. It is the union of two closed
+half-plane arcs, both containing $y$ in their interiors.
+Its complement is nonempty. Indeed if the above observer
+with $oy>F(o)$ is interior, extend the ray from $y$ through
+it to the boundary, preserving both strict comparisons by
+affinity of squared-distance differences. Thus $W_y$ is
+an open arc, and equality $oy=F(o)$ holds exactly at its
+two endpoints. The latter follows since the two half-plane
+arcs overlap in a neighborhood of $y$ and have strictly
+satisfied comparisons in their respective interiors.
+
+\begin{lemma}[Common inner and outer observations]\label{l:common}
+In coordinates $x=(-1,0)$, $z=(1,0)$, all $a\in A$ have form
+$(w,-h)$ with $-1<w<1$ and $h>0$. All $W_a$ contain the
+upper intersection $o_0$ of the vertical axis with $\bd$.
+There is a point $o_1$ on the open arc from $x$ to $z$
+where $o_1a<F(o_1)$ for all $a\in A$.
+\end{lemma}
+\begin{proof}
+By the right-angle test in Lemma~\ref{l:basic}, no $m-t+1$
+low sites fit in a closed right angle based at a high site.
+We also have $m\ge2t$ since high sites exist.
+
+Consequently at an interior high on any arc with fewer than
+$t$ interior lows, its endpoints subtend an obtuse angle,
+by using the complementary closed arc. Apply this at $x$
+to its predecessor and $z$, and at $z$ to $x$ and its successor.
+The angles at $x,z$ in $xaz$ are acute since the respective
+full vertex fans have width below $\pi$. This proves the
+coordinate assertion.
+
+For $a=(w,-h)$ and $(U,V)\in W_a$ the comparisons say
+\[
+ V>\delta+(|U|+wU)/h,\qquad \delta=(1-w^2-h^2)/(2h).
+\]
+Since $(1\pm w)/h>\delta$, interpolation with $x$ or $z$
+gives $(0,V/(1+|U|))\in K$ with height greater than
+$\delta$. Thus $o_0\in W_a$.
+
+The rays from $x$ to $A$ lie in an open quadrant. The minimum
+enclosing disk of $A$ and $x$ therefore has $x$ as a contact
+by the preceding argument. Extend the ray from $x$ through
+its center to $\bd$. When the center is interior the extension
+gives strict comparisons by affinity, and ends on the inner
+arc because the center is in the hull of $A\cup\{x\}$.
+If the center is on the boundary it is on an open edge and
+its contacts determining the center must be the endpoints
+of that edge. One of them is $x$, since two sites of $A$
+would give a right angle at $x$. Move a little farther
+along that edge. In either case the desired strict comparisons
+hold on the inner arc, with a perturbation if needed.
+\end{proof}
+
+Lift the boundary in order from $o_1$ back to $o_1$.
+In this lift $z\ord o_0\ord x$, and every member of $E$
+is strictly between $z,x$. By Lemma~\ref{l:common},
+\[
+ W=\bigcup_{a\in A}W_a=(p,r)_{\partial},
+ \qquad o_1\ord p\ord o_0\ord r\ord o_1\ \text{(next lift)} .
+\]
+Write $K_0=\bd\setminus W$, a closed arc on which all
+members of $A$ are no farther than $F$.
+
+There exist two distinct sites $b,d\in E$ in outer order for
+which the cut $q$ from $b$ to $d$ passes. In fact on the
+closed outer arc let $L(o)$ be the largest distance to an
+earlier member of $E$ on this arc and $R(o)$ to a later one,
+with zero for an empty list. Both are continuous, since at
+each change the site transferred is at distance zero.
+At nonvertices their maximum exceeds $F$ since $k<t$.
+At some $q$ they are equal, and by continuity the common
+value is at least $F(q)>0$. Maximizers give $b,d$ with
+$z\ord b\ord q\ord d\ord x$.
+
+\subsection{The two endpoints of an exterior near arc}
+Let $c\in E$ and suppose $J_c$ lies inside the open lift
+from $o_1$ back to $o_1$. Write $J_c=[u,v]_{\partial}$
+so that $u\ord c\ord v$.
+\begin{lemma}[Obtaining both cuts]\label{l:ends}
+For any $a\in A$, if $ua\ge F(u)$ then the cut for $ac$
+from $a$ to $c$ passes. If $va\ge F(v)$ then the cut
+from $c$ to $a$ passes.
+\end{lemma}
+\begin{proof}
+Write $W_a=(p_a,r_a)_{\partial}$ in the lift, with
+$p_a\ord o_0\ord r_a$. In the first case $p_a\preceq u\preceq r_a$.
+Between $p_a$ and $u$ both distances are at least $F$,
+and their order reverses weakly, so there is a passing cut.
+It lies between $a$ and $c$. Indeed $a$ on the inner arc
+cannot occur between $p_a$ and $z$ when $p_a\preceq z$,
+since that portion is in $\overline W_a$ and $a$ is not.
+If $p_a$ is after $z$, the order follows at once.
+The proof in the other direction is the reverse argument.
+\end{proof}
+
+\begin{lemma}[An exterior near arc cannot fit inside the closed far union]
+\label{l:inside}
+For every $c\in E$, $J_c\not\subseteq[p,r]_{\partial}$.
+\end{lemma}
+\begin{proof}
+Assume containment and use $u,v$ as above.
+Choose $a_+,a_-\in A$ with $u a_+\ge F(u)$ and
+$v a_-\ge F(v)$, possible since $[p,r]_{\partial}$ is
+the finite union of the closures of the $W_a$.
+Use the upper cut $q$ of $b,d$ found above.
+By Lemmas~\ref{l:ends} and~\ref{l:outside} we must have
+$b\ord c\ord d$. Lemma~\ref{l:disks} gives
+\[
+ (d-b)\dd a_+ < (d-b)\dd c < (d-b)\dd a_- .
+\]
+These sites are different, and $a_-$ must occur before $a_+$
+on the inner arc. Indeed in the opposite order the line
+$(d-b)\dd y=(d-b)\dd c$ would cross the boundary already
+between $a_+$ and $a_-$, changing from smaller to larger.
+Its only other intersection would be $c$, thereby requiring
+$(d-b)\dd b>(d-b)\dd d$, impossible.
+
+Lemma~\ref{l:disks} also excludes the opposite cut for each
+of $a_+,a_-$ individually. By Lemma~\ref{l:ends} this gives
+\[
+        u a_-<F(u)\le u a_+,\qquad v a_+<F(v)\le v a_- .
+\]
+The boundary order is $a_-,a_+,u,v$. In fact $a_+$ cannot
+be between $u$ and $z$ if $u$ lies before $z$ on the lift,
+by $u\in\overline W_{a_+}$ and $o_0\in W_{a_+}$.
+Likewise $a_-$ cannot be between $x$ and $v$ if $v$
+lies after $x$. Thus the order follows from the inner order
+already proved. The diagonal inequality
+$u a_-+v a_+\ge u a_++v a_-$ contradicts the displayed
+strict comparisons. This inequality uses just the triangle
+inequalities at the intersection of the diagonals, allowing
+nonvertex boundary points.
+\end{proof}
+
+\subsection{Two observations outside the far union}
+We finish by proving that two points in $K_0$ can be used
+to count disjoint sets of far exterior sites. We handle
+possible vertex contacts by taking one-sided limits.
+
+Call $y\in E$ internal if $J_y\subseteq K_0$.
+Its own position is strictly before $p$ or strictly after
+$r$ in the lift, giving respectively a right or left label.
+Each right label $b$ has horizontal coordinate $b_1>1$,
+and each left label $d$ has $d_1<-1$. Indeed $o_0=(0,H)$,
+$H>0$, lies in $W_y$. For $y=(w,h)$ on the outer arc,
+$h>0$ and convexity gives $h\le H(1+|w|)$ by interpolation
+with $x$ or $z$. If $|w|\le1$ this would imply
+$w^2+(h-H)^2\le1+H^2$, impossible. The sign follows from
+the two arcs on either side of the vertical axis.
+
+In the linear order of $K_0$ from $r$ through $o_1$ to $p$,
+the right labels have $J_b$ with a common interior point.
+Their rays from $x$ all lie in the open first quadrant.
+Thus for any two such labels the midpoint of their chord
+is strictly closer to both than to $x$, by the acute angle
+at $x$. Extending from $x$ through the midpoint to the
+boundary if needed preserves strictness. The interiors
+of the intervals therefore intersect pairwise and have a
+common point. Similarly the left labels have a common
+interior point by using $z$.
+
+If there are right labels, let $p_*$ be the earliest final
+endpoint of their intervals in the order of $K_0$.
+It occurs strictly after $z$ and no later than $p$ in the
+original lift since all those labels lie after $z$ and
+before $p$. Choose one attaining label $b_*$. If there
+are none put $p_*=p$. Similarly, for left labels take
+$r_*$ to be the latest initial endpoint in $K_0$,
+attained by $d_*$, or put $r_*=r$ if there are none.
+In the original lift
+\[
+       o_1\ord p_*\preceq p\ord o_0\ord r\preceq r_*\ord o_1
+       \quad\text{(next lift)} .
+\]
+Nonvertices sufficiently close to $p_*$ from before it
+belong to all the right intervals, and those close to $r_*$
+from after it belong to all the left intervals. All these
+observations can be taken inside $K_0$.
+
+\begin{proof}[Proof of Theorem~\ref{t:separation}]
+Suppose $|E|<2t$. Pair the preceding nonvertex observations
+in sequences tending to $p_*$ and $r_*$ respectively.
+At each observation at least $t$ sites of $E$ are strictly
+farther than $F$ since none of $A$ are. Thus both observations
+have some common farther label $c\in E$ and by a subsequence
+we may fix it. This label cannot be internal, since each
+internal interval is hit. Its connected arc $J_c$ therefore
+meets $W$. Since it misses both observations in every pair,
+it lies between them on the arc through $W$. In the limit
+$J_c=[u,v]_{\partial}\subseteq[p_*,r_*]_{\partial}$.
+By Lemma~\ref{l:inside} at least one of
+$u\ord p$ and $r\ord v$ must hold.
+
+If $u\ord p$, we have $p_*\ord p$ and a right label $b_*$
+with a passing cut for $b_*,c$ from $b_*$ to $c$.
+Indeed from $p_*$ to $u$ both distances are at least $F$,
+with $b_*$ tied to $F$ at $p_*$ and $c$ tied at $u$.
+Here $b_*\ord p_*\preceq u\ord c$.
+Similarly if $r\ord v$ there is a left label $d_*$
+with a passing cut for $c,d_*$ from $c$ to $d_*$.
+
+If just the first inequality holds, $v\in[p,r]_{\partial}$
+since $J_c$ meets $W$. Some $a\in A$ has $va\ge F(v)$.
+Lemma~\ref{l:ends} gives a passing cut from $c$ to $a$,
+contradicting Lemma~\ref{l:outside} for the pair $b_*,c$
+with the third site equal to its last member.
+The case of just the second inequality is the reflection.
+
+Finally, if both inequalities hold, $x$ lies in the closed
+disk with diameter $b_*c$. To see this, the passing cut is
+the center of a closed disk through $b_*,c$ containing $x$.
+Its center is on the side of the chord opposite $x$ or at
+the chord midpoint. On the side of $x$ this disk is contained
+in the diameter disk, by expanding the two circle equations.
+Therefore $(b_*-x)\dd(c-x)\le0$. As $b_*$ has horizontal
+coordinate greater than $1$ and both sites have positive
+height, $c$ has horizontal coordinate strictly below $-1$.
+The cut for $c,d_*$ gives $(d_*-z)\dd(c-z)\le0$ and forces
+that same coordinate strictly above $1$. This contradiction
+proves $|E|\ge2t$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:two}]
+Associate each high label to its position between consecutive
+members of $Y$, counted modulo $m$. By Theorem~\ref{t:separation}
+two occupied positions have circular distance at most $s$ or
+at least $t$. The first relation is transitive because two
+steps have total length at most $2s<t$. Each class is in an
+interval of length at most $s$. Indeed lift about one member
+using offsets in $[-s,s]$ and apply the theorem to the extremes.
+There are at most two classes since $3t>m$. Between two classes
+both separating blocks contain at least $t$ labels.
+For one class all but at most $s$ low sites belong to one block.
+From the first high on its complementary arc, distances to
+all later highs along that arc increase strictly by the sector
+test in Lemma~\ref{l:basic}. This proves the last assertion.
+\end{proof}
+
+\medskip
+\noindent{\small\textit{Research disclosure.}
+AI tools assisted with the mathematical exploration, writing and
+internal checks. This note has not undergone external peer review
+or formal verification.}
+
+\begin{thebibliography}{99}
+\bibitem{Fishburn}
+P.~Fishburn, \emph{Distances in convex polygons},
+in \emph{The Mathematics of Paul Erd\H{o}s I}, Springer, 2013,
+483--492. \href{https://doi.org/10.1007/978-1-4614-7258-2_30}{Chapter 30}.
+
+\bibitem{Kominers}
+S.~D. Kominers, \emph{A (slightly) stronger lower bound on the number
+of distinct distances from a vertex of a convex polygon},
+\href{https://scottkom.com/assets/articles/Kominers_Distinct_Distances_from_a_Vertex.pdf}
+{working paper}, July 25, 2026.
+
+\bibitem{NPPZ}
+G.~Nivasch, J.~Pach, R.~Pinchasi and S.~Zerbib,
+\emph{The number of distinct distances from a vertex of a convex polygon},
+J. Comput. Geom. \textbf{4} (2013), 1--12.
+\href{https://doi.org/10.20382/jocg.v4i1a1}{doi:10.20382/jocg.v4i1a1}.
+\end{thebibliography}
+\end{document}

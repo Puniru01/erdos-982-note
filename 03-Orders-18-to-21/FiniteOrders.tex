@@ -1,0 +1,1723 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={Pinned distances in convex polygons with 18 to 21 vertices},
+  pdfsubject={Erdos problem 982},pdfkeywords={pinned distances, convex polygons}}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{rank}}
+\newcommand{\rec}{\operatorname{Rec}}
+\newcommand{\weak}{\operatorname{Weak}}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\rank}{\operatorname{rank}}
+\setcounter{tocdepth}{1}
+\title{\normalsize Erd\H{o}s problem 982\quad$\cdot$\quad Research note 3\\[9pt]
+  \LARGE Pinned distances in convex polygons\\with 18 to 21 vertices}
+\author{Puniru}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At some vertex of every strictly convex polygon with $18$ or $19$ vertices
+there are at least nine distinct distances to the other vertices.
+The sharp lower bound is ten for $20$ or $21$ vertices.
+We give a computer-assisted proof using seven refutations for order $18$
+and eighteen for order $20$. The geometric reduction includes equal distances
+and additional contacts on the minimum enclosing circle. We describe the
+formulas, the finite partitions and the checks of the proof files.
+\end{abstract}
+
+\tableofcontents
+
+\section{The four values}
+For a set $P$ of $n$ points in strictly convex position in the
+Euclidean plane, put
+\[
+ d_P(p)=|\{\,|p-q|:q\in P\setminus\{p\}\,\}|,\qquad
+ b(P)=\max_{p\in P}d_P(p),\qquad f(n)=\min_{|P|=n} b(P).
+\]
+
+Here strictly convex position means that all points are vertices of
+their convex hull. The minimum is over such sets in the Euclidean plane.
+The question in Erd\H{o}s problem 982 is whether
+$f(n)=\lfloor n/2\rfloor$ for every $n\ge 3$.
+For background see Nivasch, Pach, Pinchasi and Zerbib~\cite{NPPZ}.
+
+\begin{theorem}\label{t:result}
+We have
+\[
+ f(18)=f(19)=9,\qquad f(20)=f(21)=10 .
+\]
+\end{theorem}
+
+Earlier work at smaller orders includes the public computations
+in~\cite{Lee,Quantavane}. Chen~\cite{Chen} treats orders $14$ to $17$
+by using three caps of a minimum enclosing disk, local distance ranks
+and checkable refutations. We use the same basic reduction. At order
+$18$ we add strict and weak angle comparisons at multiples of $\pi/3$.
+At order $20$ we also use orders of distances on subarcs, comparisons
+with altitudes, and compatible supporting triangles after deletion.
+Appendices~\ref{app:enc}--\ref{app:extra} give the detailed geometric
+implications for that case.
+
+For the two even orders we assume that each vertex sees at most $k=n/2-1$
+distances. A geometric configuration then supplies a satisfying assignment
+to one of a list of Boolean formulas. A refutation of each formula
+suffices. We need no converse realization theorem, no result at smaller
+orders and no hypothesis on the diameter graph. The proof concerns the
+maximum of the row counts, with no conclusion about their sum.
+
+\section{Common geometric reduction}\label{sec:common}
+Write $ij$ for $|p_i-p_j|$ when vertices are labeled by indices.
+Label the vertices in cyclic order, with indices modulo $n$. Under the hypothesis $d_P(p_i)\le k$ assign the incident edges their ranks $r_i(j)$ in increasing order of length. Equal lengths at $p_i$ get the same rank in $\{1,\ldots,k\}$. Ranks based at different vertices need not agree. Write
+\[
+ L(i,j,l)\quad\Longleftrightarrow\quad r_i(j)<r_i(l).
+\]
+For distinct $a,b,c,d$ in this cyclic order, the crossing of $ac$ and $bd$ gives $ac+bd>bc+ad$. Indeed, break both diagonals at their intersection and use the strict triangle inequality twice. Consequently
+\begin{equation}\label{eq:cross}
+ L(c,b,a)\quad\text{or}\quad L(d,a,b).
+\end{equation}
+We use all four cyclic rotations. The other side-pair comparison is thereby included.
+
+\begin{lemma}\label{lem:cap}
+Let $n$ be even and $k=n/2-1$. If all local counts are at most $k$, the boundary of $P$ splits into three consecutive chains of positive edge counts $a,b,c\le k$, with $a+b+c=n$. Each chain runs between two points on a smallest enclosing circle and lies in its minor closed circular segment. For any three vertices $i,j,l$ in that order on one chain, including its endpoints, $\angle p_i p_j p_l\ge\pi/2$. In particular $L(i,j,l)$ and $L(l,j,i)$ both hold.
+\end{lemma}
+\begin{proof}
+The center $O$ of a smallest enclosing disk lies in the convex hull of its boundary contacts. Otherwise, strict separation gives a direction in which a small motion of $O$ decreases all distances to the contacts, while all other points have slack. A minimal convex representation of $O$ uses at most three contacts, by the planar convex hull theorem. Two contacts in such a representation are antipodal. If there are any antipodal contacts, divide $P$ into the two chains between them. Every point of either chain lies in the corresponding closed semicircle.
+
+More generally, a minor circular segment with base $AB$ lies in the disk with diameter $AB$. For example put $A=(-u,0)$, $B=(u,0)$, and the enclosing-circle center at $(0,-v)$ with $v\ge0$. In the segment $y\ge0$ the disk inequality gives $x^2+y^2\le u^2-2vy\le u^2$. At an intermediate point $j$, the angle subtended by $AB$ is therefore at least $\pi/2$. The rays toward $A,B$ lie in the angular interval between the rays toward $i,l$ for any $A,\ldots,i,\ldots,j,\ldots,l,\ldots,B$. This follows from the order of rays at a vertex of a convex polygon, allowing $i=A$ and $l=B$. Consequently the displayed angle bound holds for every ordered triple. Its opposite side is strictly longer than each of the other two sides. From an endpoint the distances strictly increase out to the other endpoint, so a chain of $s$ edges forces at least $s$ local ranks.
+
+In the antipodal case, one of the two chains has at least $n/2$ edges, a contradiction. There are therefore three contacts forming a triangle with $O$ in its interior. Its successive central gaps are strictly less than $\pi$. The three chains of the polygon lie on the respective sides of the three chords away from the third contact by convexity, and inside the closed disk. This provides the claimed minor segments, each with at most $k$ edges. These arguments are the cap construction of Moser as used, for instance, in \cite[Lemma 1 and proof of Theorem 2]{D06}.
+\end{proof}
+
+Every permutation of three successive chain lengths can be realized by relabeling the same polygon through a cyclic shift and a possible reversal. We may take $a\ge b\ge c$ and chain endpoints $0,a,a+b$. In particular strict convexity, equal radii and additional boundary contacts require no general-position assumptions.
+
+The support triangle is acute, since its circumcenter lies in its
+interior. In the coordinates of Lemma~\ref{lem:cap}, $v>0$ for a
+side of this triangle. The inequality for an intermediate point
+with $y>0$ is then strict. Thus each cap triple has middle angle
+strictly greater than $\pi/2$.
+
+\begin{lemma}\label{l:support}
+When $n=20$ and $k=9$ an acute support triangle exists also on
+every subset obtained by deleting one point.
+\end{lemma}
+\begin{proof}
+No local count increases on deletion. The proof of Lemma~\ref{lem:cap}
+excludes an antipodal pair on the remaining polygon because $19>2k$.
+A minimal set of contacts whose convex hull contains the center
+again gives the required triangle.
+\end{proof}
+
+\section{Eighteen vertices}\label{sec:eighteen}
+\subsection{Distance ranks and gaps in a fan}
+Put $k=8$. The generator and the checker are both in
+\path{certificates/order18/rank.cpp}.
+
+The following rank conditions make no reference to coordinates. The geometric proofs establish the implication from a polygon to a model of these conditions, which is the direction needed for exclusion.
+
+For lengths $x=ij$, $y=il$, $z=jl$, impose $x<y\le z\Rightarrow x<z$ and $x\le y<z\Rightarrow x<z$ at every ordering of a triple. Also consider every simple cycle of four distinct vertices, including self-crossing orders. Its four successive positive edge lengths cannot be weakly increasing all the way around with a strict increase anywhere. Impose this also in reverse. All the comparisons in these rules occur at a shared endpoint and thus have an $L$ variable.
+
+\begin{lemma}\label{lem:valley}
+Suppose $a,b,c,d$ occur in cyclic order and $ac\le ab$ and $ac\le ad$. Then $\angle bcd>\pi/2$. Moreover, at a given vertex $c$ there is a gap between consecutive rays to the other vertices that lies inside every angular interval of size at least $\pi/2$ there, whenever such intervals exist.
+\end{lemma}
+\begin{proof}
+In triangle $abc$, comparison of opposite sides gives $\angle bca\ge(\pi-\angle bac)/2$. In triangle $acd$ one similarly has $\angle acd\ge(\pi-\angle cad)/2$. Adding gives $\angle bcd\ge\pi-\angle bad/2>\pi/2$. At $c$ the full fan has aperture $\omega<\pi$. Every subinterval of length at least $\pi/2$ contains $\omega/2$ strictly in its interior, with angle measured from the first ray. A small perturbation avoids the finite set of rays and stays inside all these intervals. The gap containing this perturbed direction has the required property.
+\end{proof}
+
+\paragraph{Boolean representation.}
+Use a Boolean variable $B_{ijh}$ for $r_i(j)\ge h$, $2\le h\le k$, and regard $B_{ij1}$ as true and $B_{ij,k+1}$ as false. Impose $B_{ij,h+1}\Rightarrow B_{ijh}$. For every ordered triple of distinct indices use a comparison variable $L(i,j,l)$ and the implications
+\begin{align*}
+  L(i,j,l)\wedge B_{ijh}&\ \Rightarrow\ B_{il,h+1} &&(1\le h\le k),\\
+  \neg L(i,j,l)\wedge B_{ilh}&\ \Rightarrow\ B_{ijh} &&(2\le h\le k).
+\end{align*}
+The first group imposes a strict increase. The second rules out a strict increase when $L$ is false. Thus each Boolean assignment satisfying the rank clauses gives the intended comparisons of integers. Add \eqref{eq:cross}, the two strict comparisons for every cap triple from Lemma~\ref{lem:cap}, and the triangle implications above.
+
+Add the four-cycle clauses and a Boolean $Z_{cuv}$ for an unordered pair of rays at $c$. In a geometric model set it true whenever $\angle ucv\ge\pi/2$. Require $Z$ for the cap angles and for the conclusion of Lemma~\ref{lem:valley} whenever its premises hold. Each true $Z_{cuv}$ implies $L(u,c,v)$ and $L(v,c,u)$. Number the rays by $1,\ldots,n-1$ starting with the next cyclic vertex. Use bits $H_{ci}$ for the rays to the left in this ordering of a chosen gap, with $H_{c,i+1}\Rightarrow H_{ci}$. If $u,v$ have positions $i<j$, require $Z_{cuv}\Rightarrow H_{ci}\wedge\neg H_{cj}$. Lemma~\ref{lem:valley} supplies the gap. When there are no such angles choose any gap.
+
+\subsection{Angle comparisons at eighteen vertices}\label{sec:mesh}
+At every corner $X=\angle j i l$ add two predicates for each of $h=1,2$, namely $G_X(h)$ for $X\ge h\pi/3$ and $G^+_X(h)$ for $X>h\pi/3$. For threshold zero set both predicates to true, and for threshold $\pi$ set both to false. In particular a corner equal to precisely $\pi/3$ or $2\pi/3$ has its own valid assignment. The model compares actual angles with fixed thresholds and does not require the angles to be integer multiples of $\pi/3$.
+
+A strict predicate implies the weak predicate at the same threshold, and a weak one implies a strict predicate at a lower threshold. A weak side comparison transfers either kind of threshold to the opposite angles in the same order. A strict side comparison transfers a weak lower bound for the smaller opposite angle to a strict lower bound for the larger one. At every ordered fan of three other rays $j,b,l$ around $i$ we use the equality $D=A+B$ with $A=\angle jib$, $B=\angle bil$, $D=\angle jil$. For three angles $A,B,D$ of a triangle we use $\pi-D=A+B$. For each pair of thresholds $u\pi/3,v\pi/3$ with $u,v\ge0$ and $u+v\le3$, lower bounds for both summands imply a lower bound for their sum, strict if either summand has a strict lower bound. Upper bounds transfer in the same fashion. For example $A>\pi/3$ and $B\ge\pi/3$ force $D>2\pi/3$ in the fan and $D<\pi/3$ in the triangle. These are all consequences of exact real identities.
+
+There is one more geometric source of angle comparisons. For successive support vertices $a,b$ and the third support $c$ put $\alpha=\angle acb$. For a vertex $w$ on the $c$ side of $ab$ one has $\angle awb\ge\alpha$. On the opposite side one has $\angle awb\ge\pi-\alpha$. For a direct check put $a=(-s,0)$, $b=(s,0)$, let the disk have center $(0,H)$ and put $w=(x,y)$ with $y\ne0$. The disk inequality gives
+\[
+ \cot\angle awb=\frac{x^2+y^2-s^2}{2s|y|}\le\frac{H}{s}\operatorname{sgn}(y).
+\]
+Equality holds on the circle, and the right sides on opposite half-planes have opposite signs. The angular fan inclusion from Lemma~\ref{lem:cap} now shows $\angle ijl+\alpha\ge\pi$ for every ordered triple on the $ab$ cap. The verifier uses these weak comparisons at both thresholds, for example $\alpha\le h\pi/3$ gives $\angle ijl\ge(3-h)\pi/3$, strictly if $\alpha<h\pi/3$.
+
+\subsection{Seven formulas}
+The nonnegative deficits $8-a,8-b,8-c$ sum to six. There are $28$
+ordered triples, with each arc having at least two edges. Sorting
+leaves the seven gap triples below. For the balanced case only, write $A,B,C$ for the support vertices in order and choose the labeling so that $AB\ge BC\ge CA$. Any permutation of three equal gaps is allowed, and weak inequalities include all ties. None of the other six formulas prescribes a side order, even when two gaps coincide.
+
+The generator uses \texttt{--T=3} for the angle thresholds,
+\texttt{--opts=h4s} for $(6,6,6)$ and \texttt{--opts=h4}
+elsewhere. The flags \texttt{h}, \texttt{4} and \texttt{s}
+enable respectively the fan constraints, the four-cycle
+rules and the two side comparisons. Within each clause the
+literals are sorted, and repeated clauses are removed.
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+Gaps & Input clauses & LRAT additions\\\midrule
+$(8,8,2)$ & 539,539 & 6,453\\
+$(8,7,3)$ & 539,364 & 35,527\\
+$(8,6,4)$ & 539,259 & 56,886\\
+$(8,5,5)$ & 539,224 & 56,631\\
+$(7,7,4)$ & 539,210 & 336,284\\
+$(7,6,5)$ & 539,133 & 653,584\\
+$(6,6,6)$ & 539,093 & 311,124\\
+\midrule
+Total & 3,774,822 & 1,456,489\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each formula has $19{,}584$ Boolean variables. As a positive control
+the same program tests all clauses with a budget of nine at the
+regular $18$-gon. At each vertex the rank is the shorter cyclic
+distance, and comparisons of angles with $h\pi/3$ reduce to comparing
+$3|r-t|$ with $18h$ for rays in positions $r,t$.
+This tests equalities as well as strict inequalities.
+
+\section{Twenty vertices}\label{sec:twenty}
+\subsection{Partition by arc counts and support lengths}\label{sec:domains}
+Give a chosen acute supporting triangle the cyclic labels
+$A=0,B=a,C=a+b$ with edge counts $(a,b,c)$ summing to twenty.
+Write $u=AB$, $v=BC$, $w=CA$ for actual Euclidean side lengths.
+Reversal and change of initial contact realize every permutation
+of these three arcs, together with the same permutation of their
+side lengths. Sort the edge counts in decreasing weak order.
+Within ties sort the physical lengths in increasing weak order.
+The counts do not order the lengths on distinct arcs.
+
+Write a weak order as the ranks of $(u,v,w)$ among the distinct
+values of these three numbers alone. Thus $221$ means $w<u=v$.
+The following table gives all normalized possibilities. A stem
+consists of the letter \texttt{E}, the three counts and, where
+indicated, a hyphen followed by a suffix. A single unsuffixed
+stem covers all orders of that type.
+\begin{center}\small
+\begin{tabular}{@{}cccll@{}}
+\toprule
+Arcs & Orders & Normalization & Suffixes & Meaning of \texttt{out}\\
+\midrule
+$992$ & 8 & $u\le v$ & none &\\
+$983$ & 13 & & none &\\
+$974$ & 13 & & none &\\
+$965$ & 13 & & none &\\
+$884$ & 8 & $u\le v$ & \texttt{p} &\\
+$875$ & 13 & & \texttt{out}, $221,321$ & $v>u$ or $v\le w$\\
+$866$ & 8 & $v\le w$ & \texttt{out}, $211,312$ & $u\le w$\\
+$776$ & 8 & $u\le v$ & \texttt{out}, $111,121,122,132,221,231$ & $v<w$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In $992$ the actual formula even omits $u\le v$.
+For $875$ the complement of the displayed disjunction is
+$w<v\le u$. For $866$ the uncovered condition after
+\texttt{out} is $v\le w<u$, and for $776$ it is
+$u\le v$ and $w\le v$. Listing equalities gives exactly the
+suffixes shown. There are $36$ ordered triples, since the
+three nonnegative deficits from nine sum to seven. The thirteen
+weak side orders consist of six strict orders, six with just two
+equal and one with all equal. Interchanging two entries fixes
+three orders, so a tied pair of counts leaves eight after
+normalization. Thus there are $468$ raw and $84$ normalized
+possibilities. They are discrete data, with no assertion that
+each is realized. The program \path{certificates/domains.py}
+checks that every raw possibility maps to exactly one of the
+eighteen certificate names.
+
+\subsection{From distances to a formula}
+For each domain $T$ let $F_T$ be the formula generated with
+the parameters in Section~\ref{sec:parameters}. The generator modules
+are in \path{certificates/order20/Main/}.
+
+\begin{lemma}\label{l:cnf}
+If a strictly convex twenty-point set with at most nine distances
+at each pin exists and its chosen support has normalized data in $T$,
+then $F_T$ is satisfiable.
+\end{lemma}
+\begin{proof}
+We describe how to make the choices in the appendices simultaneously.
+
+\smallskip\noindent
+\emph{Row comparisons and distance equalities.}
+Give the levels in a row strictly increasing integers, starting
+at one and raising the final symbol to nine. A row may skip
+symbols. In particular the same symbol in two rows carries no
+cross-row assertion. Use these ranks for all local thresholds,
+strict comparisons and running maxima. Set flags for records,
+equalities, bridges and middle occurrences by their literal
+meanings. The triangle and longer cycle clauses use the
+transitivity of actual lengths. Sections~\ref{a:orders} and~\ref{a:middle}
+prove these implications, including the endpoint lemma with weak
+hypotheses and the lower count for two adjacent rows.
+
+\smallskip\noindent
+\emph{Angles, caps and relays.}
+Use the original polygon for all strict and weak metric tests.
+Sections~\ref{a:angles}--\ref{a:alt} and Appendix~\ref{app:collars}
+prove the angle, direction, block, height, common-radius and
+opposite-tail comparisons. The support triangle always denotes
+the same three contacts. The \texttt{high} predicates compare
+actual distances on opposite arcs. The center orders refine
+radial comparisons. The weak comparisons in the geometric
+lemmas are needed when other contacts or equal radii occur.
+
+\smallskip\noindent
+\emph{The support selections after deletion.}
+For each deletion of a parent contact select one child triple.
+Use the common generic perturbation and subsequence of
+Section~\ref{a:deletions} and Sections~\ref{d:observer}
+and~\ref{s:common}. The selected parent can first be made the
+only contact triple. No disk after one deletion has an antipodal
+pair at the limit by Lemma~\ref{l:support}. Compactness,
+uniqueness of the disk and finiteness of the labels ensure
+a simultaneous choice of the three limiting child triples
+and all the auxiliary tie orders. Only geometric selectors
+and refinements of ties are carried by this perturbation.
+The perturbed configurations are never required to meet the
+nine-distance budget. The rank and ordinary length comparisons
+are made on the original points.
+
+\smallskip\noindent
+\emph{Additional clauses.}
+For the extended inputs use Appendices~\ref{app:six}
+and~\ref{app:extra}. These give the cross-arm order, angular
+and deletion comparisons and their joint consistency with the
+preceding selections. The three pivots for comparison of disjoint
+edges are the physical lengths $u,v,w$. Assign cutoff flags by
+strict comparison with the actual pivot. This also agrees with
+local comparisons whenever the edges meet. No constraint on the
+diameter graph occurs in the selected options.
+
+The domain clauses impose the normalized weak comparisons
+already selected. This completes the assignment.
+\end{proof}
+
+\subsection{Parameters and proof sizes}\label{sec:parameters}
+All instances use $n=20$, budget $9$,
+\texttt{kids=jhwd}, \texttt{relays=235a}, \texttt{bands=d},
+\texttt{flags=zj}, \texttt{laws=Rt}, \texttt{close=tpo4},
+\texttt{vector=d} and \texttt{run=True}.
+The first seven rows below use \texttt{make6} in
+\path{children.py}. The remaining eleven use \texttt{make11}
+in \path{deletion_orders.py}, with \texttt{depth=arcml},
+\texttt{six=y}, \texttt{polygons=qpf}, \texttt{deleted=rd},
+\texttt{physical=s}. A numerical suffix specifies the exact
+weak order, and the other suffixes add the inequalities from
+Section~\ref{sec:domains}. For \texttt{866-out} and \texttt{776-out} the
+two inequalities include the corresponding normalization.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Stem & Raw & Variables & Clauses & Selected & RUP steps\\
+\midrule
+\texttt{E992} &39&52,243&1,122,642&218&163\\
+\texttt{E983} &78&51,695&1,098,232&10,863&5,381\\
+\texttt{E974} &78&51,333&1,082,417&48,251&45,521\\
+\texttt{E965} &78&51,153&1,074,651&56,914&63,598\\
+\texttt{E884-p} &39&51,270&1,075,413&127,001&439,368\\
+\texttt{E875-out} &66&51,017&1,061,999&131,202&536,489\\
+\texttt{E875-221} &6&51,017&1,062,004&128,409&532,984\\
+\midrule
+\texttt{E875-321} &6&69,663&1,427,173&224,942&1,317,184\\
+\texttt{E866-out} &30&69,580&1,422,739&69,026&98,789\\
+\texttt{E866-211} &3&69,580&1,422,743&232,758&1,596,319\\
+\texttt{E866-312} &6&69,580&1,422,743&231,224&1,576,234\\
+\texttt{E776-out} &9&69,508&1,417,097&120,421&227,794\\
+\texttt{E776-111} &3&69,508&1,417,101&183,341&831,338\\
+\texttt{E776-121} &6&69,508&1,417,101&154,617&528,958\\
+\texttt{E776-122} &6&69,508&1,417,101&55,552&62,903\\
+\texttt{E776-132} &6&69,508&1,417,101&93,294&179,597\\
+\texttt{E776-221} &3&69,508&1,417,101&264,367&4,165,771\\
+\texttt{E776-231} &6&69,508&1,417,101&245,655&1,791,423\\
+\midrule
+Total &468&1,124,687&23,192,459&2,378,055&13,999,814\\
+\bottomrule
+\end{tabular}
+\end{center}
+The raw column counts ordered data whose orbit belongs to the
+indicated domain. Other columns sum counts of separate inputs.
+
+The selected column counts input clauses used as axioms.
+The record for each stem in \path{certificates/cases.json}
+includes the options, counts and digests of the regenerated
+input and the corresponding compressed proof. The eighteen
+\texttt{.brup.gz} files total $476{,}232{,}146$ bytes.
+
+For example, vertices $0,7,14$ of a regular $20$-gon on the unit
+circle form the acute support $776$ with
+$w=2\sin(6\pi/20)<u=v=2\sin(7\pi/20)$. Thus even the support
+data of the largest refutation are realizable at budget ten.
+The exclusion uses the bound of nine on every row.
+
+\section{Checking the refutations}\label{sec:check}
+
+Let $F$ be the ordered list of clauses of an input in conjunctive
+normal form. The variables are numbered from one, and a negative
+integer denotes a negated variable. To establish a proposed
+clause $D$, temporarily assume the complements of all its literals.
+A propagation sets a literal true when it is the sole unset literal
+of a clause whose other literals are all false. A conflict is a
+fully falsified clause or a requirement of opposite assignments.
+Such a conflict shows that $D$ follows from the active clauses.
+This is reverse unit propagation (RUP). Both formats below use
+only this rule for additions. Their last addition is the empty clause.
+
+\subsection{Two binary formats}
+Integers $x$ in both formats are encoded as $2|x|+[x<0]$, in
+base $128$ with the least significant digit first and continuation
+bit $128$. Tags are single ASCII bytes and lists end with zero.
+
+\paragraph{Order 18.}
+The seven binary LRAT traces use explicit positive hints for
+the propagation steps, a subset of the LRAT method~\cite{LRAT}.
+A record \texttt{a} contains an identifier, a list of literals and
+a list of hints. Identifiers start at one. The generator may submit
+some input clauses only after earlier inferences. Gaps before a
+new identifier are filled with the next input clauses in generation
+order. Each hint must name an available clause. Until a conflict
+occurs this clause must be unit or falsified under the current
+assignment. A record \texttt{d} lists identifiers to forget.
+The checker in \path{order18/rank.cpp} starts each addition with
+fresh temporary assumptions. It checks the contradiction at that
+step and clears the temporary assignments. No other inference
+rule is used. Every input clause used in the process belongs to
+the full formula, regardless of its time of introduction.
+
+\paragraph{Order 20.}
+A record \texttt{i} at the start selects a nonempty strictly
+increasing list of one-based input clause indices. The checker
+takes only these axioms. The generator uses variable $1$ as a
+constant by putting its unit clause in the full formula.
+The checker assigns it no special value. Each \texttt{a} record
+gives just the literal list of a clause. A \texttt{d} record
+lists the one-based ordinals of earlier additions to forget.
+The ordinals count all additions, including deleted ones.
+The verifier finds the unit implications without hints.
+
+\subsection{Why an accepted proof suffices}
+\paragraph{Soundness invariant.}
+Fix any truth assignment satisfying the full input. All selected
+axioms, all permanent unit assignments and all installed additions
+must hold in it. This is true at initialization. For an addition,
+if the assignment falsified the proposed clause, each temporary
+assumption and then each unit inference would hold in it. It could
+not reach a conflict. Thus acceptance requires the proposed clause
+to hold in the assignment. All temporary assignments are then
+removed. Any new permanent unit follows by the same induction,
+and forgetting some of the proven clauses does not falsify the
+invariant. If propagation already reaches a permanent conflict,
+there is no satisfying assignment and every further claim follows.
+Otherwise the final empty disjunction contradicts the invariant.
+This proof uses no claim that the checker finds every possible
+conflict. Incomplete search for a conflict can cause rejection.
+
+\paragraph{Implementation checks.}
+In \texttt{full.cpp} a clause body is a sorted list with duplicates
+removed. The two positions used to schedule visits can move but
+the literal list never changes. The inference routine tests all
+literals before forcing a value or reporting a violated clause.
+An early exit for a true literal or two unset literals has no
+logical effect. A change in a watch list only selects possible
+inferences. No assignment is overwritten. The temporary suffix
+of the trail is cleared through its saved base before the new
+clause is installed. Each forgotten clause remains allocated,
+but the active flag is tested before a scheduled visit.
+The installed vector index of addition $j$ is $s+j-1$ where $s$
+is the number of selected axioms. The empty addition is checked
+before the final exit.
+
+In \texttt{check.cpp} permanently satisfied clauses,
+complementary pairs and root-falsified literals are simplified on
+installation. The simplified form suffices because permanent units
+are logical consequences. New claims are tested before this
+simplification. The two watched literals occupy the first two
+positions of a mutable vector. If the first is not already true
+and the second is false, the code checks all later literals for
+a replacement before forcing the first. If the first is also
+false that step gives a conflict. An erased vector is skipped.
+The permanent conflict test at termination is reached only after
+the final empty addition. Both codes have size guards well above
+the recorded counts, and the largest indices of installed clauses
+are within the signed integer range on the test platform.
+
+\subsection{Reproduction and conclusion}
+The two order-$20$ checkers use different data structures and schedules.
+They share the formula generator and check the same proof objects.
+Thus the second checker tests the propositional deductions again.
+The geometric interpretation still requires the arguments in
+Appendices~\ref{app:enc}--\ref{app:extra} and their correspondence
+to the generator. The geometric step and the software have not
+been formally verified.
+
+In the accompanying \path{certificates/} directory,
+\path{verify.py} enumerates the gap triples and weak side orders
+($28\cdot13=364$ raw types at order $18$ and $36\cdot13=468$
+at order $20$). It checks the parameters and hashes, regenerates
+the formulas and verifies the proofs. The two archives are
+\path{order18-lrat.tar.xz} and \path{order20-brup.zip}.
+See \path{certificates/REPRODUCE.md} for the commands. A search
+solver is unnecessary.
+
+\begin{proof}[Proof of Theorem~\ref{t:result}]
+At order $18$ a counterexample would satisfy one of the seven
+formulas in Section~\ref{sec:eighteen}.
+All seven LRAT refutations reach the empty clause. A counterexample
+at order $20$ would have an acute support by Lemma~\ref{lem:cap}
+and would supply a satisfying assignment in one of the eighteen
+domains by Lemma~\ref{l:cnf}. All eighteen RUP refutations also
+reach the empty clause. The invariant proves both exclusions.
+
+For a set with $19$ or $21$ vertices, delete any one vertex.
+The subset remains in strictly convex position. The distances at
+a surviving pin persist on restoring the deleted vertex, giving
+the respective lower bounds. On a regular $n$-gon of circumradius
+one, every pin sees exactly the lengths $2\sin(j\pi/n)$,
+$1\le j\le\lfloor n/2\rfloor$. They increase strictly,
+giving all four upper bounds.
+\end{proof}
+
+\appendix
+\section{The common formula at order twenty}\label{app:enc}
+\subsection{Domains and scope}\label{a:domains}
+
+Take $n=20$, $k=9$ and suppose every vertex of a strictly convex
+$n$-gon sees at most $k$ distinct positive distances to its other
+vertices. All lengths below are ordinary Euclidean lengths.
+We use $xy$ for the distance between $x$ and $y$.
+Our task here is to encode necessary conditions in conjunctive normal
+form. A complete refutation for a particular domain excludes that
+domain. This argument does not interpret a consistent table of ranks
+as a Euclidean realization.
+
+The domains use a minimum enclosing disk. Its center belongs to the
+convex hull of the contacts by strict separation and a small movement
+of the center. Two antipodal contacts would divide the vertices into
+two semicircular arcs. The angle at a middle vertex on either arc
+subtended by its endpoints is at least a right angle, and ray inclusion
+gives the same for every ordered subtriple. Hence each arm would use
+a strictly increasing list of distances from its first vertex, and each
+would have at most $k$ edges. This contradicts $n>2k$.
+The same proof works after deleting one vertex, as $n-1>2k$.
+Consequently there are three contacts forming an acute triangle with the
+center strictly inside. For any such triangle, the supporting caps have
+the strict angle estimate recalled at the start of Appendix~\ref{app:collars}.
+
+Write $A=0$, $B=a$, $C=a+b$ in cyclic order, so the three arcs
+have $a,b,c=n-a-b$ edges. Each is at most $9$. Cyclic relabeling and
+reversal realize all permutations of the three counts. The possible
+sorted strings are
+\[
+ 992,\quad983,\quad974,\quad965,\quad884,\quad875,\quad866,\quad776.
+\]
+Whenever side labels appear they compare the actual lengths
+$(AB,BC,CA)$ in that order, with equality for equal labels. Thus
+$875$ with side labels $221$ means $CA<BC=AB$, without any rank
+assumption. No side ordering is inferred from a chain count.
+For a chosen supporting triangle we use $[U,V]$ for the chain from
+one contact $U$ to another $V$ avoiding the third contact.
+The notation $(U,V)$ for such a support chain removes both endpoints.
+In a
+general cyclic ordering $(i,j)$ means the open forward arc from $i$
+to $j$.
+
+\subsection{Orders, records and columns}\label{a:orders}
+
+The input encodes the following conditions. File and block names refer
+to the scripts in \path{certificates/order20/Main}. Literal $1$ is forced true and
+$-1$ is false. Disjunctions drop false constants, duplicate entries
+and tautologies. For a Boolean equivalence $v\leftrightarrow\bigwedge L$
+use one clause $\neg v\lor \ell$ per $\ell\in L$ and one clause
+$v\lor\bigvee_{\ell\in L}\neg\ell$.
+
+\paragraph{Ranks.}
+At a vertex $i$, replace the positive distances by their increasing
+ranks. When there are fewer than $k$ levels, put just the maximum at
+rank $k$, leaving the other ranks unchanged. Put rank zero on the
+diagonal. All ranks remain strictly ordered between levels.
+The variables of \path{order.py} are threshold tests $T(i,j,r)$ for
+rank at least $r$, and $G(i,j,l)$ for $ij>il$.
+The clauses impose a last rank in each row, threshold monotonicity,
+opposite strict comparisons being disjoint and
+\[
+ \begin{aligned}
+ G(i,j,l)\wedge T(i,l,r)&\Longrightarrow T(i,j,r+1),\\
+ \neg G(i,j,l)\wedge T(i,j,r)&\Longrightarrow T(i,l,r).
+ \end{aligned}
+\]
+Endpoint cases have the corresponding constant values.
+The \texttt{closure} block of \path{closure.py} adds strict and weak
+transitivity. The \texttt{triangles} and \texttt{cycle4} blocks of
+\path{plus.py} and \path{deep.py} exclude a cyclic chain of comparisons
+of three or four lengths with every step weak and at least one strict.
+They use local comparisons sharing the indicated vertex.
+
+\paragraph{Chains.}
+In the \texttt{MEC} block of \path{supports.py}, let
+$Q_0,\ldots,Q_g$ be a support chain. For $i<j$ impose
+\[
+ j-i\le\ord_{Q_i}(Q_j)\le k-g+j,\qquad
+ j-i\le\ord_{Q_j}(Q_i)\le k-i.
+\]
+These follow by counting the strictly increasing subchain distances,
+including the later sites beyond the target. This uses only ordered
+ranks in $[1,k]$ and tolerates unused ranks. The chain comparisons
+and strict arc records hold by the same cap estimate. Side order
+conditions use $G$ and its negation.
+
+\paragraph{Crossing and records.}
+The diagonals in a cyclic quadrilateral have sum strictly larger
+than either opposite side sum, by the triangle inequality at their
+intersection. The \texttt{cross} block uses
+$G(i,y,x)\lor G(j,x,y)$ for $x,i,j,y$ cyclic with $i,j$ consecutive.
+For either arc from $i$ to $j$, the strict record means $ij>iz$ at
+all intermediate sites $z$, and the weak record uses $ij\ge iz$.
+The \texttt{records} block of \path{order.py} defines these by conjunctions.
+Strict implies weak, and the last rank implies weak.
+For the running maxima option let $a$ denote the previous maximum,
+$b$ the present rank and $m=\max(a,b)$.
+The code uses threshold disjunctions defining $m$, with first previous
+maximum zero and last maximum $k$. If the strict and weak flags are
+$S,W$, respectively, the further conditions are
+\[
+ \begin{aligned}
+ S\wedge[a\ge r]&\Rightarrow[b\ge r+1],&
+ \neg S\wedge[b\ge r]&\Rightarrow[a\ge r],\\
+ W\wedge[a\ge r]&\Rightarrow[b\ge r],&
+ \neg W\wedge[b\ge r]&\Rightarrow[a\ge r+1].
+ \end{aligned}
+\]
+The \texttt{column} block of \path{plus.py} uses that if $ij$ is a
+weak record, then for any intermediate $p$ the remaining arc from
+$p$ to $j$ gives a strict record. For each intervening $z$ this is
+$iz+pj>ij+pz$.
+
+\begin{lemma}[Endpoint condition]\label{l:ends}
+Suppose $AB\ge Az,Bz$ on a consecutive arc $A$ to $B$ for each
+intermediate $z$. If $p,q$ are strictly inside this arc in order,
+then $pq$ is a strict record on the subarc in at least one direction.
+\end{lemma}
+\begin{proof}
+Place $AB$ horizontally, with the arc below.
+The distance conditions put all intervening projections strictly
+between the endpoints, so the arc is a strictly convex graph with
+forward chord angles in an interval of width $\pi$. These directions
+increase strictly in either endpoint.
+
+If both records fail, choose $U,T$ strictly between $p,q$ with
+$pU\ge pq$ and $qT\ge pq$. They can be chosen so the direction of
+$Uq$ exceeds that of $pT$ by at least $2\pi/3$. A common witness
+has angle at most $\pi/3$ in the triangle, giving the claim directly.
+Otherwise normalize $p=(0,0)$ and $q=(1,0)$ temporarily.
+Write $U=(r\cos u,-r\sin u)$ with $r\ge1$. The inequality $Uq<1$
+gives $\cos u>r/2$ and $0<u<\pi/3$.
+The direction of $Uq$ increases with $r$ and is $\pi/2-u/2$ at one.
+Thus it exceeds $\pi/3$. Reflection gives the other half of the claim.
+
+Return to the original coordinates. Put $a=B-U$, $b=T-A$ and let
+$J$ denote positive quarter-turn. Strict angle increase gives
+$-2a\cdot b>|a|\,|b|$ and $a\cdot Jb>0$. Write
+\[
+ p=A+s b-hJb,\qquad q=B-t a-\ell Ja.
+\]
+Here $h,\ell>0$. We have $0<s,t<1$ since the forward directions on
+each of the triples $A,p,T$ and $U,q,B$ differ by less than $\pi/3$.
+By $AB\ge AU$,
+\[
+ pB^2-pU^2=AB^2-AU^2-2s\,a\cdot b+2h\,a\cdot Jb>s|a|\,|b|.
+\]
+The line $UB$ separates $p,q$. Projecting $q$ onto it strictly
+decreases its distance from $p$, so
+\[
+ 0\ge pq^2-pU^2>(1-t)(pB^2-pU^2-t|a|^2).
+\]
+It follows that $t|a|>s|b|$. Reversing the arc and reflecting gives
+the opposite inequality.
+\end{proof}
+The \texttt{endpoints} block uses precisely the two weak-record gates
+of Lemma~\ref{l:ends}.
+
+\subsection{Middle members and exact equalities}\label{a:middle}
+
+At pin $p$ the targets are read beginning after $p$ in cyclic order.
+An equality is the absence of both strict comparisons.
+The \texttt{weak} block of \path{apex.py} records, for each target $x$,
+whether its level occurs earlier and whether it occurs later.
+A middle member has both properties. A target is weak at $p$ when
+neither strict record holds, so it has witnesses of at least its
+distance on both sides. Every middle member is weak.
+The first and last members of the farthest level have a strict record
+in one direction.
+
+If $x$ is weak at $p$, then $x$ cannot be farthest at any different
+pin $q\ne x$. Indeed, choose witnesses $z,w$ with
+$p,z,x,w$ cyclic, $pz,pw\ge px$. For $q$ strictly between $p$ and
+$x$, crossing on $p,q,x,w$ gives $qw>qx$. For $q$ on the other arc,
+use $z$ instead. Therefore the auxiliary flag $H(x)$ may be set true
+exactly when no pin sees $x$ as weak. This includes every first or
+last farthest member and every supporting contact, the latter by the
+radial argument below. No hypothesis on the number of such sites is used.
+
+The number of middle members in row $p$ is
+$n-1-2d_p+s_p$, where $s_p$ is the number of singleton levels.
+It is at least $n-1-2k$. Adding the size of the farthest level gives
+at least $n+1-2k$, since a unique maximum contributes one to $s_p$.
+These two lower bounds use \path{physical.py}, function
+\texttt{atleast}. Its prefix flag for $j$ successes in $i$ entries
+means at least $j$. The recurrence for appending $x$ is
+$C(i,j)=C(i-1,j)\lor(C(i-1,j-1)\wedge x)$.
+The final required flags are set true and the threshold flags are
+monotone in $j$.
+
+For consecutive vertices $A,B$, use the list strictly between $B$
+and $A$. Let $Z$ consist of those $x$ with an earlier equal distance
+at $B$ and a later equal distance at $A$ in this list. Let $N$
+consist of those with neither. Let $\eta$ count the total number
+of levels of these two pins absent from the list. Then
+\[
+ |Z|-|N|=n-2-d_A-d_B+\eta.
+\]
+The last farthest site of $A$ either equals $B$, giving $\eta\ge1$,
+or is in $N$. In fact an earlier $B$ equality at this target would
+contradict its $A$ maximality by crossing. Thus $|Z|\ge n-1-2k$.
+For a member of $Z$ take $A,B,z,x,w$ with $Bz=Bx$ and $Aw=Ax$.
+Crossing gives $Az>Ax$ and $Bw>Bx$, so $x$ is weak and strictly
+nonfarthest at both pins. These are the \texttt{bridges} clauses.
+
+\subsection{Angles, heights, and order at the enclosing center}\label{a:angles}
+
+\paragraph{Obtuse flags.}
+For cyclic $i,x,j$ let $O(i,x,j)$ mean $\angle ixj>\pi/2$.
+The \texttt{valleys} and \texttt{cap-A} blocks set these on the
+support caps, propagate under enlargement of the angle in the vertex
+fan, and require $ij>ix,xj$. All obtuse intervals in a fan contain
+its angular midpoint strictly, as the entire fan is narrower than
+$\pi$. A small shift of this cut avoiding all the rays gives the
+initial block of flags $L$ in \path{apex.py}.
+If $p,i,x,j$ occur in order and $pi,pj\ge px$, then
+\[
+ \angle ixj\ge\pi-\tfrac12\angle ipj>\pi/2 .
+\]
+Indeed in triangle $pix$ the angle at $x$ is at least half the
+sum of the two angles away from $p$, and the other triangle gives
+the complementary term. This proves the valley clauses.
+
+\paragraph{Crossing scalar products.}
+The \texttt{dots} block of \path{vectors.py} additionally tracks
+acute angles and the strict signs
+\[
+ D(a,b,c,d)=[(c-a)\cdot(d-b)>0]
+\]
+for four vertices in cyclic order. Rotation by two positions preserves
+the sign, and rotation by one replaces it by the strict opposite.
+Both strict signs are false for a right angle. The formula
+\[
+ 2(c-a)\cdot(d-b)=ad^2+bc^2-ab^2-cd^2
+\]
+gives nonnegativity from $ad\ge ab,bc\ge cd$, and positivity if
+either is strict. The direction of $ac$ precedes the direction of
+$bd$ by an angle strictly between zero and $\pi$.
+Moving $b$ or $d$ one vertex backward, or $a$ or $c$ one vertex
+forward, strictly decreases this angle by convexity.
+Thus a nonnegative scalar product becomes strictly positive.
+At a boundary where two neighboring labels coincide the scalar
+product sign is an ordinary acute or obtuse test by direct substitution.
+Acute and obtuse flags are incompatible. A nonacute angle has its
+opposite side strictly longest. Strictly shrinking a nonobtuse
+interval at a pin gives an acute one. These facts also justify the
+boundary clauses.
+
+\paragraph{Radial comparisons.}
+Let $O$ now denote the circumcenter of $ABC$.
+Order all distances $Ox$ by breaking ties arbitrarily except that
+the three named contacts are placed above all remaining sites.
+These are the \texttt{more} variables of \path{sun.py}, including
+transitivity. The \texttt{toward} relation records the first angular
+half-turn from $Op$, including an antipodal tie in one chosen
+direction. It is an initial segment in boundary order, contains
+the next vertex and excludes the preceding vertex. Each of the three
+support arcs advances by strictly less than a half-turn.
+
+If $p,x,y$ are in order and $y$ is in that first half, then
+$px\ge py$ implies $Ox>Oy$. Indeed $O,p,x,y$ form a convex
+quadrilateral with $Ox+py>Oy+px$. In the antipodal case $O$
+is internal to $py$, and strict triangle inequality on $O,p,x$
+gives the same strict bound. The reversed orientation gives the
+other half. In particular a contact $y$ has a strict record from
+$p$ on the corresponding arc. This last statement applies to any
+containing disk with center internal to a supporting triangle,
+and also on a retained set after deletion.
+
+Finally, for positive barycentric weights $\lambda_i$ of $O$ on the
+support triple $T$, one has
+\[
+ \sum_{i\in T}\lambda_i (ix^2-iy^2)=Ox^2-Oy^2.
+\]
+If all three terms are nonnegative then at least one is positive
+for $x\ne y$, since the three sites are noncollinear. This proves the
+remaining radial order implications.
+
+\subsection{Two endpoint comparisons}\label{a:endpoints}
+
+\begin{lemma}[A side-conditioned comparison]\label{l:side}
+Let $x\in(U,V)$ and $z\in(U,W)$ on the two incident support arms
+at $U$. If $UV\le VW$, then $Uz>Ux$ or $Vz>Vx$.
+\end{lemma}
+\begin{proof}
+Put $D=UV$, $a=Ux$, $r=Uz$ and $\alpha=\angle VUW$.
+The angle from $UV$ to $Ux$ has magnitude strictly less than
+$\angle UWV\le\alpha$ by the cap estimate, while the angle to $Uz$
+is strictly larger than $\alpha$. If $r\le a\le D\cos\alpha$,
+compare both squared distances to $V$ with
+$D^2+t^2-2Dt\cos\alpha$, decreasing up to $D\cos\alpha$.
+This gives $Vz>Vx$. If $a>D\cos\alpha$, then $Vx^2<D^2-a^2$
+by the obtuse cap angle, whereas $Vz>D\sin\alpha$ by projection
+onto the ray from $U$ to $z$.
+\end{proof}
+
+\begin{lemma}[Opposite block]\label{l:opposite}
+Take $U,L,\ldots,Z,V$ on one side of a chord $UV$ and $x$ on
+the other side. Suppose $\angle UxV>\pi/2$, $UZ\le Ux$
+and $VL\le Vx$. Every site $p$ from $L$ to $Z$ inclusive has
+$\angle UpV>\pi/2$. The block length is at most $k-1$.
+\end{lemma}
+\begin{proof}
+Put $d=UV$. Then $UZ^2+VL^2\le Ux^2+Vx^2<d^2$.
+For any $p$ in the block put
+$\alpha=\angle pUV$, $\beta=\angle pVU$.
+Both are acute. Otherwise by ray inclusion $VL>d$ or $UZ>d$.
+Separation by the lines $Vp,Up$, respectively, gives
+$UZ\ge d\sin\beta$ and $VL\ge d\sin\alpha$.
+If $\alpha+\beta\ge\pi/2$, then
+$\sin^2\alpha+\sin^2\beta
+=1-\cos(\alpha+\beta)\cos(\alpha-\beta)\ge1$,
+a contradiction. This also covers a one-site block.
+Ray inclusion makes every ordered subtriple in the block with
+$U,V$ adjoined obtuse at its middle, proving the count.
+\end{proof}
+
+The \texttt{contra} block applies Lemma~\ref{l:side} in both orientations
+and uses Lemma~\ref{l:opposite} when a block contains the third contact,
+whose angle is acute. The \texttt{blocks} clauses apply the latter lemma
+with $U,x,V$ in order on any one support cap.
+An auxiliary flag for a block may be true when all its sites have
+the stated obtuse angle. This property passes to each shorter
+end-deleted block, and singletons use the corresponding angle flag.
+The flag is false for length at least $k$.
+
+\subsection{Altitude tests and relay rules}\label{a:alt}
+
+Use the notation of Appendix~\ref{app:collars}. For distinct supporting
+contacts $U,V,W$, define a flag $H_U(x)$ by
+\[
+ H_U(x)=[Ux\ge\min\{Uy:y\in[V,W]\}].
+\]
+It implies $Ux>h_U$. This flag is separate from the auxiliary
+$H(x)$ above. With the \texttt{d} option of \path{bands.py} its
+definition is exact by the conjunction of the strict reverse
+comparisons. The remaining auxiliary flags in \texttt{collars}
+can be assigned as follows.
+\begin{align*}
+ \mathrm{small}(U,x)&=[Ux<0.27 h_U],\\
+ \mathrm{near}(U,x)&=[Ux<0.37 h_U],\\
+ \mathrm{good}(U,x,W)&=[Ux<h_U\min(1/2,\cos\angle UVW)].
+\end{align*}
+All three pass to no longer distances from $U$, whereas $H_U$
+passes to no shorter ones. The estimates in Lemma~\ref{lem:small} put $x\in(U,V)$ with $H_V(x)$ below $h_U$,
+make it near if $VW\ge UV$, and make it small and good toward $W$
+if $VW$ is longest. Here $(\sqrt3-1)/2<0.37$ and
+$(\sqrt{21}-3)/6<0.27$.
+If also $UV$ is shortest in the near case, the angle opposite it
+is at most $\pi/3$, so $x$ is good toward $V$.
+A good site $x$ on one arm has strict records through $U$ to every
+$H_U$ site on the other arm by Lemma~\ref{lem:record} and cap
+monotonicity up to $U$. Two small sites have mutual distance below
+either site's distance to any $H_U$ target, by the triangle inequality.
+The same holds for two near sites on the same arm, since their
+mutual distance is at most the larger $U$ radius.
+For any near $x$, $xU$ is smaller than $xz$ for each $H_U(z)$.
+
+The \texttt{relays} block of \path{relays.py} uses the following
+additional facts in each orientation. It also includes the immediate
+crossing consequence that two opposite targets with nondecreasing
+$U$ distances give strictly increasing distances at each pin shifted
+along the first arm before them.
+
+\paragraph{Foot separation, option 2.}
+Write $F$ for the foot from $U$ to $VW$. If $x\in(U,V)$ with
+$H_U(x)$, then $Vx^2<UV^2-Ux^2<UV^2-h_U^2=VF^2$.
+Similarly $Wy<WF$ when $y\in(U,W)$ satisfies $H_U(y)$.
+The closed disks centered at $V,W$ of radii $Vx,Wy$ are disjoint,
+so each site $p$ satisfies $Vp>Vx$ or $Wp>Wy$.
+
+\paragraph{Common shells, option 3.}
+Take the origin $U$ and the axis toward the circumcenter.
+Let $V,W$ have polar angles $x,-y$ with $x,y>0$ and $x+y<\pi/2$.
+Write $R$ for the disk radius.
+The disk inequality is $r\le 2R\cos\theta$.
+Thus $UV=2R\cos x$, $UW=2R\cos y$, and $VW$ has outward normal
+angle $x-y$ and distance $h_U=2R\cos x\cos y$ from $U$.
+For internal $X$ on $[U,V]$, internal $Y$ on $[U,W]$ and
+internal $Z$ on $[V,W]$, the angles satisfy
+$\theta_X>x>\theta_Z>-y>\theta_Y$.
+
+First suppose $r=UZ\le\min(UX,UW)$.
+Place $X'$ on $UX$ at radius $r$.
+With $\phi=\arccos(r/(2R))$ and $q=\arccos(h_U/r)$ we have
+$\theta_X\le\phi$, $\theta_Z<x-y+q$,
+$\phi\ge\max(x,y)$ and $q\le\min(x,y)$.
+Here the bound on $\theta_Z$ uses strict separation by $VW$.
+It follows that
+\[
+ \cos(\phi+q)
+ =2\cos x\cos y-\cos(\phi-q)
+ \ge 2\cos x\cos y-\cos(x-y)=\cos(x+y).
+\]
+Hence $(\theta_X+\theta_Z)/2<x$.
+At every $p$ on $[U,V]$ other than $U$ the equal-radius comparison
+gives $pX'<pZ$. This proves $pX<pZ$ if $UX=r$.
+For $p$ later than $X$ it holds even when $UX>r$,
+since $\angle UXp>\pi/2$ makes the move from $X'$ to $X$
+decrease the distance to $p$.
+
+Next suppose $UX=UY=r>h_U$. Then
+$\cos\phi>\cos x\cos y>\cos(x+y)$ and
+\[
+ -y/2<(x-\phi)/2<(\theta_X+\theta_Y)/2
+ <(\phi-y)/2<x/2 .
+\]
+The $[U,V]$ observers other than $U$ therefore see $X$ closer
+than $Y$, and the $[U,W]$ observers see the reverse order.
+
+\paragraph{Opposite tail, option 5.}
+Suppose $UV\ge UW$ and $X$ is internal to the $UW$ cap.
+If a site $P_0$ on the $UV$ arm has $UP_0>h_U$ and $XP_0\le XW$,
+then $X$ sees a strictly increasing list on the $UV$ sites of
+$U$-radius greater than $h_U$, in order from $U$.
+This applies in particular to all sites selected by $H_U$.
+The flag \texttt{allrel} may record the increasing order on this
+selected tail.
+
+Use the coordinates $U=(0,0)$, $V=(a,1)$, $W=(-b,1)$ with
+$a\ge b>0$ and $ab<1$. In particular $b<1$.
+A point $(u,v)$ is in the disk when
+$u^2+v^2\le(a-b)u+(1+ab)v$. Write $X=(-x,y)$.
+By the cap position and disk inequality $x>by>0$.
+A site $P=(u,v)$ on the other arm after $U$ has
+$u>0$, $u\ge av$, $v\le1$, as in Appendix~\ref{app:collars}.
+The comparison at $X$ for $P_0=(u_0,v_0)$ gives
+\[
+ 2x(b+u_0)+2y(1-v_0)\le1+b^2-UP_0^2<b^2 .
+\]
+For a site $P$ with $UP>1$ put
+$P=(\rho\sin\theta,\rho\cos\theta)$,
+$\beta=\arctan b$ and $E=\sqrt{1+b^2}$. We claim that
+\[
+ bE\bigl(\cos(\theta+\beta)+z\sin(\theta+\beta)\bigr)
+ \le 2(b+u_0)+2z(1-v_0),\qquad 0\le z\le 1/b .
+\]
+Both sides are affine in $z$. At zero the left side is at most
+$bE<2b$. At $1/b$ it is $2b\cos\theta+(1-b^2)\sin\theta$.
+If $a\le1$, the disk inequality forces $\theta<2\arctan a$,
+because $(a-b)\sin\theta+(1+ab)\cos\theta$ decreases from
+$\theta=\arctan a$ to $\pi$ and equals $1-ab$ at $2\arctan a$.
+Thus $\sin\theta\le2a/(1+a^2)<2u_0$, applying the same angular
+range to $P_0$. This proof includes $a=b$.
+If $a>1$ and $v_0>0$, then $u_0>a/\sqrt{1+a^2}>1/2$.
+If $a>1$ and $v_0\le0$, then $2(1-v_0)/b>1$.
+These estimates prove the claim at the other endpoint.
+
+Take $z=y/x$ and write $X$ at polar angle $-\gamma$ from the positive
+vertical toward the positive horizontal. The two inequalities give
+\[
+ UX\sin(\theta+\gamma+\beta)
+ =x\cos(\theta+\beta)+y\sin(\theta+\beta)<b/E=\sin\beta.
+\]
+For any later $Q$ on the $UV$ arm the direction of $Q-P$ is
+$\theta-\delta$ with $0\le\delta\le\pi/2-\beta$,
+by the ray order and the cap angle at $P$. Since $0<\theta+\gamma<\pi$
+by strict convexity at $U$,
+\[
+ \frac{UX\cos(\theta+\gamma-\delta)}{\cos\delta}
+ \le \frac{UX\sin(\theta+\gamma+\beta)}{\sin\beta}<1<UP.
+\]
+The first inequality follows by expanding the quotient as an increasing
+affine function of $\tan\delta$. Hence $(P-X)\cdot(Q-P)>0$, proving
+the required strict increase.
+
+\subsection{Three compatible support deletions}\label{a:deletions}
+
+Let $T=\{A,B,C\}$ be the
+selected support triple. For $i\in T$ there is an acute support triple
+$S_i$ for the minimum disk $D_i$ after deleting $i$, such that
+\begin{enumerate}
+\item $S_i$ avoids the internal vertices of the original cap opposite $i$.
+\item For each $i,j\in T$, $i\ne j$, either $j\in S_i$ or
+$i\in S_j$. For some $i$ both other original contacts are in $S_i$.
+\item For distinct $i,j$, two labels of $\{i\}\cup(S_i\setminus\{j\})$
+and two labels of $\{j\}\cup(S_j\setminus\{i\})$ cannot be four
+distinct cyclically alternating vertices.
+\end{enumerate}
+
+For completeness, first work with generic coordinates having only
+the three original contacts, no four cocircular, and acute supports
+after the indicated deletions. Removing $i$ strictly decreases the
+minimum radius. Otherwise the original disk would be minimal for the
+deletion, although its two remaining contacts are nonantipodal.
+The minimum disk is unique since distinct centers of equal radius
+would have a midpoint giving strictly smaller maximum distance.
+If $j\notin S_i$, then $D_i$ is still the minimum disk after both
+deletions. Thus its radius is at most that of $D_j$, and equality
+would imply $D_i=D_j$ by uniqueness. Such a common smaller disk would
+contain the original set. Hence the comparison is strict, proving
+the retention assertions by taking a largest deletion radius.
+
+The intersection of the original circle with $D_i$ is a closed arc
+shorter than a semicircle, containing the endpoints of the original
+opposite cap. Its relative interior contains the entire open minor
+arc between these endpoints. Convexity of the smaller disk puts the
+internal cap sites strictly inside it, proving the first assertion.
+The function $\mathrm{pow}_{D_i}-\mathrm{pow}_{D_j}$ is affine.
+It is positive at $i$, negative at $j$, nonnegative on
+$S_i\setminus\{j\}$ and nonpositive on $S_j\setminus\{i\}$.
+If the two indicated chords crossed, it would vanish at their
+intersection, hence at all four endpoints. Strict convexity
+excludes four collinear sites.
+
+In general, slightly move additional original contacts inward while
+holding $T$ fixed, then use perturbations preserving this acute support
+and excluding four cocircular points. Strict convexity is open.
+The minimum radii vary continuously by the displacement bound, and
+the centers do so by compactness and uniqueness. No limiting
+single-deletion disk can have antipodal contacts, by Lemma~\ref{l:support}.
+Consequently the perturbed deletion disks eventually have acute
+support triples. Take a subsequence with fixed labels on all three.
+The limiting triples remain acute by the same antipodal exclusion.
+Thus the label conclusions survive, and only the original limiting
+set is used for distance comparisons.
+
+\paragraph{Encoding these choices.}
+The \texttt{deletions} block of \path{children.py} enumerates all
+triples in the allowed label pool with retained cap lengths at most
+$k$. It chooses by disjunction a child for each deletion and at
+least one child retaining both other contacts. Incompatible pairs are
+excluded by the last two label properties. Each true child imposes
+acuteness of its three angles, Lemma~\ref{l:side} on the retained
+sites, and the existence of one strict record from each retained pin
+to each other selected child contact. This last condition is imposed
+using the unaffected full-arc record or the direct comparisons on
+the other arc omitting only the deleted site, as justified by the
+radial argument.
+
+For each consecutive child chain $Q_0,\ldots,Q_g$ in the retained
+list, the auxiliary \texttt{caparc} flag imposes obtuseness at every
+retained interior site relative to its two ends. In the original
+polygon, ray inclusion then gives an obtuse middle angle on any
+ordered subtriple of the same arc whose middle site is retained.
+This allows the omitted vertex as an endpoint of such a subtriple.
+
+To see the rank bounds explicitly, restore the deleted label $d$ in
+this chain if present. For $i<j$ in the restored list put
+\[
+ L=j-i-\boldsymbol1_{\{d\text{ is strictly between positions }i,j\}}.
+\]
+At either end the distance to the other is at least rank $L$ by
+the strictly increasing list omitting $d$ only at intermediate
+positions. When the target is retained, each retained site beyond
+it on the same arm contributes a distinct larger value, giving the
+upper bound $k$ minus their number. This also holds when the pin
+itself is $d$. If $d$ is absent from the open subinterval, the
+unmodified subarc has a strict record in both directions.
+These bounds use all the retained target distances inside the
+original row budgets.
+
+\section{Height tests and increasing sequences}\label{app:collars}
+\subsection{Comparison with an earlier prefix}
+Let $U,V,W$ be three vertices of a strictly convex polygon, forming an
+acute triangle whose circumdisk contains the polygon. We use $UV$ for a
+length and $[U,V]$ for the polygonal arc avoiding $W$.
+Put $\alpha=\angle VUW$, $\beta=\angle UVW$, $\gamma=\angle UWV$,
+and let $h_U$ denote the distance from $U$ to the line $VW$, with
+cyclic analogues. In particular
+\[
+ h_U=UV\sin\beta,\qquad h_V=UV\sin\alpha .
+\]
+A vertex $x$ is called high at $V$ if $Vx>h_V$.
+This is automatic for every vertex of $[U,W]$, including the endpoints.
+The rank-comparison version used below requires only
+$Vx\ge Vy$ for some $y\in[U,W]$. Such a comparison implies the
+altitude inequality, while the converse need not hold.
+
+Every ordered triple $x,y,z$ on $[U,V]$
+has $\angle xyz\ge\pi-\gamma>\pi/2$. Indeed the chain lies in the
+closed minor cap of $UV$, since it is in the circumdisk and on the
+opposite side of $UV$ from $W$. This gives the estimate at $y$ with
+endpoints $U,V$, and ray inclusion proves the general case. Thus
+distances strictly increase from either end of every subchain.
+
+\begin{lemma}\label{lem:small}
+Suppose $x\in (U,V)$ is high at $V$.
+Then $Ux<h_U$. If $\alpha\ge\gamma$, then
+\[
+ \frac{Ux}{h_U}<
+ \frac{1}{2\sin\alpha(\sqrt{1+\sin^2\alpha}+\sin\alpha)}
+ <\frac{\sqrt3-1}{2}.
+\]
+If $\alpha\ge\max(\beta,\gamma)$, then
+\[
+ \frac{Ux}{h_U}<\tau:=\frac{\sqrt{21}-3}{6}<\frac13,
+ \qquad
+ Ux<h_U\cos\beta .
+\]
+\end{lemma}
+\begin{proof}
+Put $s=Ux/UV$, $t=Vx/UV$.
+The cap angle gives $s^2+t^2+2st\cos\gamma\le1$,
+and $t>\sin\alpha$. Thus $s<\cos\alpha<\sin\beta$, the latter
+by acuteness at $W$. Completing a square and rationalizing gives
+\[
+ s<\frac{\cos^2\alpha}
+ {\sqrt{\cos^2\alpha+\sin^2\alpha\cos^2\gamma}
+ +\sin\alpha\cos\gamma}.
+\]
+For $\alpha\ge\gamma$, one has $\alpha>\pi/4$ and
+$\beta\ge\pi-2\alpha$. Bound $\cos\gamma$ below by $\cos\alpha$
+and $\sin\beta$ below by $2\sin\alpha\cos\alpha$ to obtain the
+first displayed bound. The right side decreases with $\alpha$.
+Its values at $\pi/4,\pi/3$ are $(\sqrt3-1)/2,\tau$,
+respectively. In the largest-angle case $\alpha\ge\pi/3$,
+which proves the $\tau$ estimate. If $\beta\le\pi/3$, this also
+proves $Ux<h_U\cos\beta$. Otherwise the rationalized bound yields
+\[
+ \frac{Ux}{h_U\cos\beta}<
+ \frac{\cos^2\alpha}
+ {2\sin\alpha\sin\beta\cos\beta\cos\gamma}
+ \le\frac{1}{2\sin\alpha\sin\beta}<1
+\]
+since both $\beta,\gamma\le\alpha$.
+\end{proof}
+
+\begin{lemma}[Strict comparison with the entire earlier prefix]\label{lem:record}
+Suppose $z\in[U,W]$ with $Uz\ge h_U$, and take an arbitrary plane
+point $p$ such that
+\[
+ Up<h_U\min(1/2,\cos\beta).
+\]
+For every $y$ earlier than $z$ along $[U,W]$ one has $py<pz$.
+\end{lemma}
+\begin{proof}
+For $v=z-y$, the cap angle gives $(y-U)\cdot v\ge Uy\,|v|\cos\beta$.
+This holds also for $y=U$. Thus
+\[
+ pz^2-py^2\ge |v|\bigl(|v|+2Uy\cos\beta-2Up\bigr).
+\]
+Now $|v|+Uy\ge Uz\ge h_U$, so the bracket is strictly positive.
+\end{proof}
+
+\begin{theorem}\label{thm:relay}
+Assume $\alpha\ge\max(\beta,\gamma)$.
+Let $x\in(U,V)$ be high at $V$ and $z\in[U,W]$ high at $U$.
+At every pin $p$ of the arc from $x$ to $U$ the target $z$ is a
+strict record in the direction through $U$. This means that $pz$
+is strictly longer than every distance at $p$ to an intermediate
+vertex from $p$ to $z$ through $U$.
+Moreover the comparison in Lemma~\ref{lem:record} holds for every
+plane point $p$ with $Up\le Ux$.
+\end{theorem}
+\begin{proof}
+Combine Lemmas~\ref{lem:small} and~\ref{lem:record}.
+At a vertex $p$ of the indicated arc, $Up\le Ux$ by cap monotonicity.
+The intervening points from $p$ to $U$ are all closer to $p$ than
+$U$ itself. For $p=U$ use cap monotonicity directly.
+\end{proof}
+
+\begin{corollary}\label{cor:block}
+Keep the largest-angle hypothesis.
+Let $N$ consist of $U$ and all sites no farther from $U$ than some
+$x\in(U,V)$ high at $V$ or some $x\in(U,W)$ high at $W$.
+Then $N$ is a consecutive block.
+For every $p,q\in N$ and every $z$ with $Uz\ge h_U$ we have $pq<pz$.
+In particular, with $F$ the set of such $z$ and $d_p(S)$ the number
+of distinct distances to $S\setminus\{p\}$ from $p$,
+\[
+ d_p(P)\ge d_p(N)+d_p(F)\quad(p\in N).
+\]
+\end{corollary}
+\begin{proof}
+All opposite sites lie outside $N$.
+The two incident arms are strictly ordered from $U$,
+so $N$ is a block. By Lemma~\ref{lem:small},
+$pq<2\tau h_U<(1-\tau)h_U<pz$.
+\end{proof}
+
+\subsection{A complete increasing arm from an adjacent pin}\label{b:coords}
+
+Normalize the altitude at $U$ to one. Use coordinates
+\[
+ U=(0,0),\quad V=(a,1),\quad W=(-b,1),
+ \qquad a,b>0,\quad ab<1 .
+\]
+The strict product bound is acuteness at $U$.
+Coordinates are chosen by similarity, possibly including reflection.
+The circumdisk inequality is
+\[
+ r^2+t^2\le(a-b)r+(1+ab)t.
+\]
+For an internal vertex $x=(r,t)$ of $[U,V]$, and one $y=(-s,u)$ of
+$[U,W]$, we have
+\begin{gather}
+ r>at,\quad s>bu,\quad t,u<1,\quad r,s>0,\label{e:xy}\\
+ (r-a)(r+b)\le(1-t)(t-ab),\qquad
+ (s-b)(s+a)\le(1-u)(u-ab).\label{e:disk}
+\end{gather}
+The inequalities $r>at,s>bu,t,u<1$ hold by the boundary order.
+For $t\le0$, if $r\le0$ also, the right side of the disk inequality
+is nonpositive when $a\ge b$. When $a<b$, use $r>at$ to obtain
+$(a-b)r+(1+ab)t<(1+a^2)t\le0$.
+Thus $r>0$ in all cases. Interchange $a,b$ for $s>0$.
+The factorizations follow directly from the disk equation.
+Call a site with second coordinate strictly below $ab$ shallow.
+In each incident arm its shallow sites form an initial segment from $U$.
+Indeed a horizontal line of height $h$ with $0<h<1$ meets the boundary
+once on each of the two incident arms, since $U$ and the opposite chain
+are strictly on opposite sides. It cannot contain a side of the polygon.
+If $t\le0$, then all internal vertices of $[U,W]$ have positive second
+coordinates. Otherwise the segment $xy$ would meet the vertical axis at
+height at most zero, contradicting extremality of $U$ or strict convexity.
+The same applies with the arms exchanged. Consequently the two incident
+arms admit a joint order respecting each arm and increasing by height
+across arms, breaking cross-arm ties arbitrarily. A run of negative
+heights on a single arm is kept in arm order.
+
+\begin{theorem}[Continuation or separation]\label{t:proj}
+Assume only $VW\ge UV$, equivalently $b^2+2ab\ge1$.
+For $x,y$ as above with $t\le u$ we have $xy>xU$.
+If in addition either $x$ is shallow or $s<b$, then
+$\angle xyW>\pi/2$, and $xz>xy$ at every later site $z$ on the
+arm from $y$ to $W$.
+For any $x,y$, even without $t\le u$, the remaining case
+$t\ge ab$, $s\ge b$ gives $xy>\max(xU,xV)$.
+Thus in that case $xy$ is longer than every distance from $x$
+to its entire own arm.
+\end{theorem}
+\begin{proof}
+If $t\le0$, then $u>0$ and
+$xy^2-xU^2=s^2+2rs+u^2-2tu>0$.
+For $0<t\le u$, this difference is strictly larger than
+\[
+ (1+b^2)u^2-2(1-ab)tu\ge (b^2+2ab-1)u^2\ge0 .
+\]
+For $t\le u$ the quantity
+\[
+ (y-x)\cdot(W-y)=(r+s)(b-s)+(u-t)(1-u)
+\]
+is strictly positive for $s<b$. If $s\ge b$ and $t<ab$, then
+$r<a$ by \eqref{e:disk}, and the quantity is at least
+\[
+ (a-r)(s-b)+(ab-t)(1-u)>0
+\]
+by the second inequality in \eqref{e:disk}. The angle conclusion and
+strict increase to any later target follow by ray inclusion.
+
+Finally suppose $s\ge b$ and $t\ge ab$. We have $Vy>VW\ge UV$,
+so $xy>xU$ by the diagonal inequality on $U,x,V,y$.
+For $r\ge a$,
+\[
+ xy^2-xV^2\ge(r+b)^2-(r-a)^2-(1-t)^2
+ \ge(a+b)^2-(1-t)^2>0
+\]
+because $a+b\ge\sqrt{1+a^2}$. For $r<a$ use $r>at$ to obtain
+\[
+ xy>at+b\ge b(1+a^2)\ge (1-ab)\sqrt{1+a^2}
+ \ge(1-t)\sqrt{1+a^2}>xV.
+\]
+The middle inequality follows by squaring, since $b^2+2ab\ge1$.
+Cap monotonicity on both subarms at $x$ finishes the proof.
+\end{proof}
+
+\begin{corollary}[One complete list or a separated pair of arms]\label{c:full}
+Suppose that $VW$ is a longest support side and both incident arms
+at $U$ have at least one internal vertex. If either incident arm has
+a shallow internal vertex, then one of the two polygon neighbors of
+$U$ sees a strictly increasing list beginning at $U$ and proceeding
+along the entire other arm, including its terminal contact. In particular
+that other arm has at most $k-1$ edges under the bound $d_p\le k$.
+
+The shallow condition is automatic if some internal vertex of
+$[U,V]$ is high at $V$, or if some internal vertex of $[U,W]$
+is high at $W$. In its absence both incident arms, except for $U$,
+lie at height at least $ab\ge1/3$. In that case the separation
+assertion of Theorem~\ref{t:proj} applies to the whole opposite suffix
+with $s\ge b$, at every internal pin $x$ on the first arm.
+The statement with $V,W$ interchanged holds as well.
+\end{corollary}
+\begin{proof}
+Since $VW$ is longest, $a^2+2ab,b^2+2ab\ge1$ and hence $3ab\ge1$.
+By Lemma~\ref{lem:small} a high vertex of either specified kind
+is strictly within distance $1/3$ of $U$ and therefore shallow.
+Take the first vertex in the joint order of the two open arms, say $x$.
+It is a polygon neighbor and is shallow whenever a shallow vertex exists.
+All the opposite $y$ have $u\ge t$.
+Theorem~\ref{t:proj} gives $xU<xy$ and $xy<xz$ for every later
+target $z$ on the opposite arm, including $W$. The separation statement
+uses the other alternative in the same theorem. The condition $s\ge b$
+describes a suffix ending at $W$, by intersection of the convex polygon
+with the vertical line through $W$.
+\end{proof}
+
+\subsection{An unconditional increasing list from a nearly saturated side}\label{b:budget}
+
+Assume the same longest-side hypothesis. Write the three arms as
+$U,X_1,\ldots,X_g=V$, $U,Y_1,\ldots,Y_h=W$, and the $c$-edge
+chain from $V$ to $W$. Assume $g,h\ge2$.
+Label the two arms so that $X_1$ precedes $Y_1$ in the joint order.
+Let $r$ count the internal $Y_j=(-s_j,u_j)$ with $s_j\ge b$.
+These are a suffix, and $VY_j>VW$ there. Write $q$ for the number
+of distinct $V$-distances of the suffix. Put $p=X_1$.
+
+\begin{theorem}\label{t:budget}
+Suppose $d_i(P)\le k$ at every vertex, and let $\rho$ denote the
+actual increasing rank of $VW$ at $V$. Then $q\le k-\rho\le k-c$.
+The following hold.
+\begin{enumerate}
+\item If $\rho\ge k-1$, then
+\[
+ pU<pY_1<pY_2<\cdots<pY_{h-1}.
+\]
+The list continues strictly to $pW$ when $\rho=k$, or $p$ is shallow,
+or $r=0$.
+\item If $p$ is not shallow, then
+\[
+ k\ge\max(g-1,h-r)+\max(1,\lceil r/q\rceil),
+ \qquad r\le (k-g+1)(k-\rho),
+\]
+using $0/0=0$ here. At every internal $X_i$, every distance
+to the suffix is longer than the entire own arm. In particular for
+$q=1$ the suffix is seen in strictly increasing order at every
+internal $X_i$ and
+\[
+ r+\max(i,g-i)\le k.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The cap $VW$ gives $\rho\ge c$. The first at most $h-1-r$ internal
+$Y$ sites are on the side $s_j<b$ and Theorem~\ref{t:proj} gives
+strict increase at $p$ starting at $U$, up to each of these sites and
+from each to every later site. The same holds for the entire chain if
+$p$ is shallow. For $j<\ell$ in the suffix with $VY_j=VY_\ell$,
+the diagonal inequality on $X_i,V,Y_\ell,Y_j$ gives
+$X_iY_\ell>X_iY_j$ for every internal $X_i$.
+If $\rho\ge k-1$, the whole suffix has only one level, or is empty,
+proving the first assertion.
+
+If $p$ is not shallow then no internal vertex of either arm is shallow.
+The last part of Theorem~\ref{t:proj} places every suffix distance at any
+internal $X_i$ above all its own-arm distances.
+The own-arm lower bound there is $\max(i,g-i)$. At $p$ the suffix
+together with $W$ lies strictly above both the $g-1$ own forward
+distances and the first $h-r$ terms from $U$ along the opposite arm.
+For $W$ this uses the same separation estimate with $s=b,u=1$,
+where $VW\ge UV$ suffices in the diagonal inequality.
+The $r$ suffix sites include at least $\lceil r/q\rceil$ at one
+$V$-level if $r>0$. The preceding strict increase at $p$ and the
+presence of $W$ prove the count. The bound for $r$ follows from
+$q\le k-\rho$. The argument at arbitrary $X_i$ proves the final claim.
+\end{proof}
+
+In particular, in the $20$-site cases under the nine-distance budget
+with $VW$ a longest support side of eight cap edges, there is an
+adjacent pin seeing the opposite incident arm in strict order from
+$U$ through the penultimate vertex, without a height assumption.
+Only the final step to $W$ may fail. Failure requires the separated
+case and a true eighth rank at $V$.
+
+\section{Angle inequalities for the extended formula}\label{app:six}
+For distinct vertices $q,y,z$ of a strictly convex polygon put
+\[
+ F(q,y,z)=2\pi-3\angle qyz-\angle yqz
+         =\pi-2\angle qyz+\angle qzy .
+\]
+We write $uv$ for lengths.
+
+\begin{lemma}\label{l:obstruct}
+If $q,x,y,z$ are in cyclic order with $qx\ge qy$ and $zx\le zq$,
+then $F(q,y,z)>0$.
+\end{lemma}
+\begin{proof}
+Put $\alpha=\angle xqy$ and $\beta=\angle yqz$.
+The distance comparisons and strict ray order give
+\[
+ \alpha+\beta=\angle xqz\le\angle qxz
+      <\angle qxy\le\angle xyq .
+\]
+The angle sum in $qxy$ yields $3\alpha+2\beta<\pi$.
+Also $\angle qyz<\pi-\angle xyq\le(\pi+\alpha)/2$.
+Hence $3\angle qyz+\beta<2\pi$.
+\end{proof}
+
+\begin{lemma}\label{l:double}
+For any four vertices $q,y,z,r$ in this cyclic order,
+\[
+ F(q,y,z)+F(r,z,y)
+ = (\angle qrz-\angle qzr)+(\angle yqr-\angle qyr).
+\]
+\end{lemma}
+\begin{proof}
+Put $a=\angle yqz$, $b=\angle zqr$, $c=\angle qry$ and
+$d=\angle yrz$. The sum of the quadrilateral angles at $y,z$
+is $2\pi-a-b-c-d$, so the left side is
+$2(a+d)+3(b+c)-2\pi$. The right side gives the same expression
+by the angle sums in $qzr$ and $qyr$.
+\end{proof}
+
+\begin{corollary}
+If $q,x,y,z,p,r$ occur in cyclic order and
+$qx\ge qy$, $zx\le zq$, $rp\ge rz$, $yp\le yr$,
+then $qr<\max(qz,ry)$.
+\end{corollary}
+\begin{proof}
+Both terms on the left in Lemma~\ref{l:double} are positive by Lemma~\ref{l:obstruct} and its
+reverse. A positive angle difference on the right gives either
+$qz>qr$ or $ry>qr$ by the opposite side comparison in a triangle.
+\end{proof}
+
+\paragraph{Equivalent height bound.}
+Put $y=(0,0)$, $z=(L,0)$, $q=(-u,-H)$ with $L,H>0$.
+If $u\le0$, $F(q,y,z)>0$ automatically.
+If $u>0$, write $\theta=\arctan(H/u)$ and
+$\phi=\arctan(H/(L+u))$. The condition $F(q,y,z)>0$ says
+$2\theta+\phi>\pi$.
+This requires $\theta>\pi/4$. In that range taking tangents in
+$\phi>\pi-2\theta$ gives
+\[
+ \frac{H}{L+u}>\frac{2Hu}{H^2-u^2},
+\]
+equivalently $H^2>2Lu+3u^2$, which itself implies $\theta>\pi/4$.
+
+\paragraph{A monotone distance form.}
+For the same three sites,
+\[
+ F(q,y,z)>0\quad\Longleftrightarrow\quad
+ qy^2+qz\cdot yz>qz^2 .
+\]
+Indeed $qz^2-qy^2=L(L+2u)$. If $u>0$ the last inequality
+is $qz>L+2u$, which squares to the strict height estimate above.
+If $u\le 0$ it holds because $qz>|L+u|\ge L+2u$.
+In particular a true marker at $y$ propagates to any $w$
+satisfying $qw\ge qy$ and $zw\ge zy$.
+With $y,z$ fixed the marker propagates from $q$ to every $q'$
+strictly between $z$ and $q$ on the arc avoiding $y$.
+In fact $\angle q'yz<\angle qyz$ and
+$\angle q'zy>\angle qzy$ by ray inclusion.
+Finally $F(z,y,q)\le F(q,y,z)$ if and only if $yz\le qy$,
+by direct subtraction.
+
+\paragraph{Four and five corners.}
+A convex quadrilateral has some nonacute angle. If one angle is
+acute, at least one other angle is obtuse. A strictly convex
+pentagon has at least two obtuse angles since its angle sum is $3\pi$
+and every angle is strictly below $\pi$.
+In particular for fixed $q,y,r$ in cyclic order, if some $x$ in
+$(q,y)$ gives two nonobtuse angles at $q,x$ along $r,q,x,y$,
+then every $p$ in $(y,r)$ gives an obtuse angle at $p$ or $r$
+along $y,p,r,q$. This is the auxiliary variable \texttt{pt}
+in \path{turns.py}.
+
+\section{Additional clauses in the extended formula}\label{app:extra}
+We continue Appendix~\ref{app:enc}. The same distances, supports,
+positive rank budget $k$ and cap conventions are used. In the finite
+applications $n=20$, $k=9$ and each support arm has at least two
+edges. The base input is function \texttt{make6} of
+\path{children.py}. The extra blocks of \texttt{make11} in
+\path{deletion_orders.py} are described below. We give one
+simultaneous interpretation of all auxiliary variables in any actual
+configuration. None of the arguments assumes a particular rank
+of a terminal target.
+
+\subsection{Depth comparisons}\label{d:depth}
+In \path{tilt.py}, option \texttt{depth=arcml}, take each
+ordering $U,V,W$ of the three support contacts and write the two arms
+as
+\[
+ U,X_1,\ldots,X_g=V,\qquad U,Y_1,\ldots,Y_h=W.
+\]
+Use the normalisation of Section~\ref{b:coords},
+\[
+ U=(0,0),\quad V=(a,1),\quad W=(-b,1),\quad
+ a,b>0,\quad ab<1.
+\]
+For internal sites let $x=X_i=(r,t)$ and $y=Y_j=(-s,u)$.
+The variable \texttt{shallow} is $t<ab$ at $x$, with the analogous
+definition at $y$. These are initial segments on each arm.
+Shallowness gives $r<a$ by the disk inequality, so $\angle WVx$
+is acute. Also $\angle VWy$ is acute precisely when $s<b$.
+
+The two arms admit an interleaving that respects the order within
+each arm and orders every cross-arm pair by nondecreasing height.
+This is proved before Theorem~\ref{t:proj}.
+Write $x\prec y$ for precedence in that order.
+It implies $t\le u$. In particular if $y$ is shallow then $x$ is.
+Ties may be settled by a sufficiently small common perturbation as
+in Section~\ref{s:common} below.
+The encoded precedence comparisons use one Boolean variable for
+each unordered cross-arm pair, with reversed sign for the opposite
+direction. The code imposes the stated monotonicity along either
+arm. Interchanging $V,W$ reflects the coordinates horizontally
+and uses the same interleaving.
+
+If $VW$ is at least both other side lengths, a site $x$ marked
+high at $V$ is shallow. Indeed this marking implies $Vx>h_V$,
+and Corollary~\ref{c:full} applies.
+All further comparisons in this section require only $VW\ge UV$.
+For $x\prec y$ the cited Theorem~\ref{t:proj} gives $xy>xU$.
+If in addition $x$ is shallow or $s<b$, then
+$\angle xyW>\pi/2$ and $xz>xy$ for each later site $z$ on the
+second arm, including $W$. If $x$ is not shallow and $s\ge b$,
+then $xy$ exceeds all distances from $x$ to its own arm.
+The last assertion does not require an order between $x,y$.
+
+\begin{proposition}\label{p:pad}
+Suppose $VW\ge UV$ and the padded rank of $VW$ at $V$ is at least
+$k-1$. If $x\prec y$, then $xy<xY_\ell$ for all $j<\ell<h$.
+For padded rank $k$ the conclusion includes $\ell=h$.
+Without any rank condition the latter conclusion holds for
+shallow $x$.
+\end{proposition}
+\begin{proof}
+The reasoning extends the first part of
+Theorem~\ref{t:budget} to an arbitrary
+preceding site $x$. The other side comparison $VW\ge UW$
+is unnecessary here. The case $s<b$ or $x$ shallow was proved
+above. The internal sites with $s\ge b$ form a suffix, and for
+each of them $Vy>VW$. Indeed the line through $W$ with first
+coordinate $-b$ cuts the open second arm at most once, and
+$(a+s)^2+(1-u)^2>(a+b)^2$.
+If the padded rank is at least $k-1$, at most one level can be
+strictly above $VW$. For rank $k$ there is none.
+Any two internal targets $Y_j,Y_\ell$ in the suffix therefore
+have $VY_j=VY_\ell$, and crossing on $x,V,Y_\ell,Y_j$ gives
+$xY_\ell>xY_j$. This argument uses only the order of the assigned
+ranks in $\{1,\dots,k\}$ and allows unused ranks.
+\end{proof}
+
+If $x\prec Y_1$, the distances along the list
+\[
+ X_{i-1},\ldots,X_1,U,Y_1,\ldots,Y_m
+\]
+are strictly increasing at $x$ when $m=h-1$ for padded rank at
+least $k-1$, and $m=h$ for padded rank $k$ or for shallow $x$.
+This follows from cap monotonicity, the initial inequality
+$xY_1>xU$ and Proposition~\ref{p:pad}. Thus every indicated $Y_j$
+is a strict record from $x$ on the arc through $U$, and
+\[
+ i+j\le\rank_x(Y_j)\le k-(m-j)\qquad(1\le j\le m).
+\]
+The code numbers the first $X$ with loop index zero and the first
+$Y$ in these bounds with index one.
+
+\subsection{Single and double obstructions}\label{d:obs}
+The arguments for the blocks \texttt{six} and \texttt{angular} are
+in Appendix~\ref{app:six}. We recall the exact variable interpretations.
+The \texttt{six} marker for $q,y,z$ in an indicated cyclic orientation
+is true if some $x$ between $q,y$ in that orientation satisfies
+$qx\ge qy$ and $zx\le zq$. It implies
+\[
+ F(q,y,z)=\pi-2\angle qyz+\angle qzy>0 .
+\]
+The block in \path{six.py} uses the existence implication
+where the complementary arc has room for two further sites.
+When both opposite markers occur for $q,y,z,r$ in cyclic order,
+we have $qr<\max(qz,ry)$. The block in
+\path{turns.py}, option \texttt{polygons=qpf}, adds that
+same conclusion when just $F(q,y,z),F(r,z,y)>0$.
+The marker $F>0$ is true at a nonobtuse angle $\angle qyz$,
+propagates upon moving $q$ one step toward $z$ away from $y$,
+and propagates from $y$ to any $w$ with $qw\ge qy$ and
+$zw\ge zy$. These follow from the angle and distance formulas in
+Appendix~\ref{app:six}. Its last paragraph proves the remaining
+quadrilateral and pentagon clauses, including the definition of
+the \texttt{pt} marker.
+
+\subsection{The omitted site as an observer}\label{d:observer}
+Let the original supporting triple be $T$, with center $O$.
+For each $d\in T$ denote by $S_d$ the chosen triple for the set
+with $d$ omitted, with center $O_d$. Such simultaneous triples
+are provided in Appendix~\ref{app:enc}. The block
+\texttt{radial-deletions} uses option \texttt{deleted=rd}.
+The flag \texttt{dc} for $d,x$ means $x\in S_d$, and
+\texttt{dw} means $T\setminus\{d\}\subset S_d$.
+Choose just the one selector corresponding to $S_d$ for each $d$.
+
+\begin{lemma}\label{l:pin}
+Every $x\in S_d$ is a strict record in at least one direction
+from $d$ in the full original polygon.
+\end{lemma}
+\begin{proof}
+The center $O_d$ is interior to the original polygon. In the
+angular order around $O_d$ choose the direction from $d$ to $x$
+spanning at most a half-turn. Any intervening $y$ would satisfy
+$O_dy>O_dx$ if $dy\ge dx$, by the radial comparison in
+Appendix~\ref{app:enc}. The sites $x,y$ are retained and $x$ is a
+contact, so this is impossible. No bound on $O_dd$ is needed.
+\end{proof}
+
+For each $d$ order the radii $O_dx$ with ties broken as specified
+below. The comparison \texttt{dm} orders the larger first.
+In particular $d$ precedes every other point and the three
+selected child contacts precede all other retained points.
+The flag \texttt{dt} records the forward angular half-turn about
+$O_d$ in the same convention as the original \texttt{toward}.
+Each consecutive pair of $S_d$ lies in this forward relation.
+The transitivity and initial angular segment conditions are
+the same as at the original center. The radial comparison also
+works for every triple $p,x,y$ of the full polygon, since $O_d$
+is internal. Thus $px\ge py$ and $y$ in the first half-turn from
+$p$ with $x$ intervening give $O_dx>O_dy$. If $y\in S_d$ and
+$x\ne d$ this forces $py>px$ without using the radius order.
+The reverse direction is analogous.
+
+\subsection{A common perturbation and the shift of a center}\label{s:common}
+Use the generic sequence from the simultaneous deletion argument
+in Appendix~\ref{app:enc}. Take a subsequence on which all selected
+labels, radial order choices, angular order choices, and joint
+height orders are fixed. These are finitely many choices.
+In the generic members the only original contacts are the three in $T$
+and the deletion disks have only the indicated contacts.
+In particular $d$ lies strictly outside its deletion disk.
+Arbitrary tie breaking among equal largest radii of the retained
+contacts and among any remaining ties gives the required strict
+orders. For angular antipodes choose one direction of the pair.
+The limits respect every strict comparison of the original
+configuration. The radial descent implications in the preceding
+section hold at the limit itself, including any antipodal case.
+The same choices define the original \texttt{more} and
+\texttt{toward} variables of Appendix~\ref{app:enc}.
+
+Suppose now that $U=d$, and call the next two original contacts
+$V,W$ in positive cyclic order. Suppose both are retained contacts
+of $S_d$. Use the same coordinates as in Section~\ref{d:depth}, with this
+positive orientation. For each generic member the center moves by
+\[
+ O=( (a-b)/2,(1+ab)/2),\qquad O_d=O+(0,\delta),\qquad\delta>0.
+\]
+Indeed both lie on the perpendicular bisector of $VW$ and the
+deletion radius is strictly smaller. The third child contact is
+on an incident arm at $U$, by the opposite-cap restriction in
+Appendix~\ref{app:enc}, so the new center is below the line $VW$.
+In the limiting polygon $\delta$ is allowed to vanish.
+
+Write $t_x$ for the second coordinate of a site.
+For generic members
+\[
+ O_dx^2-O_dy^2=Ox^2-Oy^2+2\delta(t_y-t_x).
+\]
+Consequently if $t_x<t_y$ and $x$ has higher radius order at $O$,
+it also has higher radius order at $O_d$. In the following cases
+the strict height comparison holds generically or is stable because
+it holds at the limit.
+\begin{itemize}
+\item If $x,y$ are on opposite incident open arms, use the common
+interleaving chosen in the generic sequence. The two heights may
+be made distinct in every generic member by an arbitrarily small
+further perturbation. The excluded equations are parallelisms of
+$xy$ and $VW$. For an internal pair the points can be moved
+independently while preserving the original support.
+\item If $x$ is earlier than $y$ on the same arm and $y$ is the
+terminal contact, $t_x<1=t_y$. This also gives strict inequality
+if $x$ is an internal site on either arm and $y$ is internal on
+the opposite $VW$ cap, since then $t_y>1$.
+\item On a single arm, if the later site $y$ is not shallow,
+$t_y\ge ab>0$. A horizontal line of height strictly between zero
+and one meets this arm only once, so $t_x<t_y$.
+The same reasoning works if that arm has weakly smaller support
+length than the other. For example when $UV\le UW$, we have
+$a\le b$ so $r>0$ and the disk inequality
+$r^2+t^2\le(a-b)r+(1+ab)t$ force $t>0$ at each internal site
+on $[U,V]$.
+\end{itemize}
+For opposite internal sites $x\prec y$ with $y\in S_d$,
+the case $x$ preceding $y$ also in the original radius order is
+therefore impossible. Indeed $V,W,y$ exhaust the three contacts
+of $S_d$, so $x$ has strictly smaller radius in the generic
+deletion disk.
+
+For $x$ on the first arm after $U$ and $y$ on the other, including
+their terminal contacts, their first coordinates satisfy
+$x_1>0>y_1$. Hence
+\[
+ \det(x-O_d,y-O_d)=\det(x-O,y-O)+\delta(y_1-x_1).
+\]
+If $y$ is in the first angular half-turn from $x$ about $O_d$,
+the determinant on the left is nonnegative in the chosen generic
+members, so that on the right before the correction is strictly
+positive. This proves the implication to the original angular
+half-turn variable. All these uses of the generic sequence choose
+orders only. The rank and angle comparisons of the polygon remain
+those of the unperturbed sites.
+
+\subsection{Length cutoffs}\label{d:cutoffs}
+The last block \texttt{pivots} uses option \texttt{physical=s} of
+\path{physical_order.py}. For each of the three actual
+support lengths $L$, assign two flags at every edge $ij$ according
+as $ij>L$ and $ij<L$. When the edges share a vertex with the
+support edge, the code reuses that vertex's ordinary comparison.
+The two flags are disjoint. If $ij\le i\ell$, then $ij>L$
+implies $i\ell>L$ and $i\ell<L$ implies $ij<L$.
+If $ij>i\ell$, then $i\ell<L$ or $ij>L$. These direct comparisons
+require no relation between rank numbers at different pins.
+
+\medskip
+\noindent{\small\textit{Research disclosure.}
+AI tools assisted with the mathematical exploration, writing and
+internal checks. This note has not undergone external peer review
+or formal verification.}
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{NPPZ}
+G.~Nivasch, J.~Pach, R.~Pinchasi and S.~Zerbib,
+\emph{The number of distinct distances from a vertex of a convex polygon},
+J. Comput. Geom. \textbf{4} (2013), 1--12.
+\href{https://doi.org/10.20382/jocg.v4i1a1}{doi:10.20382/jocg.v4i1a1}.
+
+\bibitem{D06} A. Dumitrescu, On distinct distances from a vertex of a convex polygon, Discrete Comput. Geom. \textbf{36} (2006), 503--509. \url{https://doi.org/10.1007/s00454-006-1262-y}.
+
+\bibitem{Lee}
+Paulee314, \emph{Erd\H{o}s problem \#982 for small $n$:
+a computer verification up to $n=13$}, 2026.
+\href{https://github.com/Paulee314/erdos982}{Repository and write-up}.
+\bibitem{Quantavane}
+Quantavane, \emph{Erd\H{o}s problem \#982 proved in Lean for every $n$
+up to 13}, 2026.
+\href{https://quantavane.com/achievements/theorems/erdos-problem-982-for-every-n-up-to-13/}
+{Project page}.
+
+\bibitem{Chen}
+P.~Chen, \emph{Distinct distances from a vertex of convex polygons with
+fourteen to seventeen vertices}, preprint, version 2, December 2026.
+\href{https://aixiv.online/abs/2612.02227}{aiXiv:2612.02227}.
+
+\bibitem{LRAT}
+L.~Cruz-Filipe, M.~J.~H.~Heule, W.~A.~Hunt Jr., M.~Kaufmann and
+P.~Schneider-Kamp, \emph{Efficient certified RAT verification}.
+\href{https://arxiv.org/abs/1612.02353}{arXiv:1612.02353}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={Pinned distances with rational length ratios},
+  pdfsubject={Erdos problem 982},pdfkeywords={pinned distances, convex polygons}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\title{\normalsize Erd\H{o}s problem 982\quad$\cdot$\quad Special cases 2\\[9pt]
+  \LARGE Pinned distances with rational length ratios}
+\author{Puniru}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+The maximum and sum questions of Erd\H{o}s and
+Fishburn~\cite{NPPZ,Fishburn} concern the vertices of a strictly
+convex polygon. The sum estimate below applies more generally.
+
+Let $P$ consist of $n\ge3$ points in the Euclidean plane with no three collinear. Write $d(p)$ for
+the number of distinct positive distances from $p$ to $P$ and
+$T=\sum_{p\in P}d(p)$. Put $N=\binom n2$. The main conclusion is
+the following.
+\begin{theorem}\label{thm:rat}
+If all ratios of positive pairwise distances in $P$ are rational
+then $T\ge N$ and some pin has at least $\lfloor n/2\rfloor$
+distinct positive distances. For even $n$ one has
+$T\ge N+\lceil n/4\rceil$. For odd $n\ge5$ in strictly convex
+position some pin has at least $(n+1)/2$ distances.
+\end{theorem}
+The rationality condition concerns lengths themselves.
+For instance, an equilateral triangle satisfies it, although
+no similarity can put its three vertices in $\Q^2$.
+Indeed, if all three were in $\Q(i)$, the map
+$z\mapsto (z-z_0)/(z_1-z_0)$ for two of them would preserve
+$\Q(i)$. With that side normalized to $[0,1]$, the imaginary
+part of the third vertex is $\pm\sqrt3/2$. Conversely a unit square
+has rational coordinates and diagonal-to-side ratio $\sqrt2$.
+
+Wu and Peng~\cite{WP} prove the stronger bound $T\ge n^2/2$
+for rational coordinates. We use their parity argument in the
+case of rational normalized coordinates. In the other case
+the square classes of the squared distances obstruct the
+existence of two perpendicular segments.
+
+\section{Counting perpendicular bisectors}
+
+For a pair of distinct targets $q,r$, let $\mu(q,r)$ be the number
+of other points equidistant from them. This is at most two by the
+no-three-collinear condition. Let $X$ count pairs with $\mu=2$ and
+$Z$ count pairs with $\mu=0$. For all positive distance layers $C$
+over all pins, including their pin in the index, write
+\[
+                      H=\sum_C\binom{|C|-1}{2}.
+\]
+The number of isosceles witnesses counted by apex and unordered
+target pair is $N+X-Z$. Since the number of repeated entries in a
+layer is $|C|-1=\binom{|C|}{2}-\binom{|C|-1}{2}$, we have
+\begin{equation}\label{eq:count}
+                       T=N-X+Z+H .
+\end{equation}
+If $n=2m$ then at each pin the contribution to $H$ is at least
+$m-d(p)$. Indeed this is automatic for $d(p)\ge m$, and otherwise
+the contribution is at least
+$\sum_{C\text{ at }p}(|C|-2)=2(m-d(p))-1\ge m-d(p)$.
+Consequently
+\begin{equation}\label{eq:even}
+                  T\ge N+n/4+(Z-X)/2\qquad(n\ \text{even}).
+\end{equation}
+
+If a pair $q,r$ contributes to $X$ then the segment joining its
+two witnesses is perpendicular to $qr$. Thus $X=0$ when there
+are no perpendicular segments. This is enough for both sum bounds
+of Theorem~\ref{thm:rat} in that case. More generally, a set with
+$d(p)<\lfloor n/2\rfloor$ at every pin must satisfy
+\[
+       X-Z\ge
+       \begin{cases}
+          3n/2& n\text{ even},\\
+          3n& n\text{ odd}.
+       \end{cases}
+\]
+In fact every pin then contributes at least $n-1-2d(p)$ to $H$,
+at least one in the even case and two in the odd case. Apply
+\eqref{eq:count} with $T\le n(\lfloor n/2\rfloor-1)$.
+
+\section{A field criterion}
+
+Use a similarity to put two points at $p_0=(0,0)$ and $p_1=(1,0)$,
+and reflect as necessary to give $p_2$ positive ordinate. Define
+\[
+ \delta_{ij}=|p_i-p_j|^2,\qquad
+ F=\Q(\delta_{ij}:i,j),\qquad L=\Q(\sqrt{\delta_{ij}}:i,j).
+\]
+Write
+\[
+ x_i=\frac{1+\delta_{0i}-\delta_{1i}}2,\qquad D=\delta_{02}-x_2^2>0 .
+\]
+Subtracting squared distances gives
+\begin{equation}\label{eq:coord}
+       p_i=(x_i,\sqrt D\,u_i),\qquad
+       u_i=\frac{\delta_{02}+\delta_{0i}-\delta_{2i}-2x_2x_i}{2D}
+                    \in F .
+\end{equation}
+Write $[a]$ for the class of $a\in F^\times$ in
+$F^\times/(F^\times)^2$. Put
+$\mathcal S=\{[\delta_{ij}]:i\ne j\}$.
+
+\begin{lemma}\label{lem:squares}
+If a target pair $e$ contributes to $X$, its class satisfies
+$[D][\delta_e]\in\mathcal S$. In particular
+\[
+      X\le\#\{e:[\delta_e]\in\mathcal S\cap [D]\mathcal S\}.
+\]
+If $\sqrt D\notin L$, or more generally
+$\mathcal S\cap [D]\mathcal S=\varnothing$, then $P$ has no
+perpendicular segments and $X=0$.
+\end{lemma}
+\begin{proof}
+For any two perpendicular segments $e,f$ take their directed
+vectors $v_e,v_f$. By \eqref{eq:coord}, their determinant belongs
+to $\sqrt D\,F$. Thus
+\[
+        \delta_e\delta_f=\det(v_e,v_f)^2\in D(F^\times)^2 .
+\]
+Each square class is its own inverse, giving the stated necessary
+class for the second segment. A pair with two witnesses has such
+a second segment. Any equality $\delta_e\delta_f=Dc^2$ with
+$c\in F^\times$ would put $\sqrt D$ in $L$ by taking square roots.
+\end{proof}
+The condition $\sqrt D\notin L$ can equivalently be detected by any
+triangle of nonzero area whose normalized area does not belong to
+$L$. All such areas belong to $\sqrt D\,F^\times$ by the determinant
+formula. Neither algebraicity nor a choice of a local place is
+needed in this lemma.
+
+\section{The odd equality case}
+
+We give the short geometric argument so that the strict conclusion
+for odd $n$ has no dependence on a finite search.
+\begin{lemma}\label{lem:odd}
+Suppose $P$ is strictly convex, $n=2m+1$, and $X=0$.
+If every $d(p)\le m$ then $P$ is regular.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:count} we have $T\ge N=nm$. Equality forces
+$H=0$ and $d(p)=m$ at every pin, so all positive layers have
+exactly two members.
+
+Let $C$ consist of the endpoints of all diameters of $P$, and write
+$h=|C|$. Every vertex of $C$ belongs to exactly two diameters.
+Two diameters with disjoint endpoints must cross, since in a
+strictly convex quadrilateral the sum of the diagonals exceeds
+each sum of opposite sides, by splitting at the crossing.
+List $C$ in counterclockwise order as $v_i$ with indices lifted
+periodically. Write $l_i<r_i$ for the two diameter-neighbour
+indices between $i$ and $i+h$. Crossing implies $r_i\le l_{i+1}$.
+Since $r_i-l_i\ge1$ and $l_{i+h}=l_i+h$, these inequalities
+are equalities. The offsets are consequently $k,k+1$ independent
+of $i$, and symmetry gives $h=2k+1$.
+
+For successive vertices $u=v_j,v=v_{j+1}$ of $C$ set
+$w=v_{j+k+1}$. A point $y$ in their intervening open gap has
+$|w-y|<|w-u|=|w-v|$. For any $x\in P$ one has
+\begin{equation}\label{eq:gap}
+                    |x-y|<\max(|x-u|,|x-v|).
+\end{equation}
+For $x=w$ this has just been noted. Otherwise, from $w$ all
+other rays are in an open semicircle and the ray to $y$ lies
+strictly between those to $u,v$. Its point on the circle through
+$u,v$ centred at $w$ satisfies the strict inequality by the
+cosine rule. The ray also meets the open chord $uv$ before $y$,
+where the strict inequality follows by strict convexity of squared
+distance along that chord. Convexity between the two ray points
+gives \eqref{eq:gap}. Thus a gap vertex is never farthest.
+
+If $x$ were in the gap from $v_i$ to $v_{i+1}$, its unique farthest
+point would be $v_{i+k+1}$. Indeed for every $z$ in $C$ from
+$v_{i+1}$ up to but excluding $v_{i+k+1}$, the diagonal inequality
+in the order $v_i,x,z,v_{i+k+1}$ gives
+$|x-v_{i+k+1}|>|x-z|$, since $v_i v_{i+k+1}$ is a diameter.
+The reflected argument handles the other side, and \eqref{eq:gap}
+excludes all points in gaps. Uniqueness contradicts the double
+layer condition. Hence $C=P$.
+
+Now each of the two arms of $m$ targets issuing from $v_i$ is
+strictly increasing in distance. For example successive targets
+$v_{i+j},v_{i+j+1}$ on the forward arm, $1\le j<m$, have a common
+diameter neighbour $v_{i+j+m+1}$. Use the crossing inequality
+on these three vertices and $v_i$ to obtain the strict order.
+The two increasing lists must coincide term by term because all
+layers are double. All sides are therefore equal. For $m\ge2$
+the two-step chord lengths are also equal, since shifting by two
+indices generates the odd cycle. The cosine rule gives equal
+interior angles and hence regularity. The triangle case follows
+from equality of the sides alone.
+\end{proof}
+
+\section{Rational ratios}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rat}]
+Here $F=L=\Q$. If $\sqrt D$ is irrational,
+Lemma~\ref{lem:squares} and \eqref{eq:count}--\eqref{eq:even}
+give the required sum bounds. If $\sqrt D$ is rational, the
+normalized coordinates are all rational by \eqref{eq:coord}.
+Here we give the parity and counting argument of Wu and
+Peng~\cite{WP}, so that the numerical estimate can be checked
+directly.
+
+Any subset of at least two points with rational coordinates
+can be translated and scaled to have integer coordinates with a point at the
+origin. As long as all coordinate sums are even, apply
+$(x,y)\mapsto((x+y)/2,(y-x)/2)$. Each squared distance is
+halved and remains integral, so this iteration stops. The two
+parities of coordinate sum now both occur and cannot be tied
+at any pin, by reduction of squared distances modulo two.
+Write $A,B$ for the resulting classes with sizes $a\ge b$,
+$a+b=n$. For $n=2$ the sum bound $T\ge n^2/2$ holds directly.
+Otherwise $a\ge2$, and induction gives
+$U=\sum_{p\in A}d_A(p)\ge a^2/2$, where $d_S(p)$ counts distinct positive
+distances from $p$ to targets in $S$. For targets in $B$ the sum of
+$d_B(p)$ over all pins is at least $ab$, since at most
+$b(b-1)$ repetitions are possible by the two-witness quota.
+
+For targets in $A$, that quota allows at most $a(a-1)$ isosceles
+witnesses over all pins. Pins in $A$ already account for at least
+$a(a-1)-U$. Thus the layers of sizes $k$ from pins of $B$ to
+targets in $A$ satisfy $\sum k=ab$, $\sum k^2\le ab+2U$.
+The number of these layers is at least $(ab)^2/(ab+2U)$ by
+Cauchy--Schwarz. Adding all counts, with no merging across the
+partition, yields
+\[
+         T\ge ab+U+\frac{(ab)^2}{ab+2U}
+              \ge ab+\frac{a^2}{2}+\frac{ab^2}{n}\ge\frac{n^2}{2}.
+\]
+The middle inequality follows since the derivative of the
+$U$-dependent expression is at least $1-2(b/n)^2\ge1/2$ for
+$U\ge a^2/2$. The last difference is $b^2(a-b)/(2n)$.
+This proves the half-average bound in the rational-coordinate
+case and both claimed sum bounds.
+
+For odd $n$ the latter case already gives the stronger maximum.
+In the irrational-height case Lemma~\ref{lem:odd} would force
+regularity if all pinned counts were at most $(n-1)/2$.
+For $n\ge5$ a regular $n$-gon has the two-step to one-step
+length ratio $2\cos(\pi/n)$, strictly between one and two.
+This number is an algebraic integer as the sum of a root of
+unity and its inverse. A rational algebraic integer is integral,
+so this ratio cannot be rational.
+\end{proof}
+
+\medskip
+\noindent{\small\textit{Research disclosure.}
+AI tools assisted with the mathematical exploration, writing and
+internal checks. This note has not undergone external peer review
+or formal verification.}
+
+\begin{thebibliography}{99}
+\bibitem{Fishburn}
+P.~Fishburn, \emph{Distances in convex polygons},
+in \emph{The Mathematics of Paul Erd\H{o}s I}, Springer, 2013,
+483--492. \href{https://doi.org/10.1007/978-1-4614-7258-2_30}{Chapter 30}.
+
+\bibitem{NPPZ}
+G.~Nivasch, J.~Pach, R.~Pinchasi and S.~Zerbib,
+\emph{The number of distinct distances from a vertex of a convex polygon},
+J. Comput. Geom. \textbf{4} (2013), 1--12.
+\href{https://doi.org/10.20382/jocg.v4i1a1}{doi:10.20382/jocg.v4i1a1}.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng, \emph{Average pinned distances in the rational plane},
+preprint, 2026.
+\href{https://hexagonmath.org/pdf/2612.00264v1}{Hexagon 2612.00264v1}.
+\end{thebibliography}
+\end{document}

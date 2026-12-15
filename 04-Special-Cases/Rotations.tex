@@ -1,0 +1,682 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={Pinned distances under exact and approximate rotational symmetry},
+  pdfsubject={Erdos problem 982},pdfkeywords={pinned distances, convex polygons}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\title{\normalsize Erd\H{o}s problem 982\quad$\cdot$\quad Special cases 3\\[9pt]
+  \LARGE Pinned distances under exact and approximate\\rotational symmetry}
+\author{Puniru}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a strictly convex set of $n$ points, an average overlap of
+at least $49999/50000$ of the points with the powers of a
+rotation of order $k\ge2003$ forces a vertex with at least
+$\lfloor n/2\rfloor$ distances. Under exact invariance it
+suffices that $k\ge1043$. We determine the equality cases.
+There is no restriction on the number of orbits.
+\end{abstract}
+
+The pinned-distance question of Erd\H{o}s~\cite{NPPZ} asks for
+this bound without any symmetry hypothesis. Here the rotation
+allows us to replace the given set by a union of complete orbits
+with a controlled number of changes. Ordered distance lists then
+restrict the number of radii.
+\section{The two hypotheses}
+Write $b(P)$ for the largest number of distinct positive distances from
+a point of $P$ to $P$. A template of order $h$ consists of a regular
+$h$-gon or of two concentric regular $h$-gons with different radii
+and angular offset $\pi/h$. All polygons here have only extreme
+vertices. For a rotation $R$ of order $k$, define
+\[
+ \rho(P,R)=\frac1k\sum_{j=0}^{k-1}|P\setminus R^jP|.
+\]
+
+\begin{theorem}\label{thm}
+Let $P$ be the set of $n\ge3$ vertices of a strictly convex polygon.
+Suppose a rotation $R$ of order $k$ satisfies one of
+\[
+ \text{(i)}\quad k\ge1043,\quad RP=P,
+ \qquad
+ \text{(ii)}\quad k\ge2003,\quad \rho(P,R)\le n/50000 .
+\]
+Then $b(P)\ge\lfloor n/2\rfloor$. Equality is possible precisely
+for the following sets satisfying the hypotheses.
+\begin{enumerate}
+\item A template.
+\item A regular polygon of odd order with one vertex deleted, or
+with one vertex added on a ray halfway between two consecutive
+vertex rays.
+\end{enumerate}
+The second case can occur only under (ii). A sufficient single-step
+condition for (ii), at $k\ge2003$, is
+$|P\setminus RP|\le n/(12500k)$.
+\end{theorem}
+
+The single-step assertion follows by the triangle inequality for
+half symmetric difference, since $\sum_j\min(j,k-j)\le k^2/4$.
+We first pass to an invariant set. For each noncentral rotation
+orbit with $m$ of its $k$ positions occupied, fill it if
+$m>3k/4$, and discard it otherwise. Retain the centre if present
+for now. Completing the process gives $C$ with
+\[
+ D=|P\mathbin{\triangle}C|\le 4\rho(P,R).
+\]
+Indeed the orbit contributes $m(1-m/k)$ to $\rho(P,R)$, and the
+edit cost is at most four times this. Every set of at most four
+members of $C$ can be rotated simultaneously into $P$ by a power
+of $R$, by the strict density threshold. Hence no three are
+collinear and no member is inside a triangle of other members.
+By triangulating the hull, every point of $C$ is extreme.
+Since $D<n/10000$ under (ii), and $C=P$ under (i), $C$ has at
+least three points. Its centre of rotation is interior by averaging.
+In particular the centre was absent. Write
+\[
+ |C|=kt,\qquad D\le kt/10000 .
+\]
+The last inequality follows from $D\le n/12500$ and $kt\ge n-D$.
+Under (i), $D=0$.
+
+Assume for the rest of the proof that $b(P)\le\lfloor n/2\rfloor$.
+Each pin of $C$ can be rotated into $P$ by a power preserving $C$.
+Adding the missing targets then gives
+\[
+                    b(C)\le b(P)+|C\setminus P|
+                             \le(kt+D)/2.                       \tag{1}
+\]
+We will obtain a template $V$ of order $h$ such that
+$|P\mathbin{\triangle}V|\le h/20$. For clarity we include the
+finite comparison for this range in Section~\ref{sec:finite}.
+
+\section{Ordering and missing reflections}
+Set $\delta=\pi/k$, $c=\cos\delta$, $L=\lfloor(k-2)/2\rfloor$,
+and $r=k-2L\in\{2,3\}$. We may choose $R$ to be rotation through
+$2\delta$ for the analysis of $C$. Put the origin at its centre and
+normalize the largest radius to one. A full largest orbit gives
+inradius at least $c$. Each half-open angular period of width
+$2\delta$ contains $t$ rays of $C$.
+
+For a vertex $p=a>0$ and boundary radius $b(\theta)$ of $C$,
+\[
+ \frac{b(\theta)}a\le\frac{\cos(\delta-\theta)}c
+             \qquad(0\le\theta\le2\delta).                      \tag{2}
+\]
+Indeed the chord through the boundary point and its rotate by
+$-2\delta$ meets the ray of $p$ at radius $b(\theta)c/\cos(\delta-\theta)$.
+For an open edge with normal angle $\theta+\beta$ we have
+$|\beta|\le\delta$, and $b'=-b\tan\beta$ by the support equation.
+Differentiating the squared distance to $p$ gives, after division
+by $2b$,
+\[
+ a\sin\theta-(b-a\cos\theta)\tan\beta .
+\]
+If $b<a\cos\theta$, support at $p$ forces $\beta>0$ on
+$0<\theta<\pi$. Otherwise positivity follows when
+$\sin(\theta+\delta)>(b/a)\sin\delta$. Up to angular displacement
+$\delta$ use (2) and the identity
+\[
+ c\sin(\theta+\delta)-\cos(\delta-\theta)\sin\delta
+ =\sin\theta\cos(2\delta).
+\]
+From $\delta$ through $\pi-3\delta$ use
+$\sin(2\delta)>\tan\delta$. For even $k$ we can continue up to
+$\theta_0=\pi-2\delta$. Indeed at $\theta=\theta_0-\epsilon$,
+$0<\epsilon\le\delta$, periodicity gives $b(\theta)=b(-\epsilon)$,
+so (2) in the reverse direction and the same identity apply.
+This proves strict increase up to $\theta_0=2L\delta$ for both
+parities, by continuity at the finitely many edge endpoints.
+
+For larger angles up to $\pi$ the hull of the orbit of $p$
+gives a radial lower bound on the distance since $\cos\theta_0<c$.
+On the chord from $u=e^{i\theta_0}$ to $v=e^{i(\theta_0+2\delta)}$,
+the distance from $1$ increases strictly, since
+$(u-1)\cdot(v-u)$ equals $2\sin^2\delta(2c-1)>0$ for odd $k$
+and zero for even $k$. In the odd case the last chord has distance
+at least $1+c$ from $1$, and
+$(1+c)^2-|u-1|^2=(1-c^2)(8c-1)>0$.
+The same order proof works on the other side of the pin.
+
+Thus the lists from either side of a pin through $L$ periods each
+have $Lt$ entries, strictly increasing. Positions marking period ends
+match, so other matches occur in corresponding open sectors.
+If $B_p$ entries in one list fail to match, the two lists give
+$Lt+B_p$ lengths. The remaining $rt-1$ targets, called the tail,
+give entirely new lengths. Hence
+\[
+                    B_p\le (rt+D)/2-1 .                        \tag{3}
+\]
+For a pin $p$, let $s_p$ be the number of forward targets in the
+first period without their radial reflection across $Op$ in $C$.
+The endpoint is always reflected. Whenever a reflection is present
+it gives the unique reverse match by ordering.
+
+\subsection{Short periods}
+If $t\le200$ then $s_p=0$ at all pins. To see this, compare
+a forward point $q$ and a reflected backward point $z$ in the
+first open sector, both with arguments in $(0,2\delta)$.
+If $q\ne z$, matches in sectors $j<j'<L$, numbered from zero,
+would put the midpoint on the line through $R^{-j}p,R^{-j'}p$,
+with normal angle $-(j+j')\delta$ and support value $a\cos d$,
+where $d=(j'-j)\delta$. But both projections are strictly smaller.
+For a positive projection of a point at angle $\phi$, use (2) and
+\[
+ \cos(d+\phi)\cos(\delta-\phi)-c\cos d
+ =-\sin(d-\delta+\phi)\sin\phi<0.
+\]
+Here $(j+j')\delta+\phi<\pi$ and $(j+j')\delta\ge d$.
+An unreflected forward point would therefore miss at least
+$L-(t-1)$ matches. This contradicts (3), since $L\ge520$ and
+$D\le(2L+3)t/10000$.
+
+If all $s_p=0$, then $C$ is a template. Indeed turn the angles
+into a set $X\subset\T=\R/\mathbb Z$ by dividing by $2\delta$
+and reducing modulo one. Each of its $t$ directions has one radius
+label. Shift one direction to zero. Reflection at every direction
+preserves the labelled set, so all translations by the subgroup
+generated by $\{2x:x\in X\}$ do too. This subgroup is finite and
+$X$ lies in its doubled preimage, consisting of two cosets. Each
+occupied coset carries a single label, giving a template on lifting.
+If the two labels coincide then this is a single regular polygon.
+The order is at least $kt/2$, so the claimed edit range holds here.
+
+\section{Repeated windows}
+We need only $t>200$. Write $p_i$ in positive order on $C$,
+$p_{i+t}=Rp_i$, $p_{i+kt}=p_i$. For $0\le x<t$, match
+$1\le f,g\le Lt$ at pin $p_x$ when
+$|p_x-p_{x+f}|=|p_x-p_{x-g}|$. A full start means that this
+match and the next seven consecutive matches in both indices
+occur within the lists. The number $F$ of forward positions
+that fail to be full starts satisfies
+\[
+               F\le15\sum_{x=0}^{t-1}B_{p_x}+7t .               \tag{4}
+\]
+Indeed at most $2B_{p_x}+1$ joint runs form and at most
+seven matches per run are lost, in addition to the misses.
+
+For a fixed pair of residues $i=x+f$, $j=x-g$ modulo $t$ use
+$Q_l=p_{i+l}$ and $Z_l=p_{j-l}$ for $0\le l\le7$.
+Independent rotations of the two lists give
+\[
+ |Q_l-u|=|Z_l-v|,\qquad u=p_{i-f},\quad v=p_{j+g},\quad |u|=|v|.
+                                                               \tag{5}
+\]
+There are at most $2L$ occurrences. Indeed $a=(j+g-i+f)/t$
+is integral and lies in an interval of length $(2Lt-2)/t<2L$.
+For this $a$, $u$ lies on the bisector of $p_{j-at},p_i$
+and strictly within the forward boundary arc between them
+since $p_{j-at}=p_{i-f-g}$ and $0<f+g<kt$.
+Two points of that arc on the bisector would put one strictly
+inside the triangle formed by the other and the base.
+Further, $u$ determines $f$ in $[1,Lt]$, hence $x$ modulo $t$,
+then $g$ by the increasing lists. The projection to $v$ is
+injective by the same argument with $g$ first.
+
+Call a pair of residues rich when at least three occurrences exist.
+The differences of three distinct $u$'s relative to the first
+span the plane, and the corresponding differences of $v$'s do too.
+Subtracting squared equations (5) for the occurrences gives
+\[
+             (u-u')\cdot Q_l=(v-v')\cdot Z_l .
+\]
+The equality of the two radii within each occurrence removes the
+constant term. Hence $Z_l=TQ_l$ for an invertible real linear map.
+As $Q_0,Q_1$ and $Z_0,Z_1$ have opposite orientations,
+$\det T<0$. Substitution and independence of $Q_0,Q_1$ show that
+the vector $w=u-T^{\mathsf T}v$ is independent of the occurrence and
+\[
+ Q_l^{\mathsf T}(I-T^{\mathsf T}T)Q_l=2w\cdot Q_l.               \tag{6}
+\]
+For orthogonal $T$ this implies $w=0$ and $Tu=v$. Undoing the two
+rotations gives the reflection fixing the original pin and the origin.
+
+\subsection{Conic rigidity}
+Fix $i$ with at least one rich pair giving a nonorthogonal $T$.
+The row then lies on a conic
+$\mathcal C=\{q:q^{\mathsf T}S q=2w\cdot q\}$ with $S\ne0$.
+Four sites in either display and the origin have no three collinear,
+since the display spans less than a period and all sites are extreme.
+These five conditions on quadratics are independent. For each
+point, pair the other four and multiply the two line equations to
+obtain a quadratic vanishing exactly at the other four among them.
+Thus the conic is unique up to scale. It is nonsingular since a
+singular projective conic over $\mathbb C$ is a pair of lines,
+which cannot cover the five points. Equivalently one can diagonalize
+the symmetric homogenized matrix and factor a form of rank at most
+two over $\mathbb C$.
+
+For every rich pair in this row one consequently has
+$T^{\mathsf T}T=I+c_T S$, allowing $c_T=0$. Suppose two rich
+column indices have cyclic distance at most four. Rotate one
+output display by a multiple of $2\delta$ so the displays have
+four actual sites in common. This changes $T$ only by left
+multiplication by a rotation. By uniqueness of the image conic,
+$T\mathcal C=T'\mathcal C$. For $A=T^{-1}T'$ with $\det A>0$ we obtain
+\[
+ A^{\mathsf T}SA=\lambda S,\qquad A^{\mathsf T}w=\lambda w,\qquad
+ A^{\mathsf T}A-I=(c_{T'}-\lambda c_T)S,\qquad\lambda\ne0 .
+\]
+If $S$ is invertible, $A$ fixes $h=S^{-1}w$, with
+$h^{\mathsf T}S h\ne0$ by nonsingularity of the homogenized conic.
+Thus $\lambda=1$. The $S$-orthogonal line to $h$ is invariant
+and nonisotropic, so $A$ acts there by a sign, positive by
+orientation. If $S$ has rank one, write $S=\pm zz^{\mathsf T}$.
+Then $\lambda>0$ and $A$ acts on $\ker S$ by a sign by the last
+display. The covector $w$ is nonzero on $\ker S$ by nonsingularity,
+forcing that sign to be $\lambda=1$. Now $A^{\mathsf T}z=\pm z$ and
+$A^{\mathsf T}w=w$ give the positive sign again. Hence $A=I$
+in both cases. The two first outputs must coincide, contrary
+to their different residues. This proves cyclic separation at least
+five, including between two orthogonal maps in such a row.
+
+\subsection{From full starts to missing reflections}
+Let $S_*=\sum_{x=0}^{t-1}s_{p_x}$. Each forward residue occurs
+$L$ times at a given pin. Its reflected partner is present either
+at all occurrences or at none, and when present gives the unique
+match by ordering. Thus exactly $LS_*$ forward positions lack
+a radial reflection. In a row with a nonorthogonal rich pair,
+at most $2Lt/5+2t$ forward positions start full matches.
+Each row has $Lt$ forward positions, so such a row has a fraction
+at least $\sigma=3/5-2/L$ of failed starts.
+In the other rows let $N$ count nonradial full starts. Each
+residue pair contributes at most two of these by (6).
+Charging every position in the former rows to their own failed
+starts and using (4) in the latter gives
+\[
+              LS_*\le F/\sigma+N.                              \tag{7}
+\]
+For comparison, when $D=0$, the bound $N\le2t^2$
+and (3) give $S_*/t^2\le(45/2+7/t)/((3/5)L-2)+2/L<1/25$
+for $L\ge1000$, $t>160000$.
+
+To handle both hypotheses of Theorem~\ref{thm} we keep track of
+the largest radius class. Form $X\subset\T$ with radius labels by the
+same angular quotient as in Section 2. Write $a_i$ for the radius
+class sizes in $X$ and $a=\max_i a_i$. The tail contains at least
+$ra-1$ targets of this class, by period counting. A given length
+occurs at most twice on its circle, and any paired targets of equal
+radius are radial reflections. Hence
+\[
+ B_p\le(3(t-a)+1+D)/2,\qquad N\le 2(t^2-\sum_i a_i^2).
+\]
+Every target in class $i$ has at most $2a_i$ reflecting pins
+that give it a partner of its own label,
+by counting choices for its partner and preimages under doubling.
+Thus $S_*\ge t^2-2\sum_i a_i^2\ge t^2-2at$.
+In particular $N\le t^2+S_*$ and $t-a\le(t+S_*/t)/2$.
+Substituting in (4) and (7), with $z=S_*/t^2$, gives
+\[
+ z\le U(z):=\frac{(45/4)(1+z)+29/(2t)+15D/(2t)}{(3/5)L-2}
+              +\frac{1+z}{L} .
+                                                               \tag{8}
+\]
+This affine function has $U(1/25)<1/25$.
+For (i) use $D=0$, $L\ge520$, $t>200$, and for (ii)
+use $D/t\le(2L+3)/10000$, $L\ge1000$, $t>200$.
+In both bounds the positive terms decrease with $L$ after
+substitution. The slope in $z$ is at most
+$(45/4)/310+1/520<1$. This proves in all cases
+\[
+                         S_*<t^2/25.                            \tag{9}
+\]
+
+\section{One large radius class}
+Let $A\subset X$ be a largest radius class. Suppose
+$a=t-e\ge2t/3$. Every target of a smaller class contributes at least
+$t-2e$ to $S_*$. Thus $S_*\ge e(t-2e)$, and (9) gives $e<t/20$
+by concavity on $[t/20,t/3]$. If $e>0$, then (4) and (8) give
+\[
+ F\le(37e+15D/2)t,\qquad N\le4et,\qquad S_*\ge9et/10 .
+\]
+By (7) these inequalities imply $e=0$ when $D=0$. When $D>0$
+use $L\ge1000$ and $\sigma\ge299/500$ to obtain
+\[
+       (L-74)S_*<13Dt,\qquad S_*<3t^2/1000.                  \tag{10}
+\]
+Indeed $(37/\sigma+4)/(9/10)<74$ and
+$13(2L+3)/(10000(L-74))<3/1000$.
+If $e=0$, all matches are radial, so
+$Ls_p=B_p\le(1+D)/2$. This gives $s_p=0$ for $D=0$ and
+$S_*\le Dt/L<3t^2/1000$ for $D>0$.
+Thus it remains only to handle $D>0$, and then
+$e<t/300$ by (10). On the single circle of size $a$ the sum of
+defects of reflection about its own members is
+\[
+         \mathcal B=\sum_{x\in A}|A\setminus(2x-A)|
+                   \le S_*<a^2/250 .
+\]
+
+\subsection{Rounding one circle}
+We spell out an elementary rounding argument. For $v\in\T$ put
+$\Delta(v)=|A\setminus(A+v)|$. This is subadditive by the triangle
+inequality for half symmetric difference. More than $(1-64/250)a$
+members of $A$ have reflection defect at most $a/64$.
+Let $T$ be their doubled image, $K=T-T$ and
+$H=K+K+K+K$. Each $v\in H$ has $\Delta(v)\le a/8$ by composition
+of eight reflections. Summing overlaps over all translations gives
+$|H|\le8a/7$.
+
+For a nonempty finite subset $W$ of a commutative group,
+$|W-W|<3|W|/2$ implies $W-W$ is a group. Indeed, two translates
+$W-u,W-v$ with $u,v\in W$ then intersect in more than half the
+size of $W$. Thus every difference $d$ satisfies
+$|W\cap(W+d)|>|W|/2$. Two such intersections meet, proving
+closure under subtraction. If $H$ were not a subgroup, neither
+$K$ nor $K+K$ could be one, so symmetry and this argument yield
+\[
+ |H|\ge(3/2)^3|T|>(3/2)^3(1-64/250)a/2>8a/7 .
+\]
+Thus $H$ is a subgroup of order $u>(1-64/250)a/2=93a/250$.
+
+A coset of occupancy $v$ contributes $v(1-v/u)$ to the average
+of $\Delta$ over $H$. Complete each coset of occupancy $v>u/2$
+and erase the rest, at total cost $E\le a/4$ by
+$\min(v,u-v)\le2v(1-v/u)$. At least one coset survives.
+The surviving cosets in $\T/H$ are closed under $(x,y)\mapsto2x-y$.
+Otherwise every pin of a surviving $x$ misses at least $u-E$
+targets in a surviving $y$, producing
+$\mathcal B>(u/2)(u-E)>a^2/250$.
+Translate the finite surviving set to contain zero. It is invariant
+under all translations by twice the group it generates.
+That doubled group is finite because the set is finite and nonempty.
+The generated group itself is finite since doubling on $\T/H$
+has fibres of size two. It is cyclic since $\T/H$ is a circle.
+The quotient by its doubled subgroup has size at most two. Thus
+the surviving set, which contains zero and generates the group,
+is a full coset on undoing the translation. Its lift $V_0$ is one
+regular grid of directions.
+
+Let $d=|V_0\setminus A|$, $f=|A\setminus V_0|$ and $x=a-f$.
+Every hole receives the reflection of a retained target at
+least $x-2d$ retained pins, since each possible missing partner
+excludes at most two pins. Each exterior target misses at least
+$x-2f$ retained pins, since its mirror at such a pin must lie
+outside $V_0$. These two charges use disjoint targets. Thus
+\[
+ \mathcal B\ge d(x-2d)+f(x-2f)\ge E(a-3E)\ge Ea/4.
+\]
+Consequently $E<4a/250$. Lifting $V_0$ with its radius to all
+periods gives a regular polygon $V$ of order $h$ with
+$|P\mathbin{\triangle}V|\le D+k(e+E)<kt/50$ and
+$h\ge k(a-E)>9kt/10$. In particular
+$|P\mathbin{\triangle}V|\le h/20$.
+
+\section{Two prominent radius classes}
+Assume now $a<2t/3$ and let $b'$ be the size of the second
+class $B$. Then $S_*\ge(t-a)(t-2b')$ and $11t/25<b'\le t/2$.
+Put $\mu(y)=|\{x\in X:2x=y\}|$. At a target $q\in B$ the
+number of misses is $t-\sum_{s\in B}\mu(q+s)$. Put
+$l_q=\sum_{s\in B}(2-\mu(q+s))$ and $Z=\sum_{q\in B}l_q$.
+Then
+\[
+ 0\le Z<t^2/25-b'(t-2b')\le t(b'-9t/20).                       \tag{11}
+\]
+The last difference of left side minus right side is
+$2(b'-t/2)^2-t^2/100<0$. In particular $b'>9t/20$.
+
+Write $w(d)=|B\cap(B+d)|$. If $q,q+d\in B$, the union of
+$q+B,q+d+B$ has $2b'-w(d)$ points. Its weight is at most $t$.
+The sum of deficits on that union is at most $l_q+l_{q+d}$,
+so $2(2b'-w(d))\le t+l_q+l_{q+d}$. Summing gives
+\[
+                 w(d)(2b'-t/2-w(d))\le Z .
+\]
+The interval $b'/5\le w\le4b'/5$ is impossible. In fact
+$b'(t-2b')+w(2b'-t/2-w)$ is concave in $w$, and at each
+endpoint is concave in $b'$. At the four corners divided by
+$t^2$ it has values $729/10000,297/5000,1/25,1/25$,
+contradicting (11).
+
+Consequently $H=\{d:w(d)>4b'/5\}$ is a subgroup. Two of its
+elements have difference of overlap above $3b'/5$ by the
+triangle inequality for translation defects of $B$.
+Summing overlaps gives $m=|H|\le5b'/4$. For $q$ minimizing
+$l_q$ we have $l_q\le Z/b'<t/10$. Every $q'$ outside $q+H$
+has $l_{q'}>18b'/5-t-t/10>t/2$. Thus (11) puts more than
+$9t/10-b'\ge2t/5$ members in $q+H$.
+
+After shifting that coset to $H$, let $G=\{x:2x\in H\}$.
+This $2m$-grid has parities $H$ and $G\setminus H$.
+Put $B_0=B\cap H$, $A_1=A\cap(G\setminus H)$,
+$d_B=m-|B_0|$, $d_A=m-|A_1|$, $e_0=|X\setminus G|$ and
+$e=t-|B_0|-|A_1|$. A pin outside $G$ misses at least
+$2|B_0|-b'\ge3t/10$ targets of $B_0$, giving $e_0<2t/15$.
+An off-grid target can be reflected by a grid pin only to an
+off-grid target, so
+\[
+                      e_0(t-3e_0)\le S_* .
+\]
+The left side increases up to $2t/15$ and exceeds $t^2/25$
+at $e_0=t/20$. Hence $e_0<t/20$ and $m>19t/40$.
+
+For each missing image $s\in H\setminus B_0$, at least
+$t-e_0-2d_B$ grid pins send a target of $B_0$ to $s$, since
+$2x-s$ lies in $H$ for any grid pin and doubling has fibres
+of size at most two. Distinct images charge distinct targets
+at a given pin. Initially $d_B\le9t/40$ and therefore
+$d_B(19t/20-2d_B)\le S_*$ gives $d_B<t/20$ by monotonicity.
+Now $m<11t/20$ and $|A_1|\ge a-e_0-d_B>7t/20$, so
+$d_A<t/5$. The same argument applies to that parity.
+The three charges concern disjoint targets, giving
+\[
+ e\le d_A+d_B+e_0<3t/20,\qquad
+ S_*\ge\frac{17t}{20}(d_A+d_B+e_0).                            \tag{12}
+\]
+At most $2(d_A+d_B)<m$ neighbour triples for either central
+parity are spoiled. Thus on lifting with $\alpha=\pi/(km)$,
+the ordinary targets $A_1,B_0$ have radii $u,1$ in some order
+after rescaling, with $\cos\alpha<u<1$ by the chord across a
+surviving smaller-radius site.
+
+\subsection{The possibility of an off-grid pin}
+For any pin in $C$, its radius $a_p$ lies in $[c,1/c]$ after rescaling.
+On $2\delta\le\theta\le\pi-r\delta$ the squared distance
+$f_v(\theta)=a_p^2+v^2-2a_pv\cos\theta$ increases in
+$v\in[\cos\alpha,1]$. This follows from
+$\cos(2\delta)/c<c\le\cos\alpha$. Two absolute offsets here
+differing by at least $\alpha$ give distinct lengths, since
+\[
+ f_{\cos\alpha}(\theta)-f_1(\theta-\alpha)
+       =\sin\alpha\,(2a_p\sin\theta-\sin\alpha)>0 .             \tag{13}
+\]
+At least $kt-ke-6t$ ordinary targets lie in this range by counting
+the omitted arcs of widths $4\delta$ and $2r\delta$.
+At an off-grid pin no two of equal radius give the same length.
+A tie across the two radii must use opposite sides, since
+same-side offsets are separated by at least $\alpha$.
+For a positive offset $\theta$ of the outer target and negative
+offset $-\phi$ of the inner one, $\theta-\phi$ equals the sum
+of target arguments minus twice the pin argument modulo $2\pi$.
+Opposite parities thus prescribe one value modulo $2\alpha$.
+The open interval $(-\alpha,\alpha)$ contains at most one
+representative $\beta$. The length equality becomes
+\[
+             \cos\theta-u\cos(\theta-\beta)
+                          =(1-u^2)/(2a_p).
+\]
+The sinusoid is nonconstant and the interval has length less
+than a period, allowing at most two ties for this assignment,
+and at most two in the opposite assignment. Thus
+$b(C)\ge kt-ke-6t-4>(kt+D)/2$ by (12), impossible.
+All pins of $C$ are on the grid.
+
+\subsection{Closing the estimate}
+The ordinary tail now contributes at least $(rt-2-re)/2$ lengths.
+Indeed at most $re$ tail sites are exceptional and the possible
+antipode can be discarded. All other ordinary tail targets have
+grid offsets $j\alpha$ with $j<km$. Here (13) holds as well
+because $\sin(j\alpha)\ge\sin\alpha$ and $a_p\ge c>1/2$.
+The squared distance increases in target radius throughout the
+tail. Each absolute offset allows at most two targets.
+Consequently
+\[
+                        B_p\le(3e+2+D)/2.                      \tag{14}
+\]
+At an ordinary pin all matches of ordinary targets are radial
+by (13) at the grid offsets. For this pin $a_p\le1$, so the
+squared distance increases in $v\in[\cos\alpha,1]$ even at
+the smallest positive grid offset. At any other pin the same
+conclusion holds from the second sector onward by the continuous
+comparison above. Matches are always in corresponding sectors
+because period ends match.
+
+If $e>0$, (4) gives $F\le(45e+15D/2)t$.
+Starts in $N$ involving one of the $e$ exceptional residues
+among the targets number at most $4et$ by the nonrich multiplicity.
+With two ordinary targets the first sector of an exceptional pin
+can give at most $et$ more. Thus (7) and (12) imply
+\[
+  \left(\frac{17}{20}L-\frac{45}{\sigma}-5\right)
+                    (d_A+d_B+e_0)\le \frac{15}{2\sigma}D .
+\]
+The coefficient on the left is positive for $L\ge520$, excluding
+$D=0$ here. For $D>0$, using $L\ge1000$ yields
+\[
+                 d_A+d_B+e_0\le 17D/L<t/250 .                   \tag{15}
+\]
+If $e=0$, all matches are radial, so
+$Ls_p=B_p\le(2+D)/2$. For $D=0$, $s_p=0$ and we are done by
+Section 2. For $D>0$ use $S_*\le3Dt/(2L)$ and (12) to obtain
+(15) again.
+
+The completed two labelled classes give a template $V$ of order
+$h=km>19kt/40$. Hence
+\[
+ |P\mathbin{\triangle}V|\le D+k(e+d_A+d_B)
+                <kt(1/10000+2/250)< h/20.
+\]
+
+\section{The finite comparison}\label{sec:finite}
+For all templates obtained above $h\ge500$. We verify the needed
+maximum bound without a separate stability theorem. Put
+\[
+ m=|V|,\quad d=|V\setminus P|,\quad e=|P\setminus V|,\quad
+ J=d+e\le h/20 .
+\]
+In every case $V$ has extreme vertices by construction.
+Normalize its outer radius to one, write $\eta=\pi/h$,
+and let its centre be the origin. The smaller radius in the
+two-orbit case exceeds $\cos\eta$, by the adjacent chord.
+For a complete template every pin has at most $\lfloor m/2\rfloor$
+lengths, and all pins in at least one full orbit have exactly
+$\lfloor m/2\rfloor$. In the single-orbit case this is immediate.
+In the two-orbit case, for a pin of radius $a$ the target radius
+$v$ is prescribed at each absolute offset $j\eta$, $1\le j\le h$.
+The first $h-1$ lengths strictly increase by (13) with $\eta$
+in place of $\alpha$, since $a>1/2$. The lengths increase in $v$
+at every positive offset. A pin whose opposite target is in the
+larger orbit sees a further distinct length there.
+
+Suppose $J\ge1$ and put $\gamma=2(d+1)\eta\le\pi/9$.
+Surviving outer sites have gaps of width at most $\gamma$.
+Thus the origin is interior and each ray contains at most one
+point of $P$. For $q\in P\setminus V$ let $\rho=|q|$. Then
+\[
+                  \cos(\gamma/2)\le\rho<\sec\gamma .             \tag{16}
+\]
+The lower bound uses the disk inside the surviving outer hull.
+For the upper bound choose a nearest surviving outer site in
+angle, and after reflection if needed write the preceding
+surviving site, this site, and $q$ as
+$e^{-i\psi},1,\rho e^{i\theta}$ with
+$0<\psi\le\gamma$, $0<\theta\le\gamma/2$.
+Their strict positive orientation gives
+$\rho<\cos(\psi/2)/\cos(\theta+\psi/2)\le\sec\gamma$.
+
+At any surviving pin $p$ of radius $a$ where $q$ has a length
+already present in $V$, reflect the template target in $Op$ if
+necessary so it lies on the same closed side as $q$. The reflected
+point $x$ still belongs to $V$. Let $s=|x|$ and let $\theta,\phi$
+be the absolute offsets of $q,x$ from $p$. Then
+\[
+ |\cos\theta-\cos\phi|
+ \le\frac{|s-\rho|(s+\rho+2a)}{2as}<\frac32\gamma^2 .
+\]
+Indeed $a,s>99/100$, $\rho<11/10$, and
+\[
+ |s-\rho|\le\sec\gamma-\cos(\gamma/2)
+ \le \left(\frac1{2\cos\gamma}+\frac18\right)\gamma^2
+ <\frac23\gamma^2,
+\]
+using $\gamma^2<1/8$ and $\cos\gamma\ge1-\gamma^2/2$.
+By the product identity for cosine differences,
+$|\cos\theta-\cos\phi|\ge1-\cos|\theta-\phi|$, while
+$1-\cos(2\gamma)=2\sin^2\gamma>(3/2)\gamma^2$ by
+$\sin\gamma\ge\gamma-\gamma^3/6$.
+Thus $x$ lies at angular distance less than $2\gamma$ from $q$.
+The open arc of width $4\gamma$ has at most $8(d+1)$
+template sites by grid spacing. For each $x$ at most two
+surviving pins can lie on the bisector of $x,q$. This bounds
+the number of pins seeing an old length for a given $q$ by
+$16(d+1)$.
+
+At surviving pins the total loss from deleting template lengths
+is at most $2d+2\binom d2=d(d+1)$. A length surviving at no
+target after the deletion, for a given pin, was either axial and
+unique or had a pair of deleted targets. A deleted site is axial
+at most twice, and a deleted pair has at most two bisector pins.
+Each inserted point collides with old lengths at most $16(d+1)$
+times. Pairs of inserted points cost at most $2\binom e2$ more
+coincidences. Consequently the aggregate loss, measured against
+the complete-template count plus $e$ at each surviving pin, is
+nonnegative at every pin and at most
+\[
+ W=d(d+1)+16e(d+1)+e(e-1)\le(9/2)J^2+15J .
+\]
+Averaging on the surviving pins of a best orbit gives
+\[
+ b(P)\ge\lfloor m/2\rfloor+e-\frac W{h-d}
+       =\left\lfloor\frac{n+J}{2}\right\rfloor-\frac W{h-d},
+ \qquad \frac W{h-d}\le
+     J\frac{9/40+15/500}{19/20}<J/3 .
+\]
+For $J\ge2$ the increase of the floor is at least
+$\lfloor J/2\rfloor\ge J/3$, contradicting our assumption.
+For $J=1$ integrality excludes odd $n$. Thus an edited equality
+requires a single regular polygon of odd order. Deleting one
+vertex preserves the full maximum since all positive lengths
+at surviving vertices had paired targets. An inserted point
+off the half-step grid would see all $h$ old targets at distinct
+lengths. A vertex ray is occupied, so only a halfway ray can be
+used. There the new pin sees at most $(h+1)/2$ lengths by
+reflection and old pins gain at most one, as required.
+
+If $D=0$, our proof always yielded $P=V$ directly. The two
+descriptions cannot overlap here. A two-radius template with
+large $n$ has at most $\max(n/2,4)$ sites on any circle, while
+an edited odd polygon has at least $n-1$. Two concentric regular
+polygons of consecutive orders share at most one site. If the
+circles are different they share at most two. This finishes the
+proof of Theorem~\ref{thm}. \hfill$\square$
+
+\paragraph{Arithmetic.}
+The accompanying Python script \texttt{check\_rotations.py}
+checks 43 scalar comparisons using exact fractions. The
+geometric argument and the estimates for varying parameters
+are given above.
+
+\medskip
+\noindent{\small\textit{Research disclosure.}
+AI tools assisted with the mathematical exploration, writing and
+internal checks. This note has not undergone external peer review
+or formal verification.}
+
+\begin{thebibliography}{99}
+\bibitem{NPPZ}
+G.~Nivasch, J.~Pach, R.~Pinchasi and S.~Zerbib,
+\emph{The number of distinct distances from a vertex of a convex polygon},
+J. Comput. Geom. \textbf{4} (2013), 1--12.
+\href{https://doi.org/10.20382/jocg.v4i1a1}{doi:10.20382/jocg.v4i1a1}.
+\end{thebibliography}
+\end{document}

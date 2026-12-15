@@ -1,0 +1,27 @@
+# Compiler and TeX outputs
+*.aux
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.xdv
+*.pdb
+*.obj
+*.exe
+/build/
+__pycache__/
+*.py[cod]
+
+# Local execution and separately distributed certificates
+/certificates/assets/
+/certificates/scratch/
+/release-assets/
+/scratch/
+*.tar.xz
+*.brup.gz
+*.brup
+*.lrat
+*.cnf
+*.zip

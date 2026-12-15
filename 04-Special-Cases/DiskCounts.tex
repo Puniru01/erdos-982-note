@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={Pinned distances and counts in closed disks},
+  pdfsubject={Erdos problem 982},pdfkeywords={pinned distances, convex polygons}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{\normalsize Erd\H{o}s problem 982\quad$\cdot$\quad Special cases 1\\[9pt]
+  \LARGE Pinned distances and counts in closed disks}
+\author{Puniru}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+Let $P$ be a set of $n\ge3$ points in the Euclidean plane, all
+vertices of their convex hull. For a vertex $p$, let $d_p$ be the
+number of distinct positive distances from $p$ to the other
+vertices. Put
+\[
+ N_p(r)=\#(P\cap\overline B(p,r)),\qquad
+ \mathcal K=\sup_{p,q\in P,\ r\ge0}|N_p(r)-N_q(r)|.
+\]
+The two closed disks have the same radius, and each count includes
+the centre. We give a sufficient condition for the pinned-distance
+conjecture of Erd\H{o}s~\cite{NPPZ}.
+
+\begin{theorem}\label{th:disk}
+If $\mathcal K\le3$, then $\max_{p\in P}d_p\ge\lfloor n/2\rfloor$.
+\end{theorem}
+
+A distance with at least three targets has interior targets in
+boundary order. We first bound the number of times a fixed
+vertex can occur in such a position. At discrepancy three the
+count leaves a possible even configuration. Its vertices must
+alternate between two sets, and their convex hulls have
+incompatible perimeters.
+
+\section{Middle targets and farthest points}
+
+At $p$ a shell of radius $r>0$ is the set of targets at distance
+$r$, with size $m_p(r)$, possibly zero. Put
+\[
+ D=\sum_p d_p,\qquad \rho_p=\max_{q\ne p}|pq|,\qquad
+ F(p)=\{q\in P:|pq|=\rho_p\},\qquad f_p=|F(p)|.
+\]
+Call a vertex covered if it is farthest from some observer
+in $\operatorname{conv}P$, ties included. Write $H_c$ for the
+covered vertices and $M=P\setminus H_c$, $m=|M|$, for the hidden
+vertices and their number. In particular $m\le n-2$ since the
+endpoints of a diameter are covered.
+
+Order a shell along the boundary avoiding its source $p$.
+A middle target is any member other than the first and the last.
+Write $\mathcal M(p)$ for all middle targets at $p$,
+$A_y=\{p:y\in\mathcal M(p)\}$ and $h_y=|A_y|$.
+A target is active if it is middle in a nonfarthest shell at some
+source. Write $A$ for all active targets and $a=|A|$. Finally put
+\[
+ E_p=\sum_{0<r<\rho_p}(m_p(r)-2)_+,\quad
+ H_p=\#\{0<r<\rho_p:m_p(r)=1\},\quad
+ E=\sum_p E_p,\quad H=\sum_p H_p,
+\]
+where the sum is over occupied radii and $x_+=\max(x,0)$.
+
+\begin{lemma}[Geometry and counting]
+\label{lem:disk-planar-inputs}
+If $y$ is middle at $p$, then for each observer in the hull $x\ne p$ one
+of its two flanking equal-distance targets is strictly farther from
+$x$ than $y$. For fixed $y$, its complete companion sets
+$C_{p,y}=\{z\ne p,y:|pz|=|py|\}$, $p\in A_y$, are pairwise disjoint.
+Consequently $A\subseteq M$ and $E=\sum_{y\in A}h_y$.
+At each original pin the distances to $H_c$ have two strict monotone
+arms separated by the consecutive farthest plateau.
+Mutual farthest sources have disjoint middle-target sets.
+There is $J\ge0$, the nonvertex boundary tie contribution, with
+\[
+ \sum_p f_p=2n-m-J,\qquad
+ n-1-2d_p=f_p-2+E_p-H_p,
+ \qquad E=n(n-1)-2D+m+J+H.                 \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+At an extreme source all target rays lie in an angle of width less
+than $\pi$, in their convex order. The strict cosine comparison between
+two bracketing rays proves middle domination for an equal-radius shell.
+For unequal larger endpoint radii, contract them to the middle radius
+and then use convexity of distance on the contraction segments, including
+the source as competitor. In detail, if two flanking targets are
+at least as far from $p$ as $y$ and one is strictly farther, let
+$x\ne p$ be an observer in the hull. One contracted endpoint
+is strictly farther from $x$ than $y$ is. The same must then
+hold for $p$ or the corresponding uncontracted endpoint.
+At $x=p$ we have the given strict inequality. Hence $y$ cannot
+be covered. This excludes every nonincrease before the farthest
+block in the covered list and every nondecrease after it.
+For the equal-radius case the strict comparison for $x\ne p$
+also shows that an active target cannot be farthest from any
+observer, including its nonfarthest middle source. All its
+middle occurrences are therefore nonfarthest, giving the
+formula for $E$.
+
+For companion disjointness, normalize $y=(0,0)$ and a common companion
+to $(1,0)$. Two possible sources on the same half of the perpendicular
+bisector would place the nearer one inside the triangle of the farther
+one and the two endpoints. Thus two sources must be $(1/2,u),(1/2,-v)$,
+$u,v>0$. Middle position supplies other-side companions $(s,t),(s',t')$
+with $s,s'<0$. Indeed the angle at $y$ between the shared
+companion and one on the other side of $y$ is obtuse by the
+inscribed-angle theorem. The circle equations
+$s^2+t^2-s=2ut$ and $(s')^2+(t')^2-s'=-2vt'$ give $t>0>t'$. Their segment crosses
+the negative horizontal ray, placing $y$ inside their triangle with
+$(1,0)$, a contradiction.
+
+For a mutual farthest pair $(0,0),(L,0)$, all other vertices project to
+$(0,L)$. A common middle target on the upper concave chain would have
+an earlier equal-radius point from the left endpoint and a later
+equal-radius point from the right endpoint, both strictly above it.
+This contradicts concavity; reflect for the lower chain.
+
+For each target, its farthest-observer cell on the hull boundary is
+a connected closed arc, a singleton or empty: cut the boundary at that
+target and intersect the intervals selected by its linear squared-distance
+comparisons. Nonempty cells cover the boundary, with disjoint relative
+interiors. Two cells can meet only on the perpendicular
+bisector of their targets, which crosses the hull and cannot
+contain a boundary segment. If there are $u$ nondegenerate cells and $v$ singletons,
+the sum of tie multiplicity minus one over boundary transitions is $u+v$.
+The cells are nonempty precisely for the continuously covered targets,
+by extending a witnessing ray away from its target to the boundary.
+The vertex part is $\sum_p(f_p-1)$ and the nonvertex part is $J$;
+this proves the first identity in (1). Shellwise counting gives the rest.
+\end{proof}
+
+\section{Counting at a common radius}
+
+\begin{lemma}[Tail capacity and saturation]
+\label{lem:disk-tail-saturation}
+For every $x\in\operatorname{conv}P$ and $y\in P$,
+\[
+ h_y\le\#\{z:|xz|>|xy|\}
+       +\mathbf1_{x\in A_y},\qquad h_y\le \mathcal K+1.  \tag{2}
+\]
+If $\mathcal K\le r$ for an integer $r\ge0$ and $h_y=r+1$, every $p\in F(y)$ is a middle source,
+has exactly $r$ targets beyond $\rho_y$, and
+$3\le m_p(\rho_y)\le f_y\le r+1$.
+\end{lemma}
+\begin{proof}
+Every middle source other than $x$ contributes a strictly farther
+companion by domination; the complete companion sets are disjoint.
+This proves the first inequality with its exact one-source exception.
+For $p\in F(y)$, use the same actual radius $s=\rho_y$ at both pins:
+$N_y(s)=n$ implies the tail at $p$ has at most $\mathcal K$ targets.
+Saturation forces all inequalities to be equalities.
+In particular $F(y)\subseteq A_y$ and $f_y\le r+1$.
+Just below $s$, at a common radius with no intervening distance,
+the two counts are $n-f_y$ and $n-r-m_p(s)$; their difference at most
+$r$ gives $m_p(s)\le f_y$. Middle position gives $m_p(s)\ge3$.
+\end{proof}
+
+An interior member of the farthest shell at $y$ is covered from $y$
+and from no other observer, by strict middle domination. Thus such
+members belonging to different $y$ are disjoint. If $y\in A$, they
+also avoid both endpoints of any fixed global diameter. The saturation
+lemma therefore gives, for $\mathcal K\le r$ with $r$ an integer
+and $T_r=\{y\in A:h_y=r+1\}$, the bounds
+\[
+ \sum_{y\in T_r}(f_y-2)\le n-m-2,
+ \quad E\le ra+n-m-2,
+ \quad 2D\ge n(n-2)+2+2m-ra+J+H.            \tag{3}
+\]
+Indeed, $E\le ra+|T_r|$, and each member of $T_r$ has at least
+one private interior farthest target. We call a set with
+$d_p<\lfloor n/2\rfloor$ at every pin a strict counterexample.
+For $r=2$, (3) and $a\le m$ exclude every strict counterexample.
+For any $r\ge2$, use $a\le m\le n-2$ to obtain
+\[
+                 2D\ge n(n-r)+2r-2.       \tag{4}
+\]
+At odd order a strict counterexample would have $2D\le n(n-3)$.
+Taking $r=3$ excludes this possibility.
+
+\section{The only possible even configuration}
+
+\begin{lemma}[Exact even residual]
+\label{lem:disk-balanced-residual}
+If $\mathcal K\le3$, $n=2k+2$ and every $d_p\le k$, put
+$R=\min_p\rho_p$, $T=\{p:\rho_p=R\}$, $U=P\setminus T$.
+Then $n=2t$, $t$ is even, and necessarily
+\[
+ T=M=A,\quad U=H_c,\quad |T|=|U|=t,\quad
+ d_p=t-1,\quad J=H=0.
+\]
+Each $T$-row has $f=2,E_p=1$, hence one nonfarthest triple and
+otherwise nonfarthest double layers. Each $U$-row has three targets
+beyond $R$, two at $R$ (both in $T$), $f=1,E_p=2$; its two shorter
+long distances agree. The cross-contact graph is $2$-regular and the
+long graph on $U$ is $3$-regular.
+\end{lemma}
+\begin{proof}
+Write $\Delta=\sum_p(k-d_p)\ge0$. Thus (1) gives
+$E=n+m+J+H+2\Delta$. Call $T$ the core. A hidden $y\in T$
+has $F(y)\subseteq U$, since a radius-$R$ contact in $T$ would
+make $y$ farthest from that contact. We call an edge of length
+greater than $R$ long and a $T$--$U$ edge of length $R$ a
+cross-contact. Put $b=\min_{p\in T}f_p$, $q_p=\#\{z:|pz|>R\}$ and $b_p=m_p(R)$.
+For $p\in U$, common thresholds at and just below $R$ give
+$1\le q_p\le3$ and $q_p+b_p\le b+3$.
+If $y\in A\setminus T$, take $p\in F(y)$ and compare the count at
+$p$ just below $s=\rho_y$ with the full count at a core vertex.
+The number $q$ of targets beyond $s$ satisfies $q+m_p(s)\le3$.
+For $p\in A_y$ this gives $q=0$ and $h_y\le1$ by (2).
+Otherwise $h_y\le q\le2$. Equality at two forces $q=2$ and
+$m_p(s)=1$, a nonfarthest singleton at every farthest neighbour.
+Different equality targets charge different such singleton shells.
+
+Thus every active target of degree three or four is in $T$.
+For degree four, saturation gives $q_p=3$, $b_p\ge3$ at every
+contact, requiring $b\ge3$.
+
+Write $t_i=\#\{y\in A:h_y=i\}$. If $b=1$, there is no degree-four
+target and each degree-three target forces a nonfarthest singleton:
+a middle source at a farthest contact would need $q_p\ge2$
+and $b_p\ge3$, contrary to $q_p+b_p\le4$. Hence every such
+contact has $q_p=3,b_p=1$. Thus $t_3\le H$ and
+$(1)$ yields $2D\ge n(n-2)+2$, impossible. If $b\ge3$, charge each
+degree-three target to an interior farthest covered vertex and each
+degree-four target to $f_y-2$ such vertices. The only shortage is
+degree four with $f_y=3$. For these, each contact row has $q=3,b_p=3$
+with $y$ its sole middle member, so their farthest triples are disjoint.
+One endpoint of each triple supplies the extra charge; it avoids all
+private interior charges, and can avoid the diameter pair since mutual
+farthest sources cannot both have $y$ middle. Therefore
+$t_3+2t_4\le n-m-2$, contradicting the strict budget via (1).
+
+Hence $b=2$ and $t_4=0$. Divide degree-three targets into $B$ with
+$f_y=2$ and $G$ with $f_y\ge3$. The latter inject into private covered
+vertices $X$. Put $N=\bigcup_{y\in B}F(y)$; then $N\cap X=\varnothing$.
+The $B$--$N$ contact graph has left degree two and right degree at most
+two. Indeed (2) requires $q_p\ge2$. A right row with $q_p=2$ has $b_p=3$ and permits just one middle
+$B$-contact, while $q_p=3$ permits at most two contacts. Consequently
+$t_3\le|X|+|N|\le n-m$. On the other hand,
+$E=2a+t_3-t_1=n+m+J+H+2\Delta$ gives
+$2(m-a)+J+H+2\Delta+t_1\le0$.
+All terms vanish, all previous cardinality inequalities are equalities,
+and every row of $N$ has precisely two $B$-contacts, $q=3,b_p=2$.
+If $G$ were nonempty, either endpoint of its farthest shell would
+belong to $N$, yet have a radius-$R$ contact outside $B$, a contradiction.
+Thus $G=X=\varnothing$. Every core vertex has a farthest neighbour in
+$N$, whose radius-$R$ contacts all lie in $B$, so $T=B$.
+Every hidden vertex outside $T$ is active of degree two and forces a
+forbidden singleton. Hence $M=A=T$, $H_c=U=N$, with equal cardinalities.
+The farthest-incidence identity makes every $U$ farthest multiplicity
+one; the row identities give $E_T=1,E_U=2$. No nonfarthest singleton
+is allowed, so the two nonmaximum long targets agree. The two exact
+graph degrees follow; the $3$-regular graph forces $t$ even.
+\end{proof}
+
+\section{Alternating contacts}
+
+\begin{lemma}[Contact geometry and forced middle layer]
+\label{lem:disk-contact-middle}
+In the residual, label the vertices cyclically as
+$U_0,T_0,U_1,T_1,\ldots,U_{t-1},T_{t-1}$ and write $t=2h$.
+The unique farthest neighbour of $U_i$ is $U_{i+h}$, its other two
+long neighbours are $U_{i+h-1},U_{i+h+1}$, and
+$F(T_i)=\{U_{i+h},U_{i+h+1}\}$.
+Moreover the unique nonfarthest triple at $T_{i+h}$ is
+\[
+ \{U_{i-1},T_i,U_{i+2}\},\qquad
+ S_i:=|T_iT_{i+h}|=|T_{i+h}U_{i-1}|=|T_{i+h}U_{i+2}|<R. \tag{5}
+\]
+\end{lemma}
+\begin{proof}
+Consider $K_T=\bigcap_{u\in U}\overline B(u,R)$.
+It contains $\operatorname{conv}T$, so it has interior.
+The feasible portion on the defining circle about $u$ has normals
+$\nu\cdot(v-u)\ge|v-u|^2/(2R)>0$ for $v\ne u$; it is a single
+minor arc. Its two known contacts are transverse endpoints: tangency
+would place a contact on its centers' segment, violating strict convexity.
+Thus the arcs and contacts exhaust one convex Jordan boundary and form
+a single contact cycle. Indeed each contact lies on two defining circles, and each
+feasible minor arc ends at its two contacts. Every boundary point
+lies on one of the defining circles. At an interior point $u+R\nu$
+of an arc the centre $u$ uniquely minimizes $v\mapsto\nu\cdot v$
+on $U$ by the inequalities for the normals. The centres
+therefore occur in cyclic order as the outward normal rotates.
+
+Each consecutive $T$-gap is assigned one arc center. Its covered
+vertices have that center as unique farthest target: boundary farthest
+cells are connected, their transitions are exactly the simple ties at
+$T$ because $J=0$, and no other transition can occur in the gap. The two endpoints
+of the gap already have the assigned centre as a common contact.
+No second centre can be common to them, since the contact cycle
+has more than four vertices.
+At a $U$-row, the covered profile puts the two equal shorter long targets
+immediately on either side of its unique farthest target. If two sources
+had the same farthest target, they would lie on the same half of the
+perpendicular bisector of that target's two neighbours. Indeed these sources are distinct from the target and
+its two neighbours in $U$, so both are on the side of the
+neighbours' chord opposite the target. The nearer one
+would lie inside the triangle of the farther one and these neighbours.
+Hence the farthest map is injective, therefore bijective. Unique farthest
+arrows strictly increase in length unless reciprocal, so this permutation
+has only two-cycles. Every $T$-gap contains exactly one $U$ vertex.
+The resulting cyclic order is alternating and the farthest permutation
+preserves it. It is a fixed cyclic shift and a fixed-point-free involution,
+so its shift is $t/2$. This gives the asserted contacts and long neighbours.
+
+Every $U$ vertex is farthest from two different $T$ observers, so middle
+domination prohibits it from being a middle target at any source.
+For $T_i$, the two farthest observers have longer tails
+$\{U_{i-1},U_i,U_{i+1}\}$ and $\{U_i,U_{i+1},U_{i+2}\}$.
+Neither observer is a middle source, as its radius-$R$ layer has size two.
+Its three disjoint complete companion sets must each meet both tails.
+Exactly one uses the two outer elements and the other two separately
+use the two intersection elements. The outer elements are covered and
+thus are the shell endpoints. In the arc containing $T_i$ between them
+the only covered interior points are $U_i,U_{i+1}$. The strict covered
+profile places that source's farthest block in this pair. A $U$ source
+would be one of the two already excluded observers. It is therefore the
+unique $T$ source with this farthest pair, namely $T_{i+h}$.
+Its one triple gives (5); replacing $i$ by $i+h$ gives $S_i=S_{i+h}$.
+\end{proof}
+
+\section{A perimeter contradiction}
+
+\begin{lemma}[Four-point identity]
+\label{lem:disk-four-point}
+If $|ax|=|bx|=|by|=R$, $|ay|=S<R$, and
+$0<A=|ab|\le R$, $0<B=|xy|\le R$, then
+\[
+ R^2-S^2=2AB\cos\left(\arcsin\frac A{2R}
+                          +\arcsin\frac B{2R}\right)\ge AB. \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+Set $b=0$, $x=(R,0)$, $\alpha=\arcsin(A/(2R))$,
+$\gamma=\arcsin(B/(2R))$, and reflect to put
+$a=(A\sin\alpha,A\cos\alpha)$.
+Then $y=(R\cos2\gamma,\pm R\sin2\gamma)$.
+The negative sign gives $|ay|>R$ and is excluded. The positive sign
+gives $R^2-S^2=2AR(\sin(\alpha+2\gamma)-\sin\alpha)$,
+which is (6). Since $\alpha,\gamma\le\pi/6$, the cosine is at least $1/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:disk}]
+Only the even residual remains. A $U$-row has two middle excess units
+below $R$, requiring at least four lower targets, in addition to its
+three upper and two radius-$R$ targets. Thus $2t-6\ge4$; as $t$ is
+even, $t\ge6$. Put $a_i=|U_iU_{i+1}|$ and $b_i=|T_iT_{i+1}|$.
+The three long-neighbour indices exclude ordinary neighbours when
+$t\ge6$, and core distances are at most $R$, so $0<a_i,b_i\le R$.
+
+Put $\delta_i=R^2-S_i^2>0$. Joint strict convexity places $T_i$
+strictly outside the chord $U_iU_{i+1}$ and $T_{i+h}$ on its other side.
+The latter is at distance $R$ from both endpoints, hence its distance
+to the chord line is $\sqrt{R^2-a_i^2/4}<S_i$. Therefore
+\[
+                         0<\delta_i<a_i^2/4.              \tag{7}
+\]
+Apply (6) to $(a,b,x,y)=(U_i,U_{i+1},T_{i+h},T_{i+h+1})$
+and $(U_{i+2},U_{i+1},T_{i+h+1},T_{i+h})$.
+The contacts and (5) give respectively
+$\delta_{i+1}\ge a_i b_{i+h}$ and $\delta_i\ge a_{i+1}b_{i+h}$.
+Using (7),
+\[
+ b_{i+h}<\frac14\min\left\{\frac{a_{i+1}^2}{a_i},
+                              \frac{a_i^2}{a_{i+1}}\right\}
+          \le\frac14\min(a_i,a_{i+1}).
+\]
+Summing, and using the radius-$R$ disk containing $U$,
+\[
+ \operatorname{per}(\operatorname{conv}T)
+ <\tfrac14\operatorname{per}(\operatorname{conv}U)\le\pi R/2.
+\]
+Indeed $U$ lies in the radius-$R$ disk centred at any vertex
+of $T$. Twice the width in each direction is the sum of the
+absolute projections of the polygon edges in that direction.
+Integrating over $[0,\pi]$ gives perimeter at most $2\pi R$.
+But (7) and $a_i\le R$ give $S_i>\sqrt3R/2$; the two boundary
+chains of $T$ between its antipodal pair each have length at least
+$S_i$. Thus $\operatorname{per}(\operatorname{conv}T)
+\ge2S_i>\sqrt3R>\pi R/2$, a contradiction.
+\end{proof}
+
+\medskip
+\noindent{\small\textit{Research disclosure.}
+AI tools assisted with the mathematical exploration, writing and
+internal checks. This note has not undergone external peer review
+or formal verification.}
+
+\begin{thebibliography}{99}
+\bibitem{NPPZ}
+G.~Nivasch, J.~Pach, R.~Pinchasi and S.~Zerbib,
+\emph{The number of distinct distances from a vertex of a convex polygon},
+J. Comput. Geom. \textbf{4} (2013), 1--12.
+\href{https://doi.org/10.20382/jocg.v4i1a1}{doi:10.20382/jocg.v4i1a1}.
+\end{thebibliography}
+\end{document}
